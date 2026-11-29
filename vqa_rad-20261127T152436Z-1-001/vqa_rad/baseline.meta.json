@@ -1,0 +1,39 @@
+{
+  "dataset_dir": "/content/drive/MyDrive/phi3_baseline/data/vqa_rad",
+  "split": "test",
+  "mode": "baseline",
+  "annotations": null,
+  "select_from": null,
+  "top_percent": null,
+  "entropy_threshold": null,
+  "output": "/content/drive/MyDrive/phi3_a100/work/vqa_rad/baseline.jsonl",
+  "adapter": "/content/drive/MyDrive/phi3_a100/work/lora_vqa_rad",
+  "precision": "bf16",
+  "crops": 16,
+  "max_new_tokens": 64,
+  "no_cache": false,
+  "gamma": 1.5,
+  "alpha": 0.01,
+  "beta": 3.0,
+  "delta": null,
+  "limit": null,
+  "runtime": {
+    "base_model": "microsoft/Phi-3-vision-128k-instruct",
+    "adapter": "/content/drive/MyDrive/phi3_a100/work/lora_vqa_rad",
+    "precision": "bf16",
+    "num_crops": 16,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.44.2",
+      "peft": "0.12.0",
+      "accelerate": "0.34.2"
+    }
+  },
+  "cfg": {
+    "gamma": 1.5,
+    "alpha": 0.01,
+    "beta": 3.0,
+    "delta": 3.09861228866811
+  }
+}

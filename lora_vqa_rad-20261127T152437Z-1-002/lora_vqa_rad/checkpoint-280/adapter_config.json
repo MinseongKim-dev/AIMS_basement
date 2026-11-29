@@ -1,0 +1,35 @@
+{
+  "alpha_pattern": {},
+  "auto_mapping": {
+    "base_model_class": "Phi3VForCausalLM",
+    "parent_library": "transformers_modules.microsoft.Phi-3-vision-128k-instruct.ed2772fabe9dc9acd0caad54b62761d92520cc44.modeling_phi3_v"
+  },
+  "base_model_name_or_path": "./Phi-3-vision-128k-instruct",
+  "bias": "none",
+  "fan_in_fan_out": false,
+  "inference_mode": true,
+  "init_lora_weights": true,
+  "layer_replication": null,
+  "layers_pattern": null,
+  "layers_to_transform": null,
+  "loftq_config": {},
+  "lora_alpha": 128,
+  "lora_dropout": 0.0,
+  "megatron_config": null,
+  "megatron_core": "megatron.core",
+  "modules_to_save": null,
+  "peft_type": "LORA",
+  "r": 64,
+  "rank_pattern": {},
+  "revision": null,
+  "target_modules": [
+    "down_proj",
+    "o_proj",
+    "lm_head",
+    "qkv_proj",
+    "gate_up_proj"
+  ],
+  "task_type": null,
+  "use_dora": false,
+  "use_rslora": false
+}

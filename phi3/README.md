@@ -19,6 +19,8 @@ Phi3V_teamproto_colab.ipynb 팀 프로토콜: 학습 · val 선택 · test 베�
 Phi3V_team_A100.ipynb       **우리가 만든 파생본**: 위 A100 노트북의 학습 코드를 쓰되 데이터 · epoch · 선택 규칙을 팀 프로토콜(Phi-3.5V와 같음)로 바꿈. 결과는 phi3_team_a100 (run_teammate_stage 가 읽는다)
 Phi3V_baseline_A100.ipynb   (팀원 원본을 수정, UPSTREAM.md 이력) A100(bf16)으로 논문 Table 1 의 Phi3V-Med 베이스라인(VQA-RAD 79.38 / SLAKE 83.98) 재현. VQA-RAD는 팀 공통 분할 + val 체크포인트 선택, 기존 어댑터 평가(7-1), 선택적 train+val relaxed 행(7-3). 결과는 phi3_a100
 run_teammate_stage.ipynb    위 결과를 읽어 RAG · Expert-RAG · Expert-CFG 단계를 실행하고 진단
+Phi3V_combined_RAG_CFG.ipynb **우리가 만든 노트북** (make_combined_notebook.py 로 생성, 직접 고치지 않음): 베이스라인 VQA-RAD = teamproto 설정, SLAKE = A100 설정, 이어서 RAG · Expert-RAG · Expert-CFG를 phi35/02(통일 정의 v2)와 같은 행 구성 · 검색 파일 · 게이팅 · 채점으로 실행. 결과는 phi3_combined
+ragcfg_stage.py             위 노트북의 RAG · CFG 단계 순수 로직 (검색 파일 짝짓기, 하이라이트 · 정답 주입, 게이팅, 채점, 진단). 검사: python phi3/tests/test_ragcfg_stage.py
 UPSTREAM.md                 출처 · 수정 규칙 · 수정 이력   (UPSTREAM.sha256 = 원본 해시)
 ```
 
