@@ -83,6 +83,7 @@ def test_notebook_commands_parse():
             seen.append(f'{name}:{getattr(parsed, "command", "")}')
     assert {'gpu_check:', 'train:', 'evaluate:select', 'evaluate:report', 'infer:entropy:all', 'infer:baseline:all',
             'infer:rag:all', 'infer:rag:gated', 'infer:expert_cfg:gated',
+            'infer:expert_rag_gt:gated', 'infer:expert_cfg_gt:gated',
             'infer:yesno:all', 'evaluate:yesno',
             'infer:table6:all', 'evaluate:table6'} <= set(seen), sorted(set(seen))
 

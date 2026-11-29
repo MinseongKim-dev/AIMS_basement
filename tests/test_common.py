@@ -45,6 +45,15 @@ def test_inject():
     assert H.inject_highlights('yes', 'CLOSED', fallback=['s1']) == ['s1']
 
 
+def test_expert_annotation():
+    E = H.expert_annotation
+    assert E('A mass in the Liver.', 'liver') == ('A mass in the Liver.', 'Liver')   # 캡션의 표기를 하이라이트
+    assert E('Rib fracture.', 'ct') == ('Rib fracture. ct.', 'ct')                   # 단어 안의 부분 문자열은 없는 것
+    assert E('A mass.', 'Left lung.') == ('A mass. Left lung.', 'Left lung')
+    assert E('', 'liver') == ('liver.', 'liver')
+    assert E('Size 2x3 (cm) mass.', '(cm)') == ('Size 2x3 (cm) mass.', '(cm)')
+
+
 def test_trainqa_groups():
     items = [('a.jpg', 'pa', 'Is it CT?', 'yes'), ('a.jpg', 'pa', 'what organ?', 'lung'),
              ('b.jpg', 'pb', 'Is there a mass?', 'no'),                     # 답이 no 인 QA 는 뺀다 → b 이미지는 항목 자체가 사라진다

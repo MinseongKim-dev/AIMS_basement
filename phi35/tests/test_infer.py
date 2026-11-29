@@ -14,6 +14,7 @@ import _fakes as F
 from _util import REPO, raises, run
 
 from phi35cfg import data, infer, model as model_lib, yesno  # noqa: E402
+from phi35cfg.retrieval import gt_annotation  # noqa: E402
 
 N = 451
 
@@ -145,6 +146,34 @@ def test_rag_and_baseline_runs():
             _quiet(_args(d, 'baseline', 'base.jsonl', '--limit', '2'))
             assert all(c['reference'] is None and c['cfg'] is None for c in calls)
             assert data.read_predictions(Path(d) / 'base.jsonl')[0]['entropy'] == 0.5
+
+
+def test_gt_modes():
+    with tempfile.TemporaryDirectory() as d:
+        rows, _ = _fixture(d)
+        selected = rows[N - 23:]
+        assert any(r['answer_type'] == 'OPEN' for r in selected) and any(r['answer_type'] == 'CLOSED' for r in selected)
+        for mode in ('expert_rag_gt', 'expert_cfg_gt'):
+            calls = []
+            with fake_model(calls):
+                _quiet(_args(d, mode, f'{mode}.jsonl', *_gated(d)))
+            assert len(calls) == 23
+            for r, c in zip(selected, calls):
+                caption = f"caption {r['idx']}."
+                if r['answer_type'] == 'CLOSED':
+                    reference, highlights = caption, ['caption']              # nothing from the answer
+                else:
+                    reference, highlights = gt_annotation(r['answer'], 'OPEN', caption, ['caption'])
+                    assert reference != caption and len(highlights) == 1
+                assert c['reference'] == reference
+                if mode == 'expert_cfg_gt':
+                    assert c['highlights'] == highlights and c['cfg'].gamma == 1.5
+                else:
+                    assert c['highlights'] is None and c['cfg'] is None
+            got = data.read_predictions(Path(d) / f'{mode}.jsonl')
+            assert {x['mode'] for x in got.values()} == {mode}
+            with contextlib.redirect_stderr(io.StringIO()), raises(SystemExit):
+                infer.main(_args(d, mode, 'o.jsonl', '--retrieval', 'r.json'))
 
 
 def test_entropy_mode():

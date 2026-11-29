@@ -15,16 +15,30 @@
 | `data.py` | VQA-RAD(`../data_common/vqarad_img/`) · SLAKE 분할, 예측 파일 짝짓기, 이어쓰기 |
 | `model.py` | 기반 모델 + 어댑터 + 저자 processor |
 | `generation.py` | greedy 생성, Expert-CFG(식 7~10), 식 4 엔트로피 |
-| `retrieval.py` | 검색 파일 읽기, 규칙 준수 하이라이트 |
+| `retrieval.py` | 검색 파일 읽기, 규칙 준수 하이라이트, Expert 행의 정답 주석(`gt_annotation`) |
 | `train.py` | downstream 학습 |
-| `infer.py` | `--mode baseline \| rag \| expert_cfg \| entropy` |
+| `infer.py` | `--mode baseline \| rag \| expert_cfg \| expert_rag_gt \| expert_cfg_gt \| entropy \| yesno \| table6` |
 | `evaluate.py` | val 체크포인트 선택(`select`), 결과표(`report`), yes/no 비교(`yesno`), 논문 Table 6(`table6`) |
 | `table6.py` | Table 6 지표(ECE · ECE-t · BS-t · 선택 정확도–커버리지 AUC) |
 | `yesno.py` | yes/no 엔트로피 정의 D0 · D1 · D2와 비교 |
 
-채점 · 게이팅 · 하이라이트 규칙 · 검색 파일 생성은 `../common/`에 있다. 어떤 모드도 정답을 모델 입력에 넣지 않는다.
+채점 · 게이팅 · 하이라이트 규칙 · 검색 파일 생성은 `../common/`에 있다. `expert_rag_gt` · `expert_cfg_gt` 두 모드만 정답을 모델 입력에 넣는다(아래 Expert 행).
 
 실험 행: 베이스라인(릴리스된 예측), w/ RAG, w/ 5% RAG, w/ 5% Expert-CFG(γ=1.5, α=0.01, β=3, δ=log β+2). 4.44.2에서 새로 만든 베이스라인은 `baseline-4.44.2-check` 행으로 따로 적는다.
+
+### Expert 행 (규칙 완화, 정답 주입)
+
+논문 Table 1의 `5% Expert-RAG` · `5% Expert-CFG`를 논문 §5.2 방식으로 만든다. open 문항은 **test 정답**을 참조 텍스트에 넣고 강조하며, closed 문항은 검색 파일의 `highlights`를 쓴다(GPT-4 추출과 전문가 검토는 없다). closed의 Expert-RAG는 5% RAG와 입력이 같다.
+
+**`docs/RULES.md`의 정답 주입 금지(교수님 지침)와 충돌한다.** 교수님 승인은 확인되지 않았으므로 보고하기 전에 알린다. 결과는 `rule: relaxed`로 저장하고 규칙 준수 행과 합치지 않는다. 설계: `../docs/superpowers/specs/2026-11-29-expert-rows-design.md`
+
+```bash
+python -m phi35cfg.infer --mode expert_rag_gt --dataset vqarad ... --retrieval <rag.json> --entropy <entropy.json> --top-percent 5 --output expert_rag5_gt.jsonl
+python -m phi35cfg.infer --mode expert_cfg_gt --dataset vqarad ... --retrieval <rag.json> --entropy <entropy.json> --top-percent 5 --output expert_cfg5_gt.jsonl
+python -m phi35cfg.evaluate report --dataset vqarad ... --entropy <entropy.json> --expert-rag5 expert_rag5_gt.jsonl --expert-cfg5 expert_cfg5_gt.jsonl --out-dir ../results
+```
+
+실행 노트북 6절의 "Expert 행" 셀이 이 두 모드를 실행하고 7절이 함께 보고한다.
 
 yes/no 불확실성 비교(노트북 8절)는 논문의 closed AUC와의 차이가 확률 정의에서 오는지 val에서 확인하는 실험이다. 공식 정의는 D0(식 4)이며 D1 · D2는 val 확인용이다.
 

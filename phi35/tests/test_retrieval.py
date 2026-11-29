@@ -8,7 +8,7 @@ from pathlib import Path
 from _util import PHI35, REPO, raises, run
 
 from phi35cfg.data import to_rows  # noqa: E402
-from phi35cfg.retrieval import compliant_highlights, load_retrieval  # noqa: E402
+from phi35cfg.retrieval import compliant_highlights, gt_annotation, load_retrieval  # noqa: E402
 
 TESTSET = json.loads((REPO / 'data_common' / 'vqarad_img' / 'testset.json').read_text(encoding='utf-8'))
 
@@ -44,6 +44,11 @@ def test_matches_notebook():
         assert compliant_highlights(q, t, cap, ['x']) == expected
         nonempty += bool(expected)
     assert len(TESTSET) == 451 and nonempty > 400
+
+
+def test_gt_annotation():
+    assert gt_annotation('liver', 'OPEN', 'A Liver mass.', ['mass']) == ('A Liver mass.', ['Liver'])
+    assert gt_annotation('yes', 'CLOSED', 'A mass.', ['mass']) == ('A mass.', ['mass'])     # closed: no answer
 
 
 def _file(d, records):

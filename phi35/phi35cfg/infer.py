@@ -7,7 +7,10 @@
   yesno       val only: first-token "yes" / "no" probabilities of the yes/no questions (a check, not eq. 4)
   table6      closed questions: greedy token probabilities, eq. 4 entropy and 10 samples (paper Table 6)
 
-No mode puts the ground-truth answer into the model input.
+  expert_rag_gt  relaxed: rag on the top-x% questions, open-question answers added to the reference (paper 5.2)
+  expert_cfg_gt  relaxed: the same reference with guidance; highlights: the answer (open), the file's (closed)
+
+Only the two _gt modes put the ground-truth answer into the model input.
 
   python -m phi35cfg.infer --mode expert_cfg --dataset vqarad --image-root IMAGES --base-dir BASE \\
       --adapter ADAPTER --retrieval rag.json --entropy entropy.json --top-percent 5 --output cfg5.jsonl
@@ -22,12 +25,15 @@ from . import generation
 from . import model as model_lib
 from . import table6, yesno
 from .data import DATASETS, SPLITS, align, append_record, file_sha256, load_split, open_run, read_predictions
-from .retrieval import compliant_highlights, load_retrieval
+from .retrieval import compliant_highlights, gt_annotation, load_retrieval
 from common.gating import select_top_percent
 
 ENTROPY_DEFINITION = 'eq4: answer-token vocabulary entropy, special tokens excluded, mean over answer tokens'
 ENTROPY_MODE = 'teacher_forcing_on_baseline_predictions'
 SAVE_EVERY = 100
+GT_MODES = ('expert_rag_gt', 'expert_cfg_gt')            # relaxed: the test answer reaches the model input
+CFG_MODES = ('expert_cfg', 'expert_cfg_gt')
+RETRIEVAL_MODES = ('rag', 'expert_cfg', *GT_MODES)
 
 
 def select_ids(entropy, n, percent=5.0):
@@ -50,7 +56,8 @@ def load_entropy(path, dataset, n, predictions=None):
 
 def build_parser():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--mode', required=True, choices=('baseline', 'rag', 'expert_cfg', 'entropy', 'yesno', 'table6'))
+    p.add_argument('--mode', required=True,
+                   choices=('baseline', *RETRIEVAL_MODES, 'entropy', 'yesno', 'table6'))
     p.add_argument('--dataset', required=True, choices=DATASETS)
     p.add_argument('--split', default='test', choices=SPLITS)
     p.add_argument('--image-root', help='VQA-RAD image folder')
@@ -73,10 +80,10 @@ def build_parser():
 
 
 def _check(parser, a):
-    if a.mode in ('rag', 'expert_cfg') and not a.retrieval:
-        parser.error('--retrieval is required for rag and expert_cfg')
-    if a.mode == 'expert_cfg' and a.top_percent is None:
-        parser.error('expert_cfg runs on the selected questions only: give --top-percent')
+    if a.mode in RETRIEVAL_MODES and not a.retrieval:
+        parser.error('--retrieval is required for rag and the expert modes')
+    if a.mode.startswith('expert_') and a.top_percent is None:
+        parser.error(f'{a.mode} runs on the selected questions only: give --top-percent')
     if a.top_percent is not None and not a.entropy:
         parser.error('--top-percent needs --entropy')
     if a.mode == 'entropy' and not (a.predictions and a.predictions_name and a.adapter_name):
@@ -128,7 +135,7 @@ def main(argv=None):
     if a.mode == 'entropy':
         return _run_entropy(a, rows, images)
 
-    retrieval = load_retrieval(a.retrieval, rows) if a.mode in ('rag', 'expert_cfg') else None
+    retrieval = load_retrieval(a.retrieval, rows) if a.mode in RETRIEVAL_MODES else None
     targets = rows
     if a.mode == 'yesno':
         targets = [r for r in rows if yesno.label_of(r['answer'])]
@@ -139,7 +146,7 @@ def main(argv=None):
         selected = set(select_ids(entropy, len(rows), a.top_percent))
         targets = [r for r in rows if r['idx'] in selected]
         print(f'Selected {len(targets)} high-entropy questions', flush=True)
-    cfg = generation.CFGConfig(a.gamma, a.alpha, a.beta, a.delta) if a.mode == 'expert_cfg' else None
+    cfg = generation.CFGConfig(a.gamma, a.alpha, a.beta, a.delta) if a.mode in CFG_MODES else None
 
     model, processor, meta = model_lib.load(a.base_dir, a.adapter)
     config = {k: v for k, v in vars(a).items() if k not in ('limit', 'output')}
@@ -180,7 +187,11 @@ def main(argv=None):
         else:
             ref = retrieval[r['idx']]['reference']
             highlights = None
-            if cfg is not None:
+            if a.mode in GT_MODES:
+                ref, annotation = gt_annotation(r['answer'], r['answer_type'], ref,
+                                                retrieval[r['idx']]['file_highlights'])
+                highlights = annotation if cfg is not None else None
+            elif cfg is not None:
                 highlights = compliant_highlights(r['question'], r['answer_type'], ref,
                                                   retrieval[r['idx']]['file_highlights'])
             res = generation.generate(model, processor, image, r['question'], ref, highlights, cfg)

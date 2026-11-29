@@ -40,6 +40,16 @@ def inject_caption(caption, answer, answer_type):
     return caption if gt.lower() in str(caption).lower() else f'{caption} {gt}.'
 
 
+def expert_annotation(reference, answer):
+    """(참조 텍스트, 하이라이트): 정답이 참조에 단어 단위(대소문자 무시)로 있으면 참조에 적힌 표기를 하이라이트하고,
+    없으면 참조 뒤에 `정답.` 을 덧붙인다 (규칙 완화: test 정답이 입력에 들어간다)."""
+    gt = str(answer).strip().rstrip('.').strip()
+    found = re.search(r'(?<![A-Za-z0-9])' + re.escape(gt) + r'(?![A-Za-z0-9])', str(reference), flags=re.I)
+    if found:
+        return str(reference), found.group(0)
+    return f'{reference} {gt}.'.strip(), gt
+
+
 def inject_highlights(answer, answer_type, fallback=()):
     """주입 행의 하이라이트: open 은 정답 전체, closed 는 fallback(= closed 문장 하이라이트)."""
     return [str(answer).strip()] if str(answer_type).strip().upper() == 'OPEN' else list(fallback)

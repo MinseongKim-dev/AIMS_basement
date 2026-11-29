@@ -27,7 +27,7 @@ def _records(preds, mode=None, idx=None):
     for i, p in zip(idx, preds):
         r = {**{k: ROWS[i][k] for k in ('idx', 'question', 'answer', 'answer_type')}, 'prediction': p}
         if mode:
-            r.update(mode=mode, cfg_applied=mode == 'expert_cfg')
+            r.update(mode=mode, cfg_applied=mode.startswith('expert_cfg'))
         out.append(r)
     return out
 
@@ -155,9 +155,68 @@ def test_report_rejects_partial_or_wrong_runs():
         assert not (Path(d) / 'results').exists()          # nothing is written when any input is rejected
 
 
-def test_no_relaxed_rows():
-    source = Path(evaluate.__file__).read_text(encoding='utf-8').lower()
-    assert 's1s2' not in source and 'inject' not in source
+def _gt_files(d):
+    cfg = {'runtime': RUNTIME, 'cfg': {'gamma': 1.5, 'alpha': .01, 'beta': 3.0, 'delta': 3.1}}
+    return {'rag_gt': _write(Path(d) / 'rag5gt.jsonl', _records(['liver'], 'expert_rag_gt', [3]), {'runtime': RUNTIME}),
+            'cfg_gt': _write(Path(d) / 'cfg5gt.jsonl', _records(['liver'], 'expert_cfg_gt', [3]), cfg)}
+
+
+def _rows_written(d):
+    loaded = [json.loads(p.read_text(encoding='utf-8')) for p in (Path(d) / 'results').glob('*.json')]
+    return {row['row']: row for row in loaded}
+
+
+def test_rule_labels():
+    with tempfile.TemporaryDirectory() as d:
+        f, gt = _fixture(d), _gt_files(d)
+        text = _main([*_report_args(d, f), '--expert-rag5', gt['rag_gt'], '--expert-cfg5', gt['cfg_gt']])
+        rules = {name: row['rule'] for name, row in _rows_written(d).items()}
+        assert {n for n, r in rules.items() if r == 'relaxed'} == {'ExpertRAG-5-GT', 'ExpertCFG-5-GT'}
+        assert {r for n, r in rules.items() if not n.endswith('-GT')} == {'compliant'} and len(rules) == 7
+        assert 'relaxed' in text and 'docs/RULES.md' in text
+    assert 's1s2' not in Path(evaluate.__file__).read_text(encoding='utf-8').lower()
+
+
+def test_gt_rows():
+    with tempfile.TemporaryDirectory() as d:
+        f, gt = _fixture(d), _gt_files(d)
+        text = _main([*_report_args(d, f), '--expert-rag5', gt['rag_gt'], '--expert-cfg5', gt['cfg_gt']])
+        files = _rows_written(d)
+        assert '72.06/90.44/83.37' in text and text.count('74.86/91.18/84.70') == 2
+        for name in ('ExpertRAG-5-GT', 'ExpertCFG-5-GT'):
+            assert files[name]['gate'] == {'entropy': 'eq4', 'top_percent': 5.0, 'n_selected': 1}
+        assert files['ExpertCFG-5-GT']['cfg']['gamma'] == 1.5
+        for name in ('ExpertCFG-5', 'ExpertCFG-5-GT'):
+            assert files[name]['note'] == 'cfg_applied 1/1, closed without highlight 0/0'
+        assert evaluate.PAPER['slake']['ExpertRAG-5-GT'] == (83.56, 89.90, 86.05)
+        assert evaluate.PAPER['slake']['ExpertCFG-5-GT'] == (85.27, 91.59, 87.75)
+
+
+def test_closed_without_highlight_is_counted():
+    with tempfile.TemporaryDirectory() as d:
+        f = _fixture(d)
+        entropy = Path(d) / 'closed.json'                     # the selected question is the closed one (idx 0)
+        entropy.write_text(json.dumps({'dataset': 'vqarad', 'predictions': 'base-v1',
+                                       'entropy': {'0': .9, '1': .2, '2': .3, '3': .1}}), encoding='utf-8')
+        records = [{**r, 'highlight_tokens': 0} for r in _records(['yes'], 'expert_cfg_gt', [0])]
+        run_path = _write(Path(d) / 'c.jsonl', records, {'runtime': RUNTIME})
+        _main(['report', '--dataset', 'vqarad', '--baseline', f['base'], '--entropy', str(entropy),
+               '--expert-cfg5', run_path, '--out-dir', str(Path(d) / 'results')])
+        assert _rows_written(d)['ExpertCFG-5-GT']['note'].endswith('closed without highlight 1/1')
+
+
+def test_gt_runs_cannot_be_swapped_with_compliant_runs():
+    with tempfile.TemporaryDirectory() as d:
+        f, gt = _fixture(d), _gt_files(d)
+        for argv in ([*_report_args(d, f, cfg5=gt['cfg_gt'])], [*_report_args(d, f, rag5=gt['rag_gt'])],
+                     [*_report_args(d, f), '--expert-cfg5', f['cfg5']],
+                     [*_report_args(d, f), '--expert-rag5', f['rag5']]):
+            with raises(ValueError, match='mode'):
+                _main(argv)
+        assert not (Path(d) / 'results').exists()
+        with contextlib.redirect_stderr(io.StringIO()), raises(SystemExit):
+            _main(['report', '--dataset', 'vqarad', '--baseline', f['base'], '--expert-rag5', gt['rag_gt'],
+                   '--out-dir', str(Path(d) / 'results')])
 
 
 SLAKE_VAL = data.to_rows([

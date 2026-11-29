@@ -1,14 +1,15 @@
-"""Retrieval files (built by common/build_rag_testjson.py) and the compliant highlight rule.
+"""Retrieval files (built by common/build_rag_testjson.py) and the highlight rules.
 
-Nothing here takes the ground-truth answer: it is used only to verify that a retrieval file
-belongs to the split being run.
+gt_annotation is the only function that takes the ground-truth answer into the model input
+(the relaxed `_gt` modes). Elsewhere the answer only verifies that a retrieval file belongs
+to the split being run.
 """
 import json
 from pathlib import Path
 
 from . import REPO_ROOT  # noqa: F401  (puts `common` on sys.path)
 from .data import align
-from common.highlights import closed_sentence_highlights
+from common.highlights import closed_sentence_highlights, expert_annotation
 
 
 def load_retrieval(path, rows):
@@ -29,3 +30,12 @@ def compliant_highlights(question, answer_type, reference, file_highlights):
     if answer_type == 'CLOSED':
         return closed_sentence_highlights(question, reference)
     return list(file_highlights)
+
+
+def gt_annotation(answer, answer_type, reference, file_highlights):
+    """(reference, highlights) of the paper's expert rows (section 5.2), relaxed.
+    open: the ground truth is the annotation; closed: the retrieval file's highlights, no answer."""
+    if answer_type != 'OPEN':
+        return reference, list(file_highlights)
+    reference, highlight = expert_annotation(reference, answer)
+    return reference, [highlight]

@@ -1,8 +1,9 @@
-"""Choose a checkpoint on val, and score the compliant rows against the paper (original Phi scoring).
+"""Choose a checkpoint on val, and score the test rows against the paper (original Phi scoring).
 
   python -m phi35cfg.evaluate select --dataset vqarad --run 129=val129.jsonl 257=val257.jsonl
   python -m phi35cfg.evaluate report --dataset vqarad --baseline test_predictions.json --entropy entropy.json \\
       --rag100 rag.jsonl --rag5 rag5.jsonl --cfg5 cfg5.jsonl --out-dir results
+  (relaxed rows, saved with rule 'relaxed': --expert-rag5 expert_rag5_gt.jsonl --expert-cfg5 expert_cfg5_gt.jsonl)
   python -m phi35cfg.evaluate yesno --vqarad val_pred.jsonl val_probs.jsonl --slake val_pred.jsonl val_probs.jsonl \
       --out yesno_report.json
   python -m phi35cfg.evaluate table6 --dataset vqarad --run table6_test.jsonl --out table6_vqarad.json
@@ -26,10 +27,14 @@ from common.gating import auc_wrong_vs_entropy
 # Table 1, Phi3.5V-Med (open, closed, overall), arXiv:2507.09209v1 HTML
 PAPER = {
     'vqarad': {'baseline': (69.27, 90.44, 82.04), 'RAG-100': (70.39, 88.24, 81.15),
-               'RAG-5': (70.95, 89.34, 82.04), 'ExpertCFG-5': (74.86, 91.18, 84.70)},
+               'RAG-5': (70.95, 89.34, 82.04), 'ExpertCFG-5': (74.86, 91.18, 84.70),
+               'ExpertRAG-5-GT': (72.06, 90.44, 83.37), 'ExpertCFG-5-GT': (74.86, 91.18, 84.70)},
     'slake': {'baseline': (82.95, 88.70, 85.20), 'RAG-100': (82.79, 89.90, 85.58),
-              'RAG-5': (82.64, 89.42, 85.30), 'ExpertCFG-5': (85.27, 91.59, 87.75)},
+              'RAG-5': (82.64, 89.42, 85.30), 'ExpertCFG-5': (85.27, 91.59, 87.75),
+              'ExpertRAG-5-GT': (83.56, 89.90, 86.05), 'ExpertCFG-5-GT': (85.27, 91.59, 87.75)},
 }
+# rows that put test answers into the model input (docs/superpowers/specs/2026-11-29-expert-rows-design.md)
+RELAXED = ('ExpertRAG-5-GT', 'ExpertCFG-5-GT')
 # Table 6 (appendix D), Phi3.5V-Med fine-tuned, (ECE, ECE-t, BS-t, AUC)
 PAPER_T6 = {'vqarad': {'Label prob.': (.089, .019, .077, .889), 'Entropy': (.068, .024, .066, .958)},
             'slake': {'Label prob.': (.082, .026, .071, .895), 'Entropy': (.073, .024, .063, .949)}}
@@ -98,7 +103,8 @@ def _ordered(records):
 
 def _row(dataset, name, merged, base_scores, checkpoint, env, note=''):
     records = _ordered(merged)
-    result = {'model': 'phi35', 'dataset': dataset, 'row': name, 'rule': 'compliant', 'scoring': 'phi',
+    result = {'model': 'phi35', 'dataset': dataset, 'row': name,
+              'rule': 'relaxed' if name in RELAXED else 'compliant', 'scoring': 'phi',
               'scores': vs.summarize(records, vs.score_phi), 'seed': SEED,
               'checkpoint': {'manifest': checkpoint}, 'env': env, 'note': note}
     if base_scores is not None:
@@ -119,7 +125,9 @@ def _report(a):
     selected = set(select_ids(entropy, n, a.top_percent)) if entropy else set()
     for name, path, targets, mode in (('RAG-100', a.rag100, set(range(n)), 'rag'),
                                       ('RAG-5', a.rag5, selected, 'rag'),
-                                      ('ExpertCFG-5', a.cfg5, selected, 'expert_cfg')):
+                                      ('ExpertCFG-5', a.cfg5, selected, 'expert_cfg'),
+                                      ('ExpertRAG-5-GT', a.expert_rag5, selected, 'expert_rag_gt'),
+                                      ('ExpertCFG-5-GT', a.expert_cfg5, selected, 'expert_cfg_gt')):
         if not path:
             continue
         run, _, meta = _read_run(path, rows, targets, mode)
@@ -128,9 +136,11 @@ def _report(a):
             row['kb'] = {'file': Path(meta['retrieval']).name, 'sha256': meta.get('retrieval_sha256', '')}
         if name != 'RAG-100':
             row['gate'] = {'entropy': 'eq4', 'top_percent': a.top_percent, 'n_selected': len(selected)}
-        if name == 'ExpertCFG-5':
+        if mode.startswith('expert_cfg'):
             row['cfg'] = meta.get('cfg', {})
-            row['note'] = f'cfg_applied {sum(bool(r.get("cfg_applied")) for r in run.values())}/{len(run)}'
+            closed = [r for r in run.values() if r['answer_type'] == 'CLOSED']
+            row['note'] = (f'cfg_applied {sum(bool(r.get("cfg_applied")) for r in run.values())}/{len(run)}, '
+                           f'closed without highlight {sum(not r.get("highlight_tokens") for r in closed)}/{len(closed)}')
         results.append(row)
 
     if a.check_baseline:        # a separate row: never merged into the others
@@ -142,17 +152,21 @@ def _report(a):
 
 
 def _print_report(a, rows, base_scores, entropy, results):
-    print(f'[{a.dataset}] N={len(rows)}  scoring: original (Phi)  rule: compliant')
-    print(f'{"row":<24}{"open":>8}{"closed":>8}{"overall":>9}  {"delta [95% CI]":<24} paper open/closed/overall')
+    print(f'[{a.dataset}] N={len(rows)}  scoring: original (Phi)')
+    print(f'{"row":<24}{"rule":<11}{"open":>8}{"closed":>8}{"overall":>9}  {"delta [95% CI]":<24} '
+          'paper open/closed/overall')
     for r in results:
         s, d = r['scores'], r.get('baseline_delta')
         delta = f'{d["overall"]:+.2f} [{d["ci95"][0]:+.2f}, {d["ci95"][1]:+.2f}]' if d else '-'
         paper = PAPER[a.dataset].get(r['row'])
-        print(f'{r["row"]:<24}{s["open"]:8.2f}{s["closed"]:8.2f}{s["overall"]:9.2f}  {delta:<24} '
+        print(f'{r["row"]:<24}{r["rule"]:<11}{s["open"]:8.2f}{s["closed"]:8.2f}{s["overall"]:9.2f}  {delta:<24} '
               + ('/'.join(f'{v:.2f}' for v in paper) if paper else '-')
               + (f'  ({r["note"]})' if r['note'] else ''))
     print('Paper values: arXiv:2507.09209v1 Table 1 (HTML). Its expert rows may rely on expert annotations '
-          'that are not used here.')
+          'that the compliant rows do not use.')
+    if any(r['rule'] == 'relaxed' for r in results):
+        print('relaxed rows put the test answers of open questions into the model input; this conflicts with '
+              'docs/RULES.md. GPT-4 extraction and expert review of the paper are not reproduced.')
     if entropy:
         wrong = [int(s < 1.0) for s in base_scores]
         for label, kind in (('all', None), ('closed', 'CLOSED'), ('open', 'OPEN')):
@@ -260,6 +274,8 @@ def build_parser():
     r.add_argument('--rag100')
     r.add_argument('--rag5')
     r.add_argument('--cfg5')
+    r.add_argument('--expert-rag5', help='relaxed: expert_rag_gt run')
+    r.add_argument('--expert-cfg5', help='relaxed: expert_cfg_gt run')
     r.add_argument('--check-baseline', help='baseline regenerated in this environment')
     r.add_argument('--out-dir', required=True)
     r.add_argument('--checkpoint-name', default='unrecorded', help='name in manifests/checkpoints.json')
@@ -300,8 +316,8 @@ def main(argv=None):
         return _yesno(a)
     if a.command == 'table6':
         return _table6(a)
-    if (a.rag5 or a.cfg5) and not a.entropy:
-        parser.error('--rag5 / --cfg5 need --entropy')
+    if (a.rag5 or a.cfg5 or a.expert_rag5 or a.expert_cfg5) and not a.entropy:
+        parser.error('--rag5 / --cfg5 / --expert-rag5 / --expert-cfg5 need --entropy')
     rows, base_scores, entropy, results = _report(a)       # every input is checked before anything is written
     _print_report(a, rows, base_scores, entropy, results)
     out = Path(a.out_dir)
