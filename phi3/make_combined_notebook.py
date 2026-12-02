@@ -2,6 +2,7 @@
 
 - VQA-RAD 베이스라인 = Phi3V_teamproto_colab.ipynb 의 설정 (팀 공통 분할, 10 epoch, epoch 2·4·6·8·10 저장,
   val overall 최고 · 동점이면 이른 epoch, warmup 0.03 / weight decay 0 / grad clip 1.0)
+  VQARAD_REGULARIZE=True (기본) 면 과적합 완화: lr 5e-5, 5 epoch 매 epoch 저장, wd 0.05, LoRA dropout 0.05, warmup 0.1
 - SLAKE 베이스라인 = Phi3V_baseline_A100.ipynb 의 설정 (영어 공식 분할, 10 epoch, 매 epoch 저장 · 최근 2개 보존,
   남은 체크포인트 중 val overall 최고 · 동점이면 뒤 epoch, warmup / weight decay / grad clip = 저자 training_args.bin)
 - RAG · Expert-RAG · Expert-CFG = phi35/02_Expert_CFG_RAG_comparison.ipynb 의 통일 정의(v2) 행 구성
@@ -41,7 +42,7 @@ md(r'''
 
 | 단계 | 출처 | 내용 |
 |---|---|---|
-| VQA-RAD 베이스라인 | `phi3/Phi3V_teamproto_colab.ipynb` | 팀 공통 분할 train 2,749 / val 315 / test 451. 10 epoch, epoch 2·4·6·8·10 저장 → **val overall 최고(동점이면 이른 epoch)** → test 1회. warmup 0.03, weight decay 0, grad clip 1.0 |
+| VQA-RAD 베이스라인 | `phi3/Phi3V_teamproto_colab.ipynb` | 팀 공통 분할 train 2,749 / val 315 / test 451. 10 epoch, epoch 2·4·6·8·10 저장 → **val overall 최고(동점이면 이른 epoch)** → test 1회. warmup 0.03, weight decay 0, grad clip 1.0. **기본은 과적합 완화 설정(`VQARAD_REGULARIZE=True`, 논문 설정 아님)**: lr 5e-5, 5 epoch(매 epoch 저장), weight decay 0.05, LoRA dropout 0.05, warmup 0.1, 결과는 `work_vqarad_reg` |
 | SLAKE 베이스라인 | `phi3/Phi3V_baseline_A100.ipynb` | `BoKelvin/SLAKE` 영어 공식 분할(train 4,918 / val 1,053 / test 1,061). 10 epoch, 매 epoch 저장 · 최근 2개 보존 → 남은 체크포인트 중 **val overall 최고(동점이면 뒤 epoch)** → test 1회. warmup · weight decay · grad clip = 저자 어댑터 `training_args.bin` |
 | RAG · Expert-RAG · Expert-CFG | `phi35/02_Expert_CFG_RAG_comparison.ipynb` (통일 정의 v2, `phi35/reports/RAG_CFG_results.md` 12절) | 검색 파일 `peir,roco,trainqa` + union 검색, 식 4 엔트로피 상위 5% 게이팅, 규칙 준수 / 정답 주입(규칙 완화) 하이라이트, γ = 1.3 · 1.5, 원본 채점 + 문항 쌍 부트스트랩 95% CI |
 
@@ -98,12 +99,24 @@ PROTO = {
 }
 # save_epochs None = 매 epoch 저장, 최근 2개만 보존 (phi3cfg.train 기본값) -> 남은 체크포인트(epoch 9, 10) 중 val 로 선택
 
+# VQA-RAD 과적합 완화 (논문 설정에서 벗어남 -> 결과는 별도 폴더, 표에 'regularized'로 기록)
+# 근거: 논문 설정(lr 1e-4, 10 epoch, dropout 0, wd 0)에서 train loss 가 epoch 3 에 0.03, epoch 7 이후 0.0005 (암기).
+# 바꾸는 것: lr 1e-4 -> 5e-5, epoch 10 -> 5 (매 epoch 저장 -> val 로 선택), weight decay 0 -> 0.05,
+#           LoRA dropout 0 -> 0.05, warmup 0.03 -> 0.1. 그대로: LoRA r64 · alpha 128, batch 64, cosine, bf16, 16 crops.
+VQARAD_REGULARIZE = True   # False 면 teamproto 원래 설정 (논문 재현)
+if VQARAD_REGULARIZE:
+    PROTO['vqa_rad'] = dict(source='Phi3V_teamproto_colab+regularized', epochs=5, save_epochs='1,2,3,4,5',
+                            tie='earlier', hparams='regularized', lr=5e-5)
+REG_HP = dict(warmup=0.1, wd=0.05, clip=1.0, dropout=0.05)
+
 LIMIT = None               # 스모크 테스트용 val/test 질문 수 (예: 5). 전체는 None
 VQARAD_IMAGE_DIR = None    # Drive 에 원본 "VQA_RAD Image Folder" 가 있으면 경로. None 이면 HF mirror 에서 원본 JPEG 복원
 
 BASE = '/content/drive/MyDrive/phi3_combined'
 DATA_ROOT = {'vqa_rad': f'{BASE}/data', 'slake': f'{BASE}/data'}   # 데이터: <DATA_ROOT>/<ds>/{train,validation,test}.jsonl, images/
 WORK_ROOT = {'vqa_rad': f'{BASE}/work', 'slake': f'{BASE}/work'}   # 결과: <WORK_ROOT>/lora_<ds>/ (어댑터), <WORK_ROOT>/<ds>/ (예측)
+if VQARAD_REGULARIZE:
+    WORK_ROOT['vqa_rad'] = f'{BASE}/work_vqarad_reg'                # 논문 설정 결과와 섞이지 않게
 # 기존 결과 재사용 예: VQA-RAD = teamproto 결과 -> DATA_ROOT['vqa_rad'] = '/content/drive/MyDrive/phi3_teamproto/data', WORK_ROOT['vqa_rad'] = '/content/drive/MyDrive/phi3_teamproto/work'
 #                     SLAKE = A100 결과    -> DATA_ROOT['slake'] = '/content/drive/MyDrive/phi3_baseline/data', WORK_ROOT['slake'] = '/content/drive/MyDrive/phi3_a100/work'
 CODE = '/content/phi3_combined_code'
@@ -245,10 +258,12 @@ if USE_AUTHOR_HPARAMS and num('warmup_steps', 0) > 0 and num('warmup_ratio', 0) 
     print('주의: 저자 설정은 warmup_steps 기반. downstream 스텝 수가 달라 ratio 0.03을 대신 사용')
     AUTHOR_HP['warmup'] = 0.03
 DEFAULT_HP = dict(warmup=0.03, wd=0.0, clip=1.0)          # teamproto (phi3cfg.train 기본값)
-HP = {ds: AUTHOR_HP if PROTO[ds]['hparams'] == 'author' else DEFAULT_HP for ds in DATASETS}
+HP = {ds: {'author': AUTHOR_HP, 'regularized': REG_HP}.get(PROTO[ds]['hparams'], DEFAULT_HP) for ds in DATASETS}
+def lr_of(ds): return PROTO[ds].get('lr', LR)
 for ds in DATASETS:
-    print(f"{ds:<8} ({PROTO[ds]['source']}): lr {LR}, batch {BATCH}, epochs {PROTO[ds]['epochs']}, cosine, "
-          f"warmup_ratio {HP[ds]['warmup']}, weight_decay {HP[ds]['wd']}, max_grad_norm {HP[ds]['clip']}")
+    print(f"{ds:<8} ({PROTO[ds]['source']}): lr {lr_of(ds)}, batch {BATCH}, epochs {PROTO[ds]['epochs']}, cosine, "
+          f"warmup_ratio {HP[ds]['warmup']}, weight_decay {HP[ds]['wd']}, max_grad_norm {HP[ds]['clip']}, "
+          f"lora_dropout {HP[ds].get('dropout', 'adapter (0.0)')}")
 ''')
 
 # ═══════════════════════════════ 5. 데이터 ═══════════════════════════════
@@ -302,11 +317,12 @@ def train(ds):
     P, hp, out = PROTO[ds], HP[ds], lora_dir(ds)
     if os.path.exists(f'{out}/adapter_model.safetensors'):
         print(f'{ds}: 학습 완료, 건너뜀 ({out})'); return out
-    want = {'precision': PREC, 'crops': CROPS, 'epochs': P['epochs'], 'lr': LR, 'batch': BATCH, 'seed': SEED,
+    want = {'precision': PREC, 'crops': CROPS, 'epochs': P['epochs'], 'lr': lr_of(ds), 'batch': BATCH, 'seed': SEED,
             'warmup_ratio': hp['warmup'], 'weight_decay': hp['wd'], 'max_grad_norm': hp['clip'],
-            'save_epochs': P['save_epochs'], 'train_splits': 'train'}
-    args = (f"--precision {PREC} --crops {CROPS} --epochs {P['epochs']} --lr {LR} --batch {BATCH} --seed {SEED} "
+            'save_epochs': P['save_epochs'], 'train_splits': 'train', 'lora_dropout': hp.get('dropout')}
+    args = (f"--precision {PREC} --crops {CROPS} --epochs {P['epochs']} --lr {lr_of(ds)} --batch {BATCH} --seed {SEED} "
             f"--warmup-ratio {hp['warmup']} --weight-decay {hp['wd']} --max-grad-norm {hp['clip']} --train-splits train"
+            + (f" --lora-dropout {hp['dropout']}" if hp.get('dropout') is not None else '')
             + (f" --save-epochs {P['save_epochs']}" if P['save_epochs'] else '') + ('' if GRAD_CKPT else ' --no-grad-ckpt'))
     cs = checkpoints(out)
     while cs and (miss := ckpt_missing(cs[-1])):          # 저장 도중 끊긴 체크포인트
@@ -314,7 +330,8 @@ def train(ds):
         print(f'{ds}: {os.path.basename(bad)} 불완전 {miss} -> broken-')
     if cs:
         rc = json.load(open(f'{out}/run_config.json'))
-        for k, v in (('train_splits', 'train'), ('warmup_ratio', 0.03), ('weight_decay', 0.0), ('max_grad_norm', 1.0)):
+        for k, v in (('train_splits', 'train'), ('warmup_ratio', 0.03), ('weight_decay', 0.0), ('max_grad_norm', 1.0),
+                     ('lora_dropout', None)):
             rc.setdefault(k, v)                              # 옛 phi3cfg.train 의 고정값
         diff = {k: (rc.get(k), v) for k, v in want.items() if str(rc.get(k)) != str(v)}
         if diff:
@@ -380,7 +397,9 @@ def run_baseline(ds):
     return test(ds)
 ''')
 
-md('## 7. VQA-RAD 베이스라인 (teamproto 방식)\n논문 Phi3V-Med: 70.39 / 85.29 / **79.38**. 학습 약 430 step (2,749 ÷ 64 ≈ 43 step/epoch × 10).')
+md('## 7. VQA-RAD 베이스라인 (teamproto 방식)\n논문 Phi3V-Med: 70.39 / 85.29 / **79.38**. 2,749 ÷ 64 ≈ 43 step/epoch → '
+   '논문 설정 10 epoch ≈ 430 step, `VQARAD_REGULARIZE=True`(과적합 완화: lr 5e-5 · 5 epoch · wd 0.05 · LoRA dropout 0.05 · warmup 0.1) ≈ 215 step. '
+   '완화 설정은 논문 설정이 아니므로 결과를 논문 재현 행과 구분해 보고한다.')
 code("BASELINE = {}\nBASELINE['vqa_rad'] = run_baseline('vqa_rad')")
 md('## 8. SLAKE 베이스라인 (A100 방식)\n논문 Phi3V-Med: 82.02 / 87.02 / **83.98**.')
 code("BASELINE['slake'] = run_baseline('slake')")
