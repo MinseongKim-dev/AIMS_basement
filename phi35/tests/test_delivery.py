@@ -66,7 +66,7 @@ def _commands():
     for line in text.split('\n'):
         m = re.search(r'!python (-m phi35cfg\.(\w+)|tests/gpu_check\.py) (.*)$', line.strip())
         if m:
-            args = m.group(3).replace('{DATASET}', 'vqarad').replace('{RUNS}', '1=x').replace('{RESUME}', '').replace('{IDX_ARGS}', '0')
+            args = m.group(3).replace('{DATASET}', 'vqarad').replace('{RUNS}', '1=x').replace('{RESUME}', '').replace('{IDX_ARGS}', '0').replace('{SENTENCE_FLAG}', '')
             yield m.group(2) or 'gpu_check', shlex.split(re.sub(r'\{[^}]*\}', 'x', args))
 
 

@@ -28,9 +28,9 @@ COLUMNS = (('baseline', 'Med-Phi3.5V Original Output'), ('rag', 'w/ RAG'), ('exp
 STOP = frozenset('a an the of in on at to is are was were be been it its this that these those and or by for with as from '
                  'there which what where who how does do did has have according information provided reference text '
                  'image picture shows shown mentioned located found can seen appears'.split())
-FIG_WIDTH = 26          # inches: wide cells keep a fixed font size readable
-CELL_H = .42            # inches per token row
-TOKEN_FONT, TEXT_FONT = 9, 9
+FIG_WIDTH = 22          # inches: wide cells keep a fixed font size readable
+TOKEN_FONT, TEXT_FONT = 11, 10
+CELL_ASPECT = .45       # cell height / width: the grid keeps this shape however tall the example row is
 HIGHLIGHT, ADDED = '#c08ab0', '#e3a52a'      # expert highlights the reference / manually adds text
 HIT, MISS = '#1fbf3f', '#e02020'
 
@@ -38,7 +38,7 @@ HIT, MISS = '#1fbf3f', '#e02020'
 
 def find_candidates(rows, base, rag, cfg_gt, answer_type='OPEN'):
     """Selected questions (those in cfg_gt) of one answer type, by outcome of the three rows (original scoring).
-    fixed: baseline and RAG fully wrong, Expert-CFG fully right. regressed: RAG fully right, Expert-CFG fully wrong."""
+    fixed (longest output first): baseline and RAG fully wrong, Expert-CFG fully right. regressed: RAG fully right, Expert-CFG fully wrong."""
     out = {'fixed': [], 'regressed': []}
     for r in rows:
         i = r['idx']
@@ -47,10 +47,12 @@ def find_candidates(rows, base, rag, cfg_gt, answer_type='OPEN'):
         s = [vs.score_phi({**r, 'prediction': x[i]['prediction']}) for x in (base, rag, cfg_gt)]
         item = {'idx': i, 'question': r['question'], 'answer': r['answer'], 'baseline': base[i]['prediction'],
                 'rag': rag[i]['prediction'], 'expert_cfg': cfg_gt[i]['prediction']}
+        item['words'] = max(len(item[k].split()) for k in ('baseline', 'rag', 'expert_cfg'))
         if s[0] == 0 and s[1] == 0 and s[2] == 1:
             out['fixed'].append(item)
         elif s[1] == 1 and s[2] == 0:
             out['regressed'].append(item)
+    out['fixed'].sort(key=lambda c: -c['words'])          # longer outputs show more tokens; ties keep the question order
     return out
 
 
@@ -65,6 +67,17 @@ def words(trace):
     return out
 
 
+def same_word(a, b):
+    """Equal words, or word forms sharing a long prefix (pancreas ~ pancreatic, lung ~ lungs)."""
+    if a == b:
+        return True
+    short = min(len(a), len(b))
+    if short < 4:
+        return False
+    common = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), short)
+    return common >= max(4, -(-3 * short // 4))
+
+
 def mark_words(trace, answer, question):
     """{word position: 'hit' | 'miss'} for the content words of a decoding (see the module docstring)."""
     answer_words, question_words = set(vs.normalize(answer)), set(vs.normalize(question))
@@ -73,7 +86,7 @@ def mark_words(trace, answer, question):
         tokens = vs.normalize(w['text'])
         if not tokens or tokens[0] in STOP:
             continue
-        if tokens[0] in answer_words:
+        if any(same_word(tokens[0], a) for a in answer_words):
             marks[k] = 'hit'
         elif tokens[0] not in question_words:
             marks[k] = 'miss'
@@ -120,6 +133,33 @@ def reference_segments(plain, annotated, highlights):
     return segments
 
 
+def shorten_segments(segments, max_words=36):
+    """A long reference (a concatenated train QA document) cut to about max_words words around the expert text,
+    with an ellipsis where text was dropped."""
+    flat = [(w, style) for text, style in segments for w in text.split()]
+    n = len(flat)
+    if n <= max_words:
+        return segments
+    marked = [i for i, (_, style) in enumerate(flat) if style]
+    if marked:
+        lo, hi = marked[0], marked[-1]
+        spare = max(max_words - (hi - lo + 1), 0)
+        start = max(0, lo - spare * 2 // 3)
+        end = min(n, hi + 1 + (spare - (lo - start)))
+        start = max(0, end - max_words)
+    else:
+        start, end = 0, max_words
+    out = [('…', None)] if start > 0 else []
+    for w, style in flat[start:end]:
+        if out and out[-1][1] == style and out[-1][0] != '…':
+            out[-1] = (out[-1][0] + ' ' + w, style)
+        else:
+            out.append((w, style))
+    if end < n:
+        out.append(('…', None))
+    return out
+
+
 def _box_polygon(first, last, per_row):
     """Outline of the cells first..last of a grid that wraps every per_row cells."""
     r0, c0 = divmod(first, per_row)
@@ -129,12 +169,25 @@ def _box_polygon(first, last, per_row):
     return [(c0, r0), (per_row, r0), (per_row, r1), (c1 + 1, r1), (c1 + 1, r1 + 1), (0, r1 + 1), (0, r0 + 1), (c0, r0 + 1)]
 
 
+def sentence_question(question):
+    """The question with a request for one complete sentence (the illustrative --sentence decoding)."""
+    return f'{question} Answer in one complete sentence.'
+
+
+def footnote(examples):
+    note = 'Expert-CFG column: relaxed row (the test answer is the annotation). Qualitative example.'
+    if any(e.get('sentence') for e in examples):
+        note += ' Sentence-prompt decoding ("Answer in one complete sentence."): illustrative, not the evaluated outputs.'
+    return note
+
+
 def _draw_tokens(ax, trace, marks, cmap, per_row):
     from matplotlib.patches import Polygon, Rectangle
     n_rows = max(1, -(-len(trace) // per_row))
     ax.set_xlim(0, per_row)
     ax.set_ylim(n_rows, 0)
     ax.axis('off')
+    ax.set_aspect(CELL_ASPECT, adjustable='box', anchor='N')
     for i, t in enumerate(trace):
         r, c = divmod(i, per_row)
         ax.add_patch(Rectangle((c, r), 1, 1, facecolor=cmap((t['p'] - .2) / .7), edgecolor='white', linewidth=.8))
@@ -177,11 +230,14 @@ def _flow(ax, paragraphs, fontsize=TEXT_FONT):
 def _text_paragraphs(e):
     return [[('Question:', 'label'), (e['question'], None)], [('GT:', 'label'), (str(e['answer']), None)],
             [('Reference:', 'label'),
-             *reference_segments(e.get('reference_plain', e['reference']), e['reference'], e.get('highlights', []))]]
+             *shorten_segments(reference_segments(e.get('reference_plain', e['reference']), e['reference'],
+                                                 e.get('highlights', [])))]]
 
 
 def _per_row(e):
-    return 5 if max(len(e['columns'][k]) for k, _ in COLUMNS) > 40 else 4
+    """Cells per grid row: few cells (short answers) are drawn larger."""
+    longest = max(len(e['columns'][k]) for k, _ in COLUMNS)
+    return 5 if longest > 40 else 4 if longest > 12 else 3
 
 
 def plot_figure(examples, output, dpi=160):
@@ -197,8 +253,9 @@ def plot_figure(examples, output, dpi=160):
     heights = []
     for e in examples:
         rows = max(-(-len(e['columns'][k]) // _per_row(e)) for k, _ in COLUMNS)
-        chars = sum(len(str(e[k])) for k in ('question', 'answer', 'reference'))
-        heights.append(max(2.3, rows * CELL_H + .4, chars / 50 * .19 + 1.3))
+        chars = sum(len(str(e[k])) for k in ('question', 'answer')) + min(len(str(e['reference'])), 260)
+        cell_h = CELL_ASPECT * FIG_WIDTH * .925 * 320 / 1565 / _per_row(e)         # inches of one token row
+        heights.append(max(2.0, rows * cell_h + .5, chars / 50 * .19 + 1.0))
     fig = plt.figure(figsize=(FIG_WIDTH, sum(heights) + 1.3), dpi=dpi)
     grid = fig.add_gridspec(n, 5, width_ratios=[245, 222, 320, 320, 320], height_ratios=heights,
                             left=.01, right=.935, top=1 - .5 / (sum(heights) + 1.3), bottom=.8 / (sum(heights) + 1.3),
@@ -231,8 +288,7 @@ def plot_figure(examples, output, dpi=160):
                              (.2, ADDED, 'Expert manually adds additional text')):
         legend.text(0, y, label, fontsize=TEXT_FONT + 1, va='center', fontweight='bold', color='black',
                     bbox={'facecolor': colour, 'edgecolor': 'none', 'pad': 3})
-    fig.text(.99, .004, 'Expert-CFG column: relaxed row (the test answer is the annotation). Qualitative example.',
-             fontsize=7, ha='right', va='bottom', color='#666666')
+    fig.text(.99, .004, footnote(examples), fontsize=7, ha='right', va='bottom', color='#666666')
     fig.savefig(output, dpi=dpi)
     plt.close(fig)
 
@@ -257,6 +313,8 @@ def build_parser():
             s.add_argument('--retrieval', required=True)
             s.add_argument('--idx', type=int, nargs='+', required=True)
             s.add_argument('--output', required=True)
+            s.add_argument('--sentence', action='store_true',
+                           help='ask for one complete sentence (illustrative; not the evaluated decoding)')
         if name == 'plot':
             s.add_argument('--trace', nargs='+', required=True, help='one or more trace files, drawn in this order')
             s.add_argument('--output', required=True)
@@ -267,10 +325,10 @@ def _candidates(a):
     rows, _ = load_split(a.dataset, 'test', a.image_root, a.data_root, check_images=False)
     found = find_candidates(rows, read_predictions(a.baseline), read_predictions(a.rag), read_predictions(a.cfg_gt),
                             a.answer_type)
-    for kind, label in (('fixed', 'baseline and RAG wrong -> Expert-CFG right'), ('regressed', 'RAG right -> Expert-CFG wrong')):
+    for kind, label in (('fixed', 'baseline and RAG wrong -> Expert-CFG right, longest output first'), ('regressed', 'RAG right -> Expert-CFG wrong')):
         print(f'\n[{kind}] {label}: {len(found[kind])}')
         for c in found[kind][:a.limit]:
-            print(f'  idx {c["idx"]:4d} | Q: {c["question"][:60]} | GT: {c["answer"][:30]} | base: {c["baseline"][:30]}'
+            print(f'  idx {c["idx"]:4d} | {c["words"]:2d}w | Q: {c["question"][:60]} | GT: {c["answer"][:30]} | base: {c["baseline"][:30]}'
                   f' | rag: {c["rag"][:30]} | cfg: {c["expert_cfg"][:30]}')
 
 
@@ -285,13 +343,15 @@ def _trace(a):
         from PIL import Image
         with Image.open(Path(images) / r['image']) as im:
             image = im.convert('RGB')
-        run = lambda *args: generation.generate(model, processor, image, r['question'], *args, return_trace=True)  # noqa: E731
-        columns = {'baseline': run()['trace'], 'rag': run(ref)['trace'],
-                   'expert_cfg_gt': run(gt_ref, highlights, cfg)['trace']}
+        asked = sentence_question(r['question']) if a.sentence else r['question']
+        run = lambda *args: generation.generate(model, processor, image, asked, *args, return_trace=True)  # noqa: E731
+        results = {'baseline': run(), 'rag': run(ref), 'expert_cfg_gt': run(gt_ref, highlights, cfg)}
+        scores = {k: vs.score_phi({**r, 'prediction': v['prediction']}) for k, v in results.items()}
         out.append({'idx': i, 'dataset': a.dataset, 'image': r['image'], 'question': r['question'],
                     'answer': r['answer'], 'reference_plain': ref, 'reference': gt_ref, 'highlights': highlights,
-                    'columns': columns})
-        print(f'idx {i}: {r["question"][:60]}', flush=True)
+                    'sentence': a.sentence, 'predictions': {k: v['prediction'] for k, v in results.items()},
+                    'scores': scores, 'columns': {k: v['trace'] for k, v in results.items()}})
+        print(f'idx {i}: {r["question"][:60]} | scores {scores}', flush=True)
     Path(a.output).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     print('Trace:', a.output)
 

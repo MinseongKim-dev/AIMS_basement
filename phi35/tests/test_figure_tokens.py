@@ -1,12 +1,15 @@
 """Candidate choice, word marking and the token figure (CPU). Run: python phi35/tests/test_figure_tokens.py"""
+import json
 import tempfile
 from pathlib import Path
 
 from PIL import Image
 
+import _fakes as F
 from _util import raises, run
 
-from phi35cfg.figure_tokens import (build_parser, find_candidates, mark_words, plot_figure, reference_segments, spans,  # noqa: E402
+from phi35cfg import figure_tokens as ft  # noqa: E402
+from phi35cfg.figure_tokens import (build_parser, find_candidates, mark_words, plot_figure, footnote, reference_segments, sentence_question, shorten_segments, spans,  # noqa: E402
                                     words)
 
 
@@ -27,6 +30,15 @@ def test_fixed_candidates_need_both_baselines_wrong_and_cfg_right():
     assert [c['idx'] for c in found['fixed']] == [0, 4]          # 1: rag already right; 2: cfg wrong; 3: not selected
     assert found['fixed'][0]['baseline'] == 'liver' and found['fixed'][0]['expert_cfg'] == 'the pancreatic head'
     assert found['regressed'] == []
+
+
+def test_fixed_candidates_are_listed_longest_output_first():
+    rows = [_rec(i, '', 'a b c') for i in range(3)]
+    base = {i: _rec(i, 'x', 'a b c') for i in range(3)}
+    rag = {i: _rec(i, 'y', 'a b c') for i in range(3)}
+    cfg = {0: _rec(0, 'a b c', 'a b c'), 1: _rec(1, 'c b a b', 'a b c'), 2: _rec(2, 'b c a', 'a b c')}
+    found = find_candidates(rows, base, rag, cfg)['fixed']
+    assert [c['idx'] for c in found] == [1, 0, 2] and found[0]['words'] == 4     # ties keep the question order
 
 
 def test_regressed_candidates_are_rag_right_cfg_wrong():
@@ -57,6 +69,12 @@ def test_mark_words_green_for_answer_words_red_for_other_content_words():
     assert marks == {1: 'hit', 2: 'miss'}                         # word indexes; 'the' is a stop word, not boxed
 
 
+def test_mark_words_matches_word_forms_of_the_answer():
+    trace = [T('pan', .9, True), T('cre', .9, False), T('atic', .9, False), T('lungs', .9, True), T('cat', .9, True)]
+    marks = mark_words(trace, answer='pancreas lung', question='Where?')
+    assert marks == {0: 'hit', 1: 'hit', 2: 'miss'}              # pancreatic ~ pancreas, lungs ~ lung, cat is not a hit
+
+
 def test_mark_words_ignores_question_words_and_template_words():
     trace = [T('according', .9, True), T('to', .9, True), T('mass', .9, True), T('liver', .9, True)]
     assert mark_words(trace, answer='kidney', question='Where is the mass?') == {3: 'miss'}
@@ -77,6 +95,66 @@ def test_spans_join_neighbouring_pieces_of_one_kind_and_keep_stop_words_between(
     marks = mark_words(trace, answer='pancreas head', question='Where?')
     assert spans(trace, marks) == [('hit', 1, 6), ('miss', 7, 7)]          # piece ranges, inclusive; 'of the' is absorbed
     assert spans(trace, {}) == []
+
+
+def test_shorten_keeps_short_references_and_the_marked_text_of_long_ones():
+    short = [('a b c', None), ('d', 'highlight')]
+    assert shorten_segments(short, max_words=10) == short
+    long = [(' '.join(f'w{i}' for i in range(60)), None), ('cavum vergae', 'highlight'), ('.', None)]
+    out = shorten_segments(long, max_words=20)
+    text = ' '.join(t for t, _ in out)
+    assert text.startswith('…') and ('cavum vergae', 'highlight') in out
+    assert len(text.split()) <= 22 and 'w0' not in text.split()
+
+
+def test_shorten_without_marked_text_keeps_the_start():
+    out = shorten_segments([(' '.join(f'w{i}' for i in range(60)), None)], max_words=10)
+    assert [t for t, _ in out] == ['w0 w1 w2 w3 w4 w5 w6 w7 w8 w9', '…']
+
+
+def test_sentence_question_asks_for_one_sentence_and_keeps_the_question():
+    q = sentence_question('Where is the mass?')
+    assert q.startswith('Where is the mass?') and 'sentence' in q and q != 'Where is the mass?'
+
+
+def test_footnote_names_the_relaxed_row_and_the_sentence_prompt():
+    plain = footnote([{'sentence': False}])
+    assert 'relaxed' in plain and 'sentence' not in plain
+    marked = footnote([{'sentence': False}, {'sentence': True}])
+    assert 'relaxed' in marked and 'sentence' in marked and 'not the evaluated' in marked
+
+
+def _trace_run(sentence):
+    proc, model = F.Processor(), F.Model()
+    with tempfile.TemporaryDirectory() as d:
+        Image.new('RGB', (4, 4)).save(Path(d) / 'a.jpg')
+        rows = [{'idx': 0, 'image': 'a.jpg', 'question': 'Where is the mass?', 'answer': 'a b', 'answer_type': 'OPEN'}]
+        saved = (ft.load_split, ft.load_retrieval, ft.model_lib.load)
+        ft.load_split = lambda *args, **kw: (rows, d)
+        ft.load_retrieval = lambda *args: [{'reference': 'ref text', 'file_highlights': ['finding']}]
+        ft.model_lib.load = lambda *args: (model, proc, {})
+        try:
+            out = Path(d) / 'trace.json'
+            argv = ['trace', '--dataset', 'vqarad', '--image-root', d, '--base-dir', 'b', '--adapter', 'a',
+                    '--retrieval', 'r', '--idx', '0', '--output', str(out)] + (['--sentence'] if sentence else [])
+            ft.main(argv)
+            return json.loads(out.read_text(encoding='utf-8')), proc
+        finally:
+            ft.load_split, ft.load_retrieval, ft.model_lib.load = saved
+
+
+def test_trace_saves_three_columns_with_scores_and_the_asked_question():
+    (e,), proc = _trace_run(sentence=False)
+    assert set(e['columns']) == {'baseline', 'rag', 'expert_cfg_gt'} and e['sentence'] is False
+    assert e['predictions']['baseline'] == 'a b' and e['scores'] == {'baseline': 1.0, 'rag': 1.0, 'expert_cfg_gt': 1.0}
+    assert e['columns']['baseline'][-1]['token'] == '<|end|>' and e['reference'].startswith('ref text')
+    assert all('sentence' not in call[0] for call in proc.calls)
+
+
+def test_trace_sentence_flag_changes_only_the_model_input():
+    (e,), proc = _trace_run(sentence=True)
+    assert e['sentence'] is True and e['question'] == 'Where is the mass?'        # the figure shows the original question
+    assert all('complete sentence' in call[0] for call in proc.calls) and len(proc.calls) == 3
 
 
 def test_plot_writes_a_png():
