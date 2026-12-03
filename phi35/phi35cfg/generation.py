@@ -212,7 +212,7 @@ def teacher_forced_trace(model, processor, image, question, prediction, referenc
 
     def step():
         out = model(input_ids=seq.clone(), attention_mask=torch.ones_like(seq), pixel_values=pixels,
-                    image_sizes=sizes, use_cache=False)
+                    image_sizes=sizes, use_cache=True)             # as generate()'s first pass: the uncached path differs here
         logp = out.logits[:, -1].float().log_softmax(-1)
         return guided_logp(logp, cfg.gamma) if guided else logp[0]
 
