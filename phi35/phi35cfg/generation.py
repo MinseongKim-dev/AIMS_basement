@@ -179,6 +179,51 @@ def generate(model, processor, image, question, reference=None, highlights=None,
     return result
 
 
+@torch.no_grad()
+def teacher_forced_trace(model, processor, image, question, prediction, reference=None, highlights=None,
+                         cfg: CFGConfig = None):
+    """Token probabilities of a given answer (and the stop token) in one forward pass over prompt + answer, under
+    the same setting as generate(): plain, or guided (eq. 8) when cfg and a highlight token are given.
+    [{'token', 'p', 'start', 'greedy'}]; greedy: the token is what greedy decoding would choose at that step."""
+    tok = processor.tokenizer
+    device = model.get_input_embeddings().weight.device
+    highlights = [h for h in highlights or [] if h and h.strip()] if cfg is not None else []
+    batch, mask = _inputs(processor, image, build_prompt(tok, question, reference), highlights, device)
+    m = None
+    if highlights:
+        if mask is None:
+            raise RuntimeError("the processor returned no highlight mask: use the authors' processor")
+        m = (mask[0] == 1).float().to(device)
+    guided = m is not None and int(m.sum()) > 0
+    B = 2 if guided else 1
+    end_id = tok.convert_tokens_to_ids(END_TOKEN)
+    answer = tok(prediction, add_special_tokens=False, return_tensors='pt')['input_ids'].to(device).long()
+    answer = torch.cat([answer, torch.tensor([[end_id]], dtype=torch.long, device=device)], 1)
+    L, n = batch['input_ids'].shape[1], answer.shape[1]
+    ids = torch.cat([batch['input_ids'], answer], 1).repeat(B, 1)
+    pixels = batch['pixel_values'].repeat(B, *[1] * (batch['pixel_values'].dim() - 1))
+    sizes = batch['image_sizes'].repeat(B, 1)
+    hooks = get_hooks(model) if guided else None
+    try:
+        if guided:
+            hooks.set(torch.stack([torch.ones_like(m), 1 - (1 - cfg.alpha) * m]),
+                      torch.stack([math.log(cfg.beta) * m, -cfg.delta * m]))
+        logits = model(input_ids=ids.clone(), attention_mask=torch.ones_like(ids), pixel_values=pixels,
+                       image_sizes=sizes, use_cache=False).logits
+    finally:
+        if guided:
+            hooks.clear()
+    logp = logits[:, L - 1:L - 1 + n].float().log_softmax(-1)                    # (B, n, V)
+    chosen = (cfg.gamma * logp[0] - (cfg.gamma - 1) * logp[1]).log_softmax(-1) if guided else logp[0]
+    given = answer[0]
+    p = chosen.gather(-1, given[:, None])[:, 0].exp().tolist()
+    greedy = (chosen.argmax(-1) == given).tolist()
+    pieces = tok.convert_ids_to_tokens(given.tolist())
+    pieces[-1] = END_TOKEN
+    return [{'token': t.replace('▁', ''), 'p': q, 'start': i == 0 or t.startswith('▁') or i == n - 1,
+             'greedy': g} for i, (t, q, g) in enumerate(zip(pieces, p, greedy))]
+
+
 def _text(processor, ids):
     text = processor.batch_decode(torch.tensor([ids], dtype=torch.long), skip_special_tokens=True,
                                   clean_up_tokenization_spaces=False)[0]

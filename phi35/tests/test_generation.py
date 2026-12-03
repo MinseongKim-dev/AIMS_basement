@@ -9,7 +9,7 @@ from _util import raises, run
 import _fakes as F
 
 from phi35cfg.generation import (CFGConfig, CFGHooks, answer_entropy, build_prompt, generate,  # noqa: E402
-                                 get_hooks, guided_logp)
+                                 get_hooks, guided_logp, teacher_forced_trace)
 
 IMG = Image.new('RGB', (4, 4))
 
@@ -106,6 +106,26 @@ def test_trace_probability_comes_from_the_distribution_that_chose_the_token():
     assert abs(r['trace'][0]['p'] - math.exp(1.0) / (2 * math.exp(1.0) + 8)) < 1e-6
     g = generate(F.Model(table=table), F.Processor(), IMG, 'q', 'ref', ['finding'], CFGConfig(), return_trace=True)
     assert len(g['trace']) == 3 and all(0.0 < t['p'] <= 1.0 for t in g['trace'])
+
+
+def test_teacher_forced_trace_scores_the_given_text_and_the_stop_token():
+    r = teacher_forced_trace(F.Model(), F.Processor(), IMG, 'q', 'a b')
+    assert [t['token'] for t in r] == ['a', 'b', '<|end|>'] and [t['start'] for t in r] == [True, False, True]
+    assert all(t['greedy'] for t in r) and all(0.99 < t['p'] <= 1.0 for t in r)
+
+
+def test_teacher_forced_trace_flags_tokens_the_model_would_not_choose():
+    r = teacher_forced_trace(F.Model(), F.Processor(), IMG, 'q', 'b a')       # the fake model wants 'a b'
+    assert [t['greedy'] for t in r] == [False, False, True] and r[0]['p'] < 0.01
+
+
+def test_teacher_forced_trace_with_guidance_uses_two_branches_and_clears_the_hooks():
+    model, proc = F.Model(), F.Processor()
+    r = teacher_forced_trace(model, proc, IMG, 'q', 'a b', 'ref', ['finding'], CFGConfig())
+    assert len(r) == 3 and all(0.0 < t['p'] <= 1.0 for t in r) and all(c['B'] == 2 for c in model.calls)
+    assert len(model.calls) == 1                                              # one forward over prompt and answer
+    assert get_hooks(model).attn_bias is None and get_hooks(model).embed_scale is None
+    assert abs(float(model.masks[0][0, 0, 0, 2]) - math.log(3)) < 1e-6        # the same bias as in decoding
 
 
 def test_max_new_tokens_and_eos():

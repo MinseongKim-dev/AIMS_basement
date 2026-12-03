@@ -181,6 +181,8 @@ def sentence_question(question):
 
 def footnote(examples):
     note = 'Expert-CFG column: relaxed row (the test answer is the annotation). Qualitative example.'
+    if any(e.get('teacher_forced') for e in examples):
+        note += ' Token probabilities are teacher-forced on the evaluated outputs.'
     if any(e.get('sentence') for e in examples):
         note += ' Sentence-prompt decoding ("Answer in one complete sentence."): illustrative, not the evaluated outputs.'
     return note
@@ -322,6 +324,9 @@ def build_parser():
                            help='evaluated predictions to reproduce, e.g. baseline=test_predictions.json '
                                 'rag=rag100.jsonl expert_cfg_gt=expert_cfg5_gt.jsonl; a column that differs means '
                                 'this run does not behave like the evaluation')
+            s.add_argument('--teacher-force', action='store_true',
+                           help='draw the evaluated outputs (needs --compare for all three columns): the token '
+                                'probabilities are computed on them instead of decoding again')
             s.add_argument('--sentence', action='store_true',
                            help='ask for one complete sentence (illustrative; not the evaluated decoding)')
         if name == 'plot':
@@ -351,6 +356,8 @@ def _trace(a):
             raise SystemExit(f'--compare takes COLUMN=FILE with COLUMN in {[c for c, _ in COLUMNS]}, got {item!r}')
         released[column] = read_predictions(path)
         check_records(rows, released[column], Path(path).name)
+    if a.teacher_force and (a.sentence or set(released) != {k for k, _ in COLUMNS}):
+        raise SystemExit('--teacher-force needs --compare for baseline, rag and expert_cfg_gt, and excludes --sentence')
     model, processor, meta = model_lib.load(a.base_dir, a.adapter)
     print('Runtime:', json.dumps({k: meta.get(k) for k in ('gpu', 'precision', 'attn', 'num_crops', 'versions')}), flush=True)
     cfg, out = generation.CFGConfig(), []
@@ -362,17 +369,31 @@ def _trace(a):
             image = im.convert('RGB')
         asked = sentence_question(r['question']) if a.sentence else r['question']
         run = lambda *args: generation.generate(model, processor, image, asked, *args, return_trace=True)  # noqa: E731
-        results = {'baseline': run(), 'rag': run(ref), 'expert_cfg_gt': run(gt_ref, highlights, cfg)}
+        if a.teacher_force:
+            force = lambda pred, *args: {'prediction': pred, 'trace': generation.teacher_forced_trace(  # noqa: E731
+                model, processor, image, asked, pred, *args)}
+            given = {k: released[k][i]['prediction'] for k, _ in COLUMNS}
+            results = {'baseline': force(given['baseline']), 'rag': force(given['rag'], ref),
+                       'expert_cfg_gt': force(given['expert_cfg_gt'], gt_ref, highlights, cfg)}
+        else:
+            results = {'baseline': run(), 'rag': run(ref), 'expert_cfg_gt': run(gt_ref, highlights, cfg)}
         scores = {k: vs.score_phi({**r, 'prediction': v['prediction']}) for k, v in results.items()}
         matches = {k: None for k, _ in COLUMNS}
         for k, records in released.items():
-            if a.sentence or i not in records:                     # sentence decoding is not the evaluated one
+            if a.sentence or a.teacher_force or i not in records:                     # sentence decoding is not the evaluated one
                 continue
             matches[k] = results[k]['prediction'] == records[i]['prediction']
             if not matches[k]:
                 print(f'WARNING idx {i} {k}: gave {results[k]["prediction"]!r} but the evaluated prediction is '
                       f'{records[i]["prediction"]!r}: this run does not behave like the evaluation '
                       f'(environment: GPU, library versions, adapter); do not draw it', flush=True)
+        top_choice = {k: sum(t.get('greedy', True) for t in v['trace']) / len(v['trace']) for k, v in results.items()}
+        if a.teacher_force:
+            for k, share in top_choice.items():
+                if share < 1:
+                    print(f'WARNING idx {i} {k}: only {share:.0%} of the evaluated tokens are the top choice of this runtime '
+                          f'(numerical drift between the evaluation and this run); the probabilities are still those of '
+                          f'the evaluated output', flush=True)
         ended = {k: v['trace'][-1]['token'] == generation.END_TOKEN for k, v in results.items()}
         for k in [k for k, done in ended.items() if not done]:
             print(f'WARNING idx {i} {k}: the output did not end (hit the length limit): often a degenerate decoding, '
@@ -380,7 +401,7 @@ def _trace(a):
         out.append({'idx': i, 'dataset': a.dataset, 'image': r['image'], 'question': r['question'],
                     'answer': r['answer'], 'reference_plain': ref, 'reference': gt_ref, 'highlights': highlights,
                     'sentence': a.sentence, 'predictions': {k: v['prediction'] for k, v in results.items()},
-                    'scores': scores, 'ended': ended, 'matches_evaluated': matches, 'columns': {k: v['trace'] for k, v in results.items()}})
+                    'scores': scores, 'ended': ended, 'matches_evaluated': matches, 'teacher_forced': a.teacher_force, 'top_choice': top_choice, 'columns': {k: v['trace'] for k, v in results.items()}})
         print(f'idx {i}: {r["question"][:60]} | scores {scores}', flush=True)
         print('  predictions: ' + ' | '.join(f'{k}: {v["prediction"][:70]!r}' for k, v in results.items()), flush=True)
     Path(a.output).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')

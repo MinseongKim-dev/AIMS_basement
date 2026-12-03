@@ -126,7 +126,7 @@ def test_footnote_names_the_relaxed_row_and_the_sentence_prompt():
     assert 'relaxed' in marked and 'sentence' in marked and 'not the evaluated' in marked
 
 
-def _trace_run(sentence, script=(2, 3, F.END), released=None):
+def _trace_run(sentence, script=(2, 3, F.END), released=None, teacher=False):
     """released: {column: prediction written to a file the way the evaluation does}."""
     proc, model = F.Processor(), F.Model(script=script)
     with tempfile.TemporaryDirectory() as d:
@@ -144,7 +144,7 @@ def _trace_run(sentence, script=(2, 3, F.END), released=None):
                 path.write_text(json.dumps({**rows[0], 'prediction': prediction}) + chr(10), encoding='utf-8')
                 compare.append(f'{column}={path}')
             argv = ['trace', '--dataset', 'vqarad', '--image-root', d, '--base-dir', 'b', '--adapter', 'a',
-                    '--retrieval', 'r', '--idx', '0', '--output', str(out)] + (['--sentence'] if sentence else []) \
+                    '--retrieval', 'r', '--idx', '0', '--output', str(out)] + (['--sentence'] if sentence else []) + (['--teacher-force'] if teacher else []) \
                 + (['--compare'] + compare if compare else [])
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
@@ -184,6 +184,29 @@ def test_trace_compares_each_column_with_its_evaluated_prediction():
     assert 'WARNING idx 0 rag' in log and "'a b'" in log and 'something else' in log and 'environment' in log
     (e,), _, log = _trace_run(sentence=False)
     assert e['matches_evaluated'] == {'baseline': None, 'rag': None, 'expert_cfg_gt': None}
+
+
+ALL = {'baseline': 'a b', 'rag': 'a b', 'expert_cfg_gt': 'a b'}
+
+
+def test_teacher_force_draws_the_evaluated_outputs_even_when_decoding_would_differ():
+    (e,), _, log = _trace_run(sentence=False, script=(3, 2, F.END), released=ALL, teacher=True)   # free decoding: 'b a'
+    assert e['teacher_forced'] is True and e['predictions'] == ALL
+    assert [t['token'] for t in e['columns']['baseline']] == ['a', 'b', '<|end|>']
+    assert all(abs(v - 1 / 3) < 1e-9 for v in e['top_choice'].values())        # only the stop token is what it would choose
+    assert 'WARNING idx 0 baseline' in log and 'top choice' in log and 'evaluated prediction is' not in log
+
+
+def test_teacher_force_needs_every_column_and_excludes_sentence():
+    for kwargs in (dict(released=None), dict(released={'baseline': 'a b'})):
+        with raises(SystemExit):
+            _trace_run(sentence=False, teacher=True, **kwargs)
+    with raises(SystemExit):
+        _trace_run(sentence=True, released=ALL, teacher=True)
+
+
+def test_footnote_mentions_teacher_forcing():
+    assert 'teacher-forced' in footnote([{'teacher_forced': True}]) and 'teacher-forced' not in footnote([{}])
 
 
 def test_trace_log_shows_the_predictions():
