@@ -318,8 +318,10 @@ def build_parser():
             s.add_argument('--retrieval', required=True)
             s.add_argument('--idx', type=int, nargs='+', required=True)
             s.add_argument('--output', required=True)
-            s.add_argument('--compare-baseline', help='released baseline predictions (test_predictions.json): the '
-                           'Baseline column must reproduce them, otherwise this run does not behave like the evaluation')
+            s.add_argument('--compare', nargs='+', metavar='COLUMN=FILE',
+                           help='evaluated predictions to reproduce, e.g. baseline=test_predictions.json '
+                                'rag=rag100.jsonl expert_cfg_gt=expert_cfg5_gt.jsonl; a column that differs means '
+                                'this run does not behave like the evaluation')
             s.add_argument('--sentence', action='store_true',
                            help='ask for one complete sentence (illustrative; not the evaluated decoding)')
         if name == 'plot':
@@ -342,9 +344,13 @@ def _candidates(a):
 def _trace(a):
     rows, images = load_split(a.dataset, 'test', a.image_root, a.data_root)
     retrieval = load_retrieval(a.retrieval, rows)
-    released = read_predictions(a.compare_baseline) if a.compare_baseline else None
-    if released is not None:
-        check_records(rows, released, Path(a.compare_baseline).name)
+    released = {}
+    for item in a.compare or []:
+        column, _, path = item.partition('=')
+        if column not in dict(COLUMNS) or not path:
+            raise SystemExit(f'--compare takes COLUMN=FILE with COLUMN in {[c for c, _ in COLUMNS]}, got {item!r}')
+        released[column] = read_predictions(path)
+        check_records(rows, released[column], Path(path).name)
     model, processor, meta = model_lib.load(a.base_dir, a.adapter)
     print('Runtime:', json.dumps({k: meta.get(k) for k in ('gpu', 'precision', 'attn', 'num_crops', 'versions')}), flush=True)
     cfg, out = generation.CFGConfig(), []
@@ -358,12 +364,14 @@ def _trace(a):
         run = lambda *args: generation.generate(model, processor, image, asked, *args, return_trace=True)  # noqa: E731
         results = {'baseline': run(), 'rag': run(ref), 'expert_cfg_gt': run(gt_ref, highlights, cfg)}
         scores = {k: vs.score_phi({**r, 'prediction': v['prediction']}) for k, v in results.items()}
-        matches = None
-        if released is not None and not a.sentence:
-            matches = results['baseline']['prediction'] == released[i]['prediction']
-            if not matches:
-                print(f'WARNING idx {i}: the Baseline column gave {results["baseline"]["prediction"]!r} but the evaluated '
-                      f'baseline is {released[i]["prediction"]!r}: this run does not behave like the evaluation '
+        matches = {k: None for k, _ in COLUMNS}
+        for k, records in released.items():
+            if a.sentence or i not in records:                     # sentence decoding is not the evaluated one
+                continue
+            matches[k] = results[k]['prediction'] == records[i]['prediction']
+            if not matches[k]:
+                print(f'WARNING idx {i} {k}: gave {results[k]["prediction"]!r} but the evaluated prediction is '
+                      f'{records[i]["prediction"]!r}: this run does not behave like the evaluation '
                       f'(environment: GPU, library versions, adapter); do not draw it', flush=True)
         ended = {k: v['trace'][-1]['token'] == generation.END_TOKEN for k, v in results.items()}
         for k in [k for k, done in ended.items() if not done]:
@@ -372,8 +380,9 @@ def _trace(a):
         out.append({'idx': i, 'dataset': a.dataset, 'image': r['image'], 'question': r['question'],
                     'answer': r['answer'], 'reference_plain': ref, 'reference': gt_ref, 'highlights': highlights,
                     'sentence': a.sentence, 'predictions': {k: v['prediction'] for k, v in results.items()},
-                    'scores': scores, 'ended': ended, 'matches_evaluated_baseline': matches, 'columns': {k: v['trace'] for k, v in results.items()}})
+                    'scores': scores, 'ended': ended, 'matches_evaluated': matches, 'columns': {k: v['trace'] for k, v in results.items()}})
         print(f'idx {i}: {r["question"][:60]} | scores {scores}', flush=True)
+        print('  predictions: ' + ' | '.join(f'{k}: {v["prediction"][:70]!r}' for k, v in results.items()), flush=True)
     Path(a.output).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     print('Trace:', a.output)
 
