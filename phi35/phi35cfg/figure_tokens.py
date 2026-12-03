@@ -169,6 +169,11 @@ def _box_polygon(first, last, per_row):
     return [(c0, r0), (per_row, r0), (per_row, r1), (c1 + 1, r1), (c1 + 1, r1 + 1), (0, r1 + 1), (0, r0 + 1), (c0, r0 + 1)]
 
 
+def token_label(token):
+    """The text of a token cell; a token of only spaces is shown as a visible mark."""
+    return token if token.strip() else '␣'
+
+
 def sentence_question(question):
     """The question with a request for one complete sentence (the illustrative --sentence decoding)."""
     return f'{question} Answer in one complete sentence.'
@@ -191,7 +196,7 @@ def _draw_tokens(ax, trace, marks, cmap, per_row):
     for i, t in enumerate(trace):
         r, c = divmod(i, per_row)
         ax.add_patch(Rectangle((c, r), 1, 1, facecolor=cmap((t['p'] - .2) / .7), edgecolor='white', linewidth=.8))
-        ax.text(c + .5, r + .5, t['token'], ha='center', va='center', fontsize=TOKEN_FONT,
+        ax.text(c + .5, r + .5, token_label(t['token']), ha='center', va='center', fontsize=TOKEN_FONT,
                 color='white' if t['p'] > .62 else 'black')
     for kind, first, last in spans(trace, marks):
         ax.add_patch(Polygon(_box_polygon(first, last, per_row), closed=True, fill=False, linewidth=2.6,
@@ -347,10 +352,14 @@ def _trace(a):
         run = lambda *args: generation.generate(model, processor, image, asked, *args, return_trace=True)  # noqa: E731
         results = {'baseline': run(), 'rag': run(ref), 'expert_cfg_gt': run(gt_ref, highlights, cfg)}
         scores = {k: vs.score_phi({**r, 'prediction': v['prediction']}) for k, v in results.items()}
+        ended = {k: v['trace'][-1]['token'] == generation.END_TOKEN for k, v in results.items()}
+        for k in [k for k, done in ended.items() if not done]:
+            print(f'WARNING idx {i} {k}: the output did not end (hit the length limit): often a degenerate decoding, '
+                  f'check the prediction before drawing it', flush=True)
         out.append({'idx': i, 'dataset': a.dataset, 'image': r['image'], 'question': r['question'],
                     'answer': r['answer'], 'reference_plain': ref, 'reference': gt_ref, 'highlights': highlights,
                     'sentence': a.sentence, 'predictions': {k: v['prediction'] for k, v in results.items()},
-                    'scores': scores, 'columns': {k: v['trace'] for k, v in results.items()}})
+                    'scores': scores, 'ended': ended, 'columns': {k: v['trace'] for k, v in results.items()}})
         print(f'idx {i}: {r["question"][:60]} | scores {scores}', flush=True)
     Path(a.output).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     print('Trace:', a.output)

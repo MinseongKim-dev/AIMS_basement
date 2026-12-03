@@ -1,4 +1,6 @@
 """Candidate choice, word marking and the token figure (CPU). Run: python phi35/tests/test_figure_tokens.py"""
+import contextlib
+import io
 import json
 import tempfile
 from pathlib import Path
@@ -124,8 +126,8 @@ def test_footnote_names_the_relaxed_row_and_the_sentence_prompt():
     assert 'relaxed' in marked and 'sentence' in marked and 'not the evaluated' in marked
 
 
-def _trace_run(sentence):
-    proc, model = F.Processor(), F.Model()
+def _trace_run(sentence, script=(2, 3, F.END)):
+    proc, model = F.Processor(), F.Model(script=script)
     with tempfile.TemporaryDirectory() as d:
         Image.new('RGB', (4, 4)).save(Path(d) / 'a.jpg')
         rows = [{'idx': 0, 'image': 'a.jpg', 'question': 'Where is the mass?', 'answer': 'a b', 'answer_type': 'OPEN'}]
@@ -137,14 +139,16 @@ def _trace_run(sentence):
             out = Path(d) / 'trace.json'
             argv = ['trace', '--dataset', 'vqarad', '--image-root', d, '--base-dir', 'b', '--adapter', 'a',
                     '--retrieval', 'r', '--idx', '0', '--output', str(out)] + (['--sentence'] if sentence else [])
-            ft.main(argv)
-            return json.loads(out.read_text(encoding='utf-8')), proc
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                ft.main(argv)
+            return json.loads(out.read_text(encoding='utf-8')), proc, buf.getvalue()
         finally:
             ft.load_split, ft.load_retrieval, ft.model_lib.load = saved
 
 
 def test_trace_saves_three_columns_with_scores_and_the_asked_question():
-    (e,), proc = _trace_run(sentence=False)
+    (e,), proc, log = _trace_run(sentence=False)
     assert set(e['columns']) == {'baseline', 'rag', 'expert_cfg_gt'} and e['sentence'] is False
     assert e['predictions']['baseline'] == 'a b' and e['scores'] == {'baseline': 1.0, 'rag': 1.0, 'expert_cfg_gt': 1.0}
     assert e['columns']['baseline'][-1]['token'] == '<|end|>' and e['reference'].startswith('ref text')
@@ -152,9 +156,21 @@ def test_trace_saves_three_columns_with_scores_and_the_asked_question():
 
 
 def test_trace_sentence_flag_changes_only_the_model_input():
-    (e,), proc = _trace_run(sentence=True)
+    (e,), proc, log = _trace_run(sentence=True)
     assert e['sentence'] is True and e['question'] == 'Where is the mass?'        # the figure shows the original question
     assert all('complete sentence' in call[0] for call in proc.calls) and len(proc.calls) == 3
+
+
+def test_trace_flags_an_output_that_never_ends():
+    (e,), _, log = _trace_run(sentence=True, script=(2, 3))            # keeps repeating the last token: no stop token
+    assert e['ended'] == {'baseline': False, 'rag': False, 'expert_cfg_gt': False}
+    assert 'WARNING' in log and 'did not end' in log
+    (e,), _, log = _trace_run(sentence=False)
+    assert all(e['ended'].values()) and 'WARNING' not in log
+
+
+def test_empty_token_is_drawn_as_a_visible_mark():
+    assert ft.token_label('') == '␣' and ft.token_label('the') == 'the'
 
 
 def test_plot_writes_a_png():
