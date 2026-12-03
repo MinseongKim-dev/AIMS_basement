@@ -91,6 +91,23 @@ def test_greedy_prediction():
     assert r == {'prediction': 'a b', 'cfg_applied': False, 'highlight_tokens': 0}
 
 
+def test_trace_is_off_by_default_and_lists_token_probabilities():
+    assert 'trace' not in generate(F.Model(), F.Processor(), IMG, 'q')
+    r = generate(F.Model(), F.Processor(), IMG, 'q', return_trace=True)
+    assert r['prediction'] == 'a b'
+    assert [t['token'] for t in r['trace']] == ['a', 'b', '<|end|>']   # word-start mark dropped; the stop token is shown
+    assert [t['start'] for t in r['trace']] == [True, False, True]
+    assert all(0.99 < t['p'] <= 1.0 for t in r['trace'])
+
+
+def test_trace_probability_comes_from_the_distribution_that_chose_the_token():
+    table = {3: torch.tensor([0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])}   # first step: tokens 2 and 3 tie
+    r = generate(F.Model(table=table), F.Processor(), IMG, 'q', return_trace=True)
+    assert abs(r['trace'][0]['p'] - math.exp(1.0) / (2 * math.exp(1.0) + 8)) < 1e-6
+    g = generate(F.Model(table=table), F.Processor(), IMG, 'q', 'ref', ['finding'], CFGConfig(), return_trace=True)
+    assert len(g['trace']) == 3 and all(0.0 < t['p'] <= 1.0 for t in g['trace'])
+
+
 def test_max_new_tokens_and_eos():
     assert generate(F.Model(), F.Processor(), IMG, 'q', max_new_tokens=1)['prediction'] == 'a'
     assert generate(F.Model(script=(2, F.EOS, 3)), F.Processor(), IMG, 'q')['prediction'] == 'a'
