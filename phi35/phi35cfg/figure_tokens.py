@@ -20,7 +20,7 @@ from pathlib import Path
 
 from . import generation
 from . import model as model_lib
-from .data import DATASETS, load_split, read_predictions
+from .data import DATASETS, check_records, load_split, read_predictions
 from .retrieval import gt_annotation, load_retrieval
 from common import vqa_scoring as vs
 
@@ -318,6 +318,8 @@ def build_parser():
             s.add_argument('--retrieval', required=True)
             s.add_argument('--idx', type=int, nargs='+', required=True)
             s.add_argument('--output', required=True)
+            s.add_argument('--compare-baseline', help='released baseline predictions (test_predictions.json): the '
+                           'Baseline column must reproduce them, otherwise this run does not behave like the evaluation')
             s.add_argument('--sentence', action='store_true',
                            help='ask for one complete sentence (illustrative; not the evaluated decoding)')
         if name == 'plot':
@@ -340,7 +342,11 @@ def _candidates(a):
 def _trace(a):
     rows, images = load_split(a.dataset, 'test', a.image_root, a.data_root)
     retrieval = load_retrieval(a.retrieval, rows)
-    model, processor, _ = model_lib.load(a.base_dir, a.adapter)
+    released = read_predictions(a.compare_baseline) if a.compare_baseline else None
+    if released is not None:
+        check_records(rows, released, Path(a.compare_baseline).name)
+    model, processor, meta = model_lib.load(a.base_dir, a.adapter)
+    print('Runtime:', json.dumps({k: meta.get(k) for k in ('gpu', 'precision', 'attn', 'num_crops', 'versions')}), flush=True)
     cfg, out = generation.CFGConfig(), []
     for i in a.idx:
         r, ref = rows[i], retrieval[i]['reference']
@@ -352,6 +358,13 @@ def _trace(a):
         run = lambda *args: generation.generate(model, processor, image, asked, *args, return_trace=True)  # noqa: E731
         results = {'baseline': run(), 'rag': run(ref), 'expert_cfg_gt': run(gt_ref, highlights, cfg)}
         scores = {k: vs.score_phi({**r, 'prediction': v['prediction']}) for k, v in results.items()}
+        matches = None
+        if released is not None and not a.sentence:
+            matches = results['baseline']['prediction'] == released[i]['prediction']
+            if not matches:
+                print(f'WARNING idx {i}: the Baseline column gave {results["baseline"]["prediction"]!r} but the evaluated '
+                      f'baseline is {released[i]["prediction"]!r}: this run does not behave like the evaluation '
+                      f'(environment: GPU, library versions, adapter); do not draw it', flush=True)
         ended = {k: v['trace'][-1]['token'] == generation.END_TOKEN for k, v in results.items()}
         for k in [k for k, done in ended.items() if not done]:
             print(f'WARNING idx {i} {k}: the output did not end (hit the length limit): often a degenerate decoding, '
@@ -359,7 +372,7 @@ def _trace(a):
         out.append({'idx': i, 'dataset': a.dataset, 'image': r['image'], 'question': r['question'],
                     'answer': r['answer'], 'reference_plain': ref, 'reference': gt_ref, 'highlights': highlights,
                     'sentence': a.sentence, 'predictions': {k: v['prediction'] for k, v in results.items()},
-                    'scores': scores, 'ended': ended, 'columns': {k: v['trace'] for k, v in results.items()}})
+                    'scores': scores, 'ended': ended, 'matches_evaluated_baseline': matches, 'columns': {k: v['trace'] for k, v in results.items()}})
         print(f'idx {i}: {r["question"][:60]} | scores {scores}', flush=True)
     Path(a.output).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     print('Trace:', a.output)

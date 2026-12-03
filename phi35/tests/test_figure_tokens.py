@@ -126,7 +126,7 @@ def test_footnote_names_the_relaxed_row_and_the_sentence_prompt():
     assert 'relaxed' in marked and 'sentence' in marked and 'not the evaluated' in marked
 
 
-def _trace_run(sentence, script=(2, 3, F.END)):
+def _trace_run(sentence, script=(2, 3, F.END), released=None):
     proc, model = F.Processor(), F.Model(script=script)
     with tempfile.TemporaryDirectory() as d:
         Image.new('RGB', (4, 4)).save(Path(d) / 'a.jpg')
@@ -137,8 +137,10 @@ def _trace_run(sentence, script=(2, 3, F.END)):
         ft.model_lib.load = lambda *args: (model, proc, {})
         try:
             out = Path(d) / 'trace.json'
+            if released is not None:
+                (Path(d) / 'released.json').write_text(json.dumps([{**rows[0], 'prediction': released}]), encoding='utf-8')
             argv = ['trace', '--dataset', 'vqarad', '--image-root', d, '--base-dir', 'b', '--adapter', 'a',
-                    '--retrieval', 'r', '--idx', '0', '--output', str(out)] + (['--sentence'] if sentence else [])
+                    '--retrieval', 'r', '--idx', '0', '--output', str(out)] + (['--sentence'] if sentence else [])                 + (['--compare-baseline', str(Path(d) / 'released.json')] if released is not None else [])
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 ft.main(argv)
@@ -167,6 +169,16 @@ def test_trace_flags_an_output_that_never_ends():
     assert 'WARNING' in log and 'did not end' in log
     (e,), _, log = _trace_run(sentence=False)
     assert all(e['ended'].values()) and 'WARNING' not in log
+
+
+def test_trace_compares_the_baseline_column_with_the_evaluated_prediction():
+    (e,), _, log = _trace_run(sentence=False, released='a b')
+    assert e['matches_evaluated_baseline'] is True and 'WARNING' not in log
+    (e,), _, log = _trace_run(sentence=False, released='something else')
+    assert e['matches_evaluated_baseline'] is False
+    assert 'WARNING idx 0' in log and "'a b'" in log and 'something else' in log and 'environment' in log
+    (e,), _, _ = _trace_run(sentence=False)
+    assert e['matches_evaluated_baseline'] is None                  # no file given: nothing to compare
 
 
 def test_empty_token_is_drawn_as_a_visible_mark():
