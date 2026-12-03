@@ -1,0 +1,314 @@
+"""Token-probability figure of the paper (Figure: Med-Phi3.5V output / w/ RAG / w/ Expert-CFG), from our runs.
+
+  python -m phi35cfg.figure_tokens candidates --dataset vqarad --baseline test_predictions.json \\
+      --rag rag100.jsonl --cfg-gt expert_cfg5_gt.jsonl           # lists the questions worth showing
+  python -m phi35cfg.figure_tokens trace --dataset vqarad --image-root IMAGES --base-dir BASE --adapter ADAPTER \\
+      --retrieval rag.json --idx 12 40 77 --output trace_vqarad.json          # GPU: three decodings per question
+  python -m phi35cfg.figure_tokens plot --trace trace_vqarad.json --image-root IMAGES --output figure.png
+
+Layout and colours follow the paper figure (YlGnBu, dark = high probability, 0.2 - 0.9).
+Cell colour = probability of the generated token under the distribution that chose it (guided for Expert-CFG).
+Boxes are automatic: green = a word of the ground-truth answer, red = another content word of the output
+(words of the question and of the usual answer template are not boxed).
+The Expert-CFG column is the relaxed row (the ground-truth answer is the annotation): a qualitative example only.
+"""
+import argparse
+import json
+import re
+from pathlib import Path
+
+from . import generation
+from . import model as model_lib
+from .data import DATASETS, load_split, read_predictions
+from .retrieval import gt_annotation, load_retrieval
+from common import vqa_scoring as vs
+
+COLUMNS = (('baseline', 'Med-Phi3.5V Original Output'), ('rag', 'w/ RAG'), ('expert_cfg_gt', 'w/ Expert-CFG'))
+STOP = frozenset('a an the of in on at to is are was were be been it its this that these those and or by for with as from '
+                 'there which what where who how does do did has have according information provided reference text '
+                 'image picture shows shown mentioned located found can seen appears'.split())
+FIG_WIDTH = 26          # inches: wide cells keep a fixed font size readable
+CELL_H = .42            # inches per token row
+TOKEN_FONT, TEXT_FONT = 9, 9
+HIGHLIGHT, ADDED = '#c08ab0', '#e3a52a'      # expert highlights the reference / manually adds text
+HIT, MISS = '#1fbf3f', '#e02020'
+
+
+
+def find_candidates(rows, base, rag, cfg_gt, answer_type='OPEN'):
+    """Selected questions (those in cfg_gt) of one answer type, by outcome of the three rows (original scoring).
+    fixed: baseline and RAG fully wrong, Expert-CFG fully right. regressed: RAG fully right, Expert-CFG fully wrong."""
+    out = {'fixed': [], 'regressed': []}
+    for r in rows:
+        i = r['idx']
+        if r['answer_type'] != answer_type or i not in cfg_gt or i not in base or i not in rag:
+            continue
+        s = [vs.score_phi({**r, 'prediction': x[i]['prediction']}) for x in (base, rag, cfg_gt)]
+        item = {'idx': i, 'question': r['question'], 'answer': r['answer'], 'baseline': base[i]['prediction'],
+                'rag': rag[i]['prediction'], 'expert_cfg': cfg_gt[i]['prediction']}
+        if s[0] == 0 and s[1] == 0 and s[2] == 1:
+            out['fixed'].append(item)
+        elif s[1] == 1 and s[2] == 0:
+            out['regressed'].append(item)
+    return out
+
+
+def words(trace):
+    """Group the word pieces of a trace: [{'text', 'index': [piece positions]}]."""
+    out = []
+    for i, t in enumerate(trace):
+        if t.get('start', True) or not out:
+            out.append({'text': '', 'index': []})
+        out[-1]['text'] += t['token']
+        out[-1]['index'].append(i)
+    return out
+
+
+def mark_words(trace, answer, question):
+    """{word position: 'hit' | 'miss'} for the content words of a decoding (see the module docstring)."""
+    answer_words, question_words = set(vs.normalize(answer)), set(vs.normalize(question))
+    marks = {}
+    for k, w in enumerate(words(trace)):
+        tokens = vs.normalize(w['text'])
+        if not tokens or tokens[0] in STOP:
+            continue
+        if tokens[0] in answer_words:
+            marks[k] = 'hit'
+        elif tokens[0] not in question_words:
+            marks[k] = 'miss'
+    return marks
+
+
+def spans(trace, marks):
+    """[(kind, first piece, last piece)] boxes: neighbouring marked words of one kind form one box, and unmarked
+    words between two words of the same kind (the, of ...) are absorbed, as in the paper's figure."""
+    ws, out, current = words(trace), [], None
+    for k, w in enumerate(ws):
+        kind = marks.get(k)
+        if kind is None:
+            continue
+        first, last = w['index'][0], w['index'][-1]
+        if current and current['kind'] == kind and all(j not in marks for j in range(current['word'] + 1, k)):
+            current['last'], current['word'] = last, k
+        else:
+            current = {'kind': kind, 'first': first, 'last': last, 'word': k}
+            out.append(current)
+    return [(c['kind'], c['first'], c['last']) for c in out]
+
+
+def reference_segments(plain, annotated, highlights):
+    """[(text, None | 'highlight' | 'added')]: highlight = the expert marks existing reference text,
+    added = the expert appended text (the annotated reference is longer than the retrieved one)."""
+    if annotated != plain and annotated.startswith(plain):
+        return [(plain, None), (annotated[len(plain):], 'added')]
+    marks = []
+    for h in highlights:
+        found = re.search(re.escape(h.strip()), plain, flags=re.I) if h and h.strip() else None
+        if found:
+            marks.append((found.start(), found.end()))
+    segments, pos = [], 0
+    for start, end in sorted(marks):
+        if start < pos:
+            continue
+        if start > pos:
+            segments.append((plain[pos:start], None))
+        segments.append((plain[start:end], 'highlight'))
+        pos = end
+    if pos < len(plain):
+        segments.append((plain[pos:], None))
+    return segments
+
+
+def _box_polygon(first, last, per_row):
+    """Outline of the cells first..last of a grid that wraps every per_row cells."""
+    r0, c0 = divmod(first, per_row)
+    r1, c1 = divmod(last, per_row)
+    if r0 == r1:
+        return [(c0, r0), (c1 + 1, r0), (c1 + 1, r0 + 1), (c0, r0 + 1)]
+    return [(c0, r0), (per_row, r0), (per_row, r1), (c1 + 1, r1), (c1 + 1, r1 + 1), (0, r1 + 1), (0, r0 + 1), (c0, r0 + 1)]
+
+
+def _draw_tokens(ax, trace, marks, cmap, per_row):
+    from matplotlib.patches import Polygon, Rectangle
+    n_rows = max(1, -(-len(trace) // per_row))
+    ax.set_xlim(0, per_row)
+    ax.set_ylim(n_rows, 0)
+    ax.axis('off')
+    for i, t in enumerate(trace):
+        r, c = divmod(i, per_row)
+        ax.add_patch(Rectangle((c, r), 1, 1, facecolor=cmap((t['p'] - .2) / .7), edgecolor='white', linewidth=.8))
+        ax.text(c + .5, r + .5, t['token'], ha='center', va='center', fontsize=TOKEN_FONT,
+                color='white' if t['p'] > .62 else 'black')
+    for kind, first, last in spans(trace, marks):
+        ax.add_patch(Polygon(_box_polygon(first, last, per_row), closed=True, fill=False, linewidth=2.6,
+                             edgecolor=HIT if kind == 'hit' else MISS, joinstyle='round', zorder=5))
+
+
+def _flow(ax, paragraphs, fontsize=TEXT_FONT):
+    """Wrapped text with bold labels and coloured backgrounds, drawn in pixel units of the axes.
+    paragraphs: [[(text, style)]], style in None / 'label' / 'highlight' / 'added'."""
+    from matplotlib.patches import Rectangle
+    fig = ax.figure
+    box = ax.get_window_extent()
+    ax.set_xlim(0, box.width)
+    ax.set_ylim(box.height, 0)
+    ax.axis('off')
+    renderer = fig.canvas.get_renderer()
+    line = fontsize * fig.dpi / 72 * 1.45
+    space = fontsize * fig.dpi / 72 * 0.3
+    colour = {'highlight': HIGHLIGHT, 'added': ADDED}
+    x = y = 0.0
+    for paragraph in paragraphs:
+        for text, style in paragraph:
+            for word in text.split():
+                t = ax.text(0, 0, word, fontsize=fontsize, va='top', fontweight='bold' if style == 'label' else 'normal')
+                w = t.get_window_extent(renderer).width
+                if x > 0 and x + w > box.width:
+                    x, y = 0.0, y + line
+                t.set_position((x, y))
+                if style in colour:
+                    ax.add_patch(Rectangle((x - space / 2, y - 1), w + space, line * .92, facecolor=colour[style],
+                                           edgecolor='none', zorder=0))
+                x += w + space
+        x, y = 0.0, y + line * 1.25
+
+
+def _text_paragraphs(e):
+    return [[('Question:', 'label'), (e['question'], None)], [('GT:', 'label'), (str(e['answer']), None)],
+            [('Reference:', 'label'),
+             *reference_segments(e.get('reference_plain', e['reference']), e['reference'], e.get('highlights', []))]]
+
+
+def _per_row(e):
+    return 5 if max(len(e['columns'][k]) for k, _ in COLUMNS) > 40 else 4
+
+
+def plot_figure(examples, output, dpi=160):
+    """Paper layout: Input Image | question, GT, reference | three token grids | colour bar, legend below."""
+    if not examples:
+        raise ValueError('no examples to draw')
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib import cm
+    cmap = matplotlib.colormaps['YlGnBu']
+    n = len(examples)
+    heights = []
+    for e in examples:
+        rows = max(-(-len(e['columns'][k]) // _per_row(e)) for k, _ in COLUMNS)
+        chars = sum(len(str(e[k])) for k in ('question', 'answer', 'reference'))
+        heights.append(max(2.3, rows * CELL_H + .4, chars / 50 * .19 + 1.3))
+    fig = plt.figure(figsize=(FIG_WIDTH, sum(heights) + 1.3), dpi=dpi)
+    grid = fig.add_gridspec(n, 5, width_ratios=[245, 222, 320, 320, 320], height_ratios=heights,
+                            left=.01, right=.935, top=1 - .5 / (sum(heights) + 1.3), bottom=.8 / (sum(heights) + 1.3),
+                            wspace=.03, hspace=.1)
+    flows = []
+    for r, e in enumerate(examples):
+        ax = fig.add_subplot(grid[r, 0])
+        ax.imshow(e['image'].convert('RGB'))
+        ax.axis('off')
+        if r == 0:
+            ax.set_title('Input Image', fontsize=10, fontweight='bold')
+        flows.append((fig.add_subplot(grid[r, 1]), e))
+        for c, (key, title) in enumerate(COLUMNS):
+            ax = fig.add_subplot(grid[r, 2 + c])
+            if r == 0:
+                ax.set_title(title, fontsize=10, fontweight='bold')
+            _draw_tokens(ax, e['columns'][key], mark_words(e['columns'][key], e['answer'], e['question']), cmap,
+                         _per_row(e))
+    for ax, e in flows:                       # after the layout is fixed, so the pixel size of each axes is known
+        _flow(ax, _text_paragraphs(e))
+    cax = fig.add_axes([.955, .3, .008, .4])
+    bar = fig.colorbar(cm.ScalarMappable(norm=matplotlib.colors.Normalize(.2, .9), cmap=cmap), cax=cax,
+                       ticks=[.2, .4, .6, .8])
+    bar.ax.tick_params(labelsize=9)
+    legend = fig.add_axes([.01, .005, .6, .5 / (sum(heights) + 1.3) * 1.3])
+    legend.set_xlim(0, 1)
+    legend.set_ylim(0, 1)
+    legend.axis('off')
+    for y, colour, label in ((.72, HIGHLIGHT, 'Expert highlights the reference text'),
+                             (.2, ADDED, 'Expert manually adds additional text')):
+        legend.text(0, y, label, fontsize=TEXT_FONT + 1, va='center', fontweight='bold', color='black',
+                    bbox={'facecolor': colour, 'edgecolor': 'none', 'pad': 3})
+    fig.text(.99, .004, 'Expert-CFG column: relaxed row (the test answer is the annotation). Qualitative example.',
+             fontsize=7, ha='right', va='bottom', color='#666666')
+    fig.savefig(output, dpi=dpi)
+    plt.close(fig)
+
+
+def build_parser():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='cmd', required=True)
+    for name in ('candidates', 'trace', 'plot'):
+        s = sub.add_parser(name)
+        s.add_argument('--dataset', choices=DATASETS)
+        s.add_argument('--image-root')
+        s.add_argument('--data-root')
+        if name == 'candidates':
+            s.add_argument('--baseline', required=True)
+            s.add_argument('--rag', required=True, help='rag100 run (jsonl)')
+            s.add_argument('--cfg-gt', required=True, help='expert_cfg_gt run (jsonl)')
+            s.add_argument('--answer-type', default='OPEN', choices=('OPEN', 'CLOSED'))
+            s.add_argument('--limit', type=int, default=30)
+        if name == 'trace':
+            s.add_argument('--base-dir', required=True)
+            s.add_argument('--adapter', required=True)
+            s.add_argument('--retrieval', required=True)
+            s.add_argument('--idx', type=int, nargs='+', required=True)
+            s.add_argument('--output', required=True)
+        if name == 'plot':
+            s.add_argument('--trace', required=True)
+            s.add_argument('--output', required=True)
+    return p
+
+
+def _candidates(a):
+    rows, _ = load_split(a.dataset, 'test', a.image_root, a.data_root, check_images=False)
+    found = find_candidates(rows, read_predictions(a.baseline), read_predictions(a.rag), read_predictions(a.cfg_gt),
+                            a.answer_type)
+    for kind, label in (('fixed', 'baseline and RAG wrong -> Expert-CFG right'), ('regressed', 'RAG right -> Expert-CFG wrong')):
+        print(f'\n[{kind}] {label}: {len(found[kind])}')
+        for c in found[kind][:a.limit]:
+            print(f'  idx {c["idx"]:4d} | Q: {c["question"][:60]} | GT: {c["answer"][:30]} | base: {c["baseline"][:30]}'
+                  f' | rag: {c["rag"][:30]} | cfg: {c["expert_cfg"][:30]}')
+
+
+def _trace(a):
+    rows, images = load_split(a.dataset, 'test', a.image_root, a.data_root)
+    retrieval = load_retrieval(a.retrieval, rows)
+    model, processor, _ = model_lib.load(a.base_dir, a.adapter)
+    cfg, out = generation.CFGConfig(), []
+    for i in a.idx:
+        r, ref = rows[i], retrieval[i]['reference']
+        gt_ref, highlights = gt_annotation(r['answer'], r['answer_type'], ref, retrieval[i]['file_highlights'])
+        from PIL import Image
+        with Image.open(Path(images) / r['image']) as im:
+            image = im.convert('RGB')
+        run = lambda *args: generation.generate(model, processor, image, r['question'], *args, return_trace=True)  # noqa: E731
+        columns = {'baseline': run()['trace'], 'rag': run(ref)['trace'],
+                   'expert_cfg_gt': run(gt_ref, highlights, cfg)['trace']}
+        out.append({'idx': i, 'dataset': a.dataset, 'image': r['image'], 'question': r['question'],
+                    'answer': r['answer'], 'reference_plain': ref, 'reference': gt_ref, 'highlights': highlights,
+                    'columns': columns})
+        print(f'idx {i}: {r["question"][:60]}', flush=True)
+    Path(a.output).write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
+    print('Trace:', a.output)
+
+
+def _plot(a):
+    from PIL import Image
+    examples = json.loads(Path(a.trace).read_text(encoding='utf-8'))
+    for e in examples:
+        _, images = load_split(e['dataset'], 'test', a.image_root, a.data_root, check_images=False)
+        e['image'] = Image.open(Path(images) / e['image'])
+    plot_figure(examples, a.output)
+    print('Figure:', a.output)
+
+
+def main(argv=None):
+    a = build_parser().parse_args(argv)
+    {'candidates': _candidates, 'trace': _trace, 'plot': _plot}[a.cmd](a)
+
+
+if __name__ == '__main__':
+    main()

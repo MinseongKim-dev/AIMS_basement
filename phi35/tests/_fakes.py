@@ -18,6 +18,10 @@ class Tokenizer:
     def convert_tokens_to_ids(self, token):
         return END
 
+    def convert_ids_to_tokens(self, ids):
+        names = {v: k for k, v in WORDS.items()}
+        return [('▁' if i == 2 else '') + names.get(i, f'<{i}>') for i in ids]
+
     def __call__(self, text, add_special_tokens=False, return_tensors='pt'):
         return {'input_ids': torch.tensor([[WORDS[w] for w in text.split()]], dtype=torch.long)}
 

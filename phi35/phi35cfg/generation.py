@@ -118,9 +118,11 @@ def _stop_ids(tokenizer):
 
 @torch.no_grad()
 def generate(model, processor, image, question, reference=None, highlights=None,
-             cfg: CFGConfig = None, max_new_tokens=64, use_cache=True):
+             cfg: CFGConfig = None, max_new_tokens=64, use_cache=True, return_trace=False):
     """Greedy decode. Guidance runs only when cfg is given and a highlight token is found in the prompt;
-    otherwise this is plain decoding (with the reference in the prompt, if any)."""
+    otherwise this is plain decoding (with the reference in the prompt, if any).
+    return_trace adds 'trace': [{'token', 'p', 'start'}] (start: the token begins a word, then the stop token) with the probability, under the distribution that chose it
+    (the guided one when guidance runs), of every generated token."""
     tok = processor.tokenizer
     device = model.get_input_embeddings().weight.device
     prompt = build_prompt(tok, question, reference)
@@ -140,7 +142,7 @@ def generate(model, processor, image, question, reference=None, highlights=None,
     sizes = batch['image_sizes'].repeat(B, 1)
     stops = _stop_ids(tok)
     hooks = get_hooks(model) if guided else None
-    new, past = [], None
+    new, probs, past, end_p = [], [], None, None
     try:
         if guided:
             hooks.set(torch.stack([torch.ones_like(m), 1 - (1 - cfg.alpha) * m]),
@@ -156,15 +158,25 @@ def generate(model, processor, image, question, reference=None, highlights=None,
                             past_key_values=past, use_cache=True)
             past = out.past_key_values if use_cache else None
             logp = out.logits[:, -1].float().log_softmax(-1)
-            nxt = int((guided_logp(logp, cfg.gamma) if guided else logp[0]).argmax())
+            chosen = guided_logp(logp, cfg.gamma) if guided else logp[0]
+            nxt = int(chosen.argmax())
             if nxt in stops:
+                end_p = float(chosen[nxt].exp())
                 break
             new.append(nxt)
+            probs.append(float(chosen[nxt].exp()))
             seq = torch.cat([seq, torch.full((B, 1), nxt, dtype=seq.dtype, device=device)], 1)
     finally:
         if guided:
             hooks.clear()
-    return {'prediction': _text(processor, new), 'cfg_applied': guided, 'highlight_tokens': n_highlight}
+    result = {'prediction': _text(processor, new), 'cfg_applied': guided, 'highlight_tokens': n_highlight}
+    if return_trace:
+        pieces = tok.convert_ids_to_tokens(new)
+        result['trace'] = [{'token': t.replace('▁', ''), 'p': p, 'start': i == 0 or t.startswith('▁')}
+                           for i, (t, p) in enumerate(zip(pieces, probs))]
+        if end_p is not None:                               # the stop token, as the paper figure shows it
+            result['trace'].append({'token': END_TOKEN, 'p': end_p, 'start': True})
+    return result
 
 
 def _text(processor, ids):
