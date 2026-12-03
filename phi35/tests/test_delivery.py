@@ -51,7 +51,7 @@ def test_notebook_clean():
     assert 'Expert-CFG.git' not in text and 'release_manifest.py verify' in text
     # the repository is public: the notebook clones it (no token, no zip upload) and prints the commit it runs
     assert 'https://github.com/MinseongKim-dev/AIMS_basement.git' in text and 'git clone' in text
-    assert "REPO_REF = 'phi35cfg-modularization'" in text and 'rev-parse HEAD' in text
+    assert "REPO_REF = 'main'" in text and "'-b', REPO_REF, REPO_URL" in text and 'rev-parse HEAD' in text
     assert 'CODE_SHA256' not in text and 'ghp_' not in text and 'GITHUB_TOKEN' not in text
 
 
@@ -66,7 +66,7 @@ def _commands():
     for line in text.split('\n'):
         m = re.search(r'!python (-m phi35cfg\.(\w+)|tests/gpu_check\.py) (.*)$', line.strip())
         if m:
-            args = m.group(3).replace('{DATASET}', 'vqarad').replace('{RUNS}', '1=x').replace('{RESUME}', '')
+            args = m.group(3).replace('{DATASET}', 'vqarad').replace('{RUNS}', '1=x').replace('{RESUME}', '').replace('{IDX_ARGS}', '0')
             yield m.group(2) or 'gpu_check', shlex.split(re.sub(r'\{[^}]*\}', 'x', args))
 
 
@@ -80,12 +80,13 @@ def test_notebook_commands_parse():
             module._check(module.build_parser(), parsed)
             seen.append(f'infer:{parsed.mode}:{"gated" if parsed.top_percent else "all"}')
         else:
-            seen.append(f'{name}:{getattr(parsed, "command", "")}')
+            seen.append(f'{name}:{getattr(parsed, "command", None) or getattr(parsed, "cmd", "")}')
     assert {'gpu_check:', 'train:', 'evaluate:select', 'evaluate:report', 'infer:entropy:all', 'infer:baseline:all',
             'infer:rag:all', 'infer:rag:gated', 'infer:expert_cfg:gated',
             'infer:expert_rag_gt:gated', 'infer:expert_cfg_gt:gated',
             'infer:yesno:all', 'evaluate:yesno',
-            'infer:table6:all', 'evaluate:table6'} <= set(seen), sorted(set(seen))
+            'infer:table6:all', 'evaluate:table6',
+            'figure_tokens:candidates', 'figure_tokens:trace', 'figure_tokens:plot'} <= set(seen), sorted(set(seen))
 
 
 def test_gpu_check_verdict():
