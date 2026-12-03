@@ -1,0 +1,72 @@
+﻿id,question,expanded_query,evidence,rank_A,rank_B,rank_C,top1_A,top1_B,top1_C,status_top1
+test:277,What is better identified on a PA CXR vs a lateral CXR?,What is better identified on a PA CXR vs a lateral CXR? posteroanterior posterior anterior chest x-ray chest radiograph,Right vs left sided pathology,,,,False,False,False,셋 다 못 찾음
+test:170,What type of MRI sequence is displayed in this image?,What type of MRI sequence is displayed in this image? magnetic resonance imaging mr,T2 weighted MRI,,,,False,False,False,셋 다 못 찾음
+test:178,In which two ventricles can calcifications be seen on this CT scan?,In which two ventricles can calcifications be seen on this CT scan? computed tomography,The 3rd ventricle and the lateral ventricles,,,,False,False,False,셋 다 못 찾음
+test:88,What is the dense mass visualized in the liver?,What is the dense mass visualized in the liver? lesion tumor hepatic,Blood vessel,,,,False,False,False,셋 다 못 찾음
+test:171,From what structure is the large hypodense mass emanating from?,From what structure is the large hypodense mass emanating from? low attenuation lesion tumor,The base of the cecum,,,,False,False,False,셋 다 못 찾음
+test:172,What lobe of the brain is the lesion located in?,What lobe of the brain is the lesion located in? cerebral intracranial mass,Right frontal lobe,3,7,4,False,False,False,셋 다 못 찾음
+test:241,Where is the abnormal mass located with respect to the lungs?,Where is the abnormal mass located with respect to the lungs? lesion tumor pulmonary,Right upper lobe,25,10,10,False,False,False,셋 다 못 찾음
+test:352,Which kidney has fluid around it?,Which kidney has fluid around it? renal effusion,Right,1,1,1,True,True,True,셋 다
+test:39,Describe the lung abnormalities?,Describe the lung abnormalities? pulmonary,Pulmonary nodules,44,1,15,False,True,False,B 이득 · C 놓침
+test:84,How wide is the heart compared to the thorax?,How wide is the heart compared to the thorax? cardiac,It is less than half the width of the thorax,,,,False,False,False,셋 다 못 찾음
+test:89,Where is free air trapped subcutaneously in this image?,Where is free air trapped subcutaneously in this image? pneumo,Above the clavicles bilaterally,,,,False,False,False,셋 다 못 찾음
+test:186,Where does the L renal vein connect to,Where does the L renal vein connect to kidney,IVC,,,,False,False,False,셋 다 못 찾음
+test:193,Where is there evidence of a pleural effusion?,Where is there evidence of a pleural effusion? fluid,Right side,,,,False,False,False,셋 다 못 찾음
+test:203,How would you measure the length of the kidneys?,How would you measure the length of the kidneys? renal,coronal plane?,,,,False,False,False,셋 다 못 찾음
+test:218,The hemorrhage is adjacent to what structures?,The hemorrhage is adjacent to what structures? bleed blood,Left thalamus and basal ganglia,,,,False,False,False,셋 다 못 찾음
+test:235,The condition in which a patient has enlarged ventricles as seen in this image?,The condition in which a patient has enlarged ventricles as seen in this image? enlargement megaly,Hydrocephalus,26,27,26,False,False,False,셋 다 못 찾음
+test:272,What are the hyperdense opacities located around the periphery?,What are the hyperdense opacities located around the periphery? high attenuation,Ribs,3,4,3,False,False,False,셋 다 못 찾음
+test:303,What are the bright specks in the gallbladder,What are the bright specks in the gallbladder biliary,Gallstones,5,5,5,False,False,False,셋 다 못 찾음
+test:307,What two tributaries of blood vessels are impacted?,What two tributaries of blood vessels are impacted? hemorrhage,left ACA and MCA,,,,False,False,False,셋 다 못 찾음
+test:399,Where is the opacity located?,Where is the opacity located? opacification consolidation,"Right of the midline, superior to the right hilum",,,,False,False,False,셋 다 못 찾음
+test:389,What type of MRI modality is used?,What type of MRI modality is used? magnetic resonance imaging mr,DWI Diffusion weighted,,,,False,False,False,셋 다 못 찾음
+test:430,What is the sequence of this MRI?,What is the sequence of this MRI? magnetic resonance imaging mr,T2-weighted,5,5,4,False,False,False,셋 다 못 찾음
+test:191,What side of the brain is a lesion on?,What side of the brain is a lesion on? cerebral intracranial mass,Left,1,1,2,True,True,False,A·B만 (C 놓침)
+test:220,What major artery of the brain may be affected by the lesion seen in the above image?,What major artery of the brain may be affected by the lesion seen in the above image? cerebral intracranial mass,Basilar artery,2,3,2,False,False,False,셋 다 못 찾음
+test:221,Which major artery of the brain is affected by this lesion?,Which major artery of the brain is affected by this lesion? cerebral intracranial mass,Basilar artery,7,5,4,False,False,False,셋 다 못 찾음
+test:227,In which brain area is the lesion located?,In which brain area is the lesion located? cerebral intracranial mass,Right cerebellopontine angle,,,,False,False,False,셋 다 못 찾음
+test:231,The lesion seen in the image above is isointense to what object that is normally found in the brain?,The lesion seen in the image above is isointense to what object that is normally found in the brain? mass cerebral intracranial,CSF,54,30,39,False,False,False,셋 다 못 찾음
+test:232,The lesion is isointense to what object normally found in the brain?,The lesion is isointense to what object normally found in the brain? mass cerebral intracranial,CSF,45,27,34,False,False,False,셋 다 못 찾음
+test:40,What abnormalities are seen within the lungs?,What abnormalities are seen within the lungs? pulmonary,Pulmonary nodules,5,2,3,False,False,False,셋 다 못 찾음
+test:52,What abnormalities are in the lung apices?,What abnormalities are in the lung apices? pulmonary,Nodular opacities,,,,False,False,False,셋 다 못 찾음
+test:53,What is seen in the lung apices?,What is seen in the lung apices? pulmonary,Nodular opacities,,,,False,False,False,셋 다 못 찾음
+test:58,What lobe is the lesion located in?,What lobe is the lesion located in? mass,right temporal lobe,6,8,7,False,False,False,셋 다 못 찾음
+test:64,Which lung is abnormal?,Which lung is abnormal? pulmonary,Right lung,3,8,3,False,False,False,셋 다 못 찾음
+test:80,Which lung is clearer?,Which lung is clearer? pulmonary,Left,6,12,7,False,False,False,셋 다 못 찾음
+test:94,Where is the subcutaneous air collection?,Where is the subcutaneous air collection? pneumo,On the right shoulder.,,,,False,False,False,셋 다 못 찾음
+test:99,Where is the lesion located?,Where is the lesion located? mass,Anterior mediastinum,,82,111,False,False,False,셋 다 못 찾음
+test:100,Which side of the heart border is obscured?,Which side of the heart border is obscured? cardiac,Right,1,1,1,True,True,True,셋 다
+test:101,Where are the kidney?,Where are the kidney? renal,Not seen here,,,,False,False,False,셋 다 못 찾음
+test:109,What is this lucency amid densities in the right lung?,What is this lucency amid densities in the right lung? pulmonary,The right bronchus,,,,False,False,False,셋 다 못 찾음
+test:113,What are these opacities anterior to the right kidney?,What are these opacities anterior to the right kidney? renal,The small intestines,,,,False,False,False,셋 다 못 찾음
+test:162,what is the location of the cavitary lesion,what is the location of the cavitary lesion mass,Right upper lobe,1,1,1,True,True,True,셋 다
+test:163,Where is the cavitary lesion located?,Where is the cavitary lesion located? mass,Right upper lobe,1,1,1,True,True,True,셋 다
+test:167,what is the location of the mass?,what is the location of the mass? lesion tumor,head of the pancreas,,,,False,False,False,셋 다 못 찾음
+test:168,Where is the mass located?,Where is the mass located? lesion tumor,head of the pancreas,,,,False,False,False,셋 다 못 찾음
+test:169,The mass is found in which part of the pancreas?,The mass is found in which part of the pancreas? lesion tumor,The pancreatic head,,,,False,False,False,셋 다 못 찾음
+test:187,Where does the L renal vein drain into?,Where does the L renal vein drain into? kidney,IVC,,,,False,False,False,셋 다 못 찾음
+test:194,Where is the pleural effusion located?,Where is the pleural effusion located? fluid,Right side,43,55,45,False,False,False,셋 다 못 찾음
+test:208,What is the location of the lesion?,What is the location of the lesion? mass,right lower lateral lung field,,,,False,False,False,셋 다 못 찾음
+test:210,How large is the mass in the right upper quadrant?,How large is the mass in the right upper quadrant? lesion tumor,3.4 cm,,,,False,False,False,셋 다 못 찾음
+test:211,Size of the mass in the right upper quadrant?,Size of the mass in the right upper quadrant? lesion tumor,3.4 cm,,,,False,False,False,셋 다 못 찾음
+test:219,What structures are located near the hemorrhage shown?,What structures are located near the hemorrhage shown? bleed blood,Left thalamus and basal ganglia,,,,False,False,False,셋 다 못 찾음
+test:225,Where are the brain lesions located?,Where are the brain lesions located? cerebral intracranial,Right hemisphere,16,20,17,False,False,False,셋 다 못 찾음
+test:226,Which hemisphere of the brain are the lesions located in?,Which hemisphere of the brain are the lesions located in? cerebral intracranial,Right hemisphere,2,4,3,False,False,False,셋 다 못 찾음
+test:229,The tissue within the hyperattenuating ovoid mass adjacent to the ascending colon is similar in density to what tissue normally found?,The tissue within the hyperattenuating ovoid mass adjacent to the ascending colon is similar in density to what tissue normally found? lesion tumor,Adipose tissue,,,,False,False,False,셋 다 못 찾음
+test:230,The tissue in the hyperattenuating ovoid mass on the patient's right is similar density wise to what tissue that is normally found?,The tissue in the hyperattenuating ovoid mass on the patient's right is similar density wise to what tissue that is normally found? lesion tumor,Adipose tissue,,,,False,False,False,셋 다 못 찾음
+test:236,What is the condition in which the ventricles are enlarged as seen in this image?,What is the condition in which the ventricles are enlarged as seen in this image? enlargement megaly,Hydrocephalus,18,19,18,False,False,False,셋 다 못 찾음
+test:240,In which lobe do you see an abnormal mass in the above images?,In which lobe do you see an abnormal mass in the above images? lesion tumor,Right upper lobe,5,2,3,False,False,False,셋 다 못 찾음
+test:250,What is the hypodensity in the liver?,What is the hypodensity in the liver? hepatic,Gallbladder,13,15,14,False,False,False,셋 다 못 찾음
+test:270,What side is the lesion on?,What side is the lesion on? mass,Right,1,1,1,True,True,True,셋 다
+test:308,Which blood vessels are affected?,Which blood vessels are affected? hemorrhage,left ACA and MCA,,,,False,False,False,셋 다 못 찾음
+test:316,What is the mass most likely?,What is the mass most likely? lesion tumor,kidney cyst,,,,False,False,False,셋 다 못 찾음
+test:334,Which ventricle is the mass located in?,Which ventricle is the mass located in? lesion tumor,4th ventricle,1,1,1,True,True,True,셋 다
+test:344,Which lung lobe has the least opacities?,Which lung lobe has the least opacities? pulmonary,Upper left,,,,False,False,False,셋 다 못 찾음
+test:347,The hyperattenuating ovoid mass is lateral to what structure?,The hyperattenuating ovoid mass is lateral to what structure? lesion tumor,ascending colon,,,,False,False,False,셋 다 못 찾음
+test:364,Where is the location of the mass?,Where is the location of the mass? lesion tumor,anterior mediastinum,32,9,15,False,False,False,셋 다 못 찾음
+test:368,How large is the mass?,How large is the mass? lesion tumor,5mm,,,,False,False,False,셋 다 못 찾음
+test:383,The hypointense nature of the hemorrhage signifies what in terms of the timeline?,The hypointense nature of the hemorrhage signifies what in terms of the timeline? bleed blood,early hemorrhage,,,,False,False,False,셋 다 못 찾음
+test:387,Which side of the lungs are hyperinflated?,Which side of the lungs are hyperinflated? pulmonary,Bilateral lungs,2,3,2,False,False,False,셋 다 못 찾음
+test:401,How big is the mass in cm?,How big is the mass in cm? lesion tumor,2.5cm x 1.7cm x 1.6cm,,,,False,False,False,셋 다 못 찾음
+test:417,What cross section of the brain is this image?,What cross section of the brain is this image? cerebral intracranial,Axial,5,9,5,False,False,False,셋 다 못 찾음
+test:422,What are the hyperdense lesions noted at the edges of the aorta?,What are the hyperdense lesions noted at the edges of the aorta? high attenuation,Calcified atherosclerosis,,,,False,False,False,셋 다 못 찾음

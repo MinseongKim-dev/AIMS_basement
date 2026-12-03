@@ -1,0 +1,223 @@
+﻿id,answer_type,question,answer,matched_terms,expanded_query,evidence
+test:1,closed,Is there airspace consolidation on the left side?,Yes,consolidation->opacity,Is there airspace consolidation on the left side? opacity,Yes
+test:8,closed,Is there a rib fracture?,No,fracture->break,Is there a rib fracture? break,No
+test:10,closed,Is there any intraparenchymal abnormalities in the lung fields?,No,lung->pulmonary,Is there any intraparenchymal abnormalities in the lung fields? pulmonary,No
+test:11,closed,Is there evidence of any abnormalities of the lung parenchyma?,No,lung->pulmonary,Is there evidence of any abnormalities of the lung parenchyma? pulmonary,No
+test:12,closed,Is there evidence of small bowel obstruction on this image?,Yes,bowel->intestine/intestinal,Is there evidence of small bowel obstruction on this image? intestine intestinal,Yes
+test:13,closed,Is there small bowel thickening present?,Yes,bowel->intestine/intestinal,Is there small bowel thickening present? intestine intestinal,Yes
+test:15,closed,is the small bowel appropriately identified with GI contrast?,Yes,bowel->intestine/intestinal; GI->gastrointestinal; contrast->enhancement,is the small bowel appropriately identified with GI contrast? intestine intestinal gastrointestinal enhancement,Yes
+test:16,closed,Is there a small bowel obstruction?,Yes,bowel->intestine/intestinal,Is there a small bowel obstruction? intestine intestinal,Yes
+test:20,closed,Is there evidence of air in the peritoneal cavity?,No,air->pneumo,Is there evidence of air in the peritoneal cavity? pneumo,No
+test:21,closed,Is the cardiac silhouette less than half the diameter of the diaphragm?,Yes,cardiac->heart,Is the cardiac silhouette less than half the diameter of the diaphragm? heart,Yes
+test:22,closed,Is the cardiac silhouette within normal size limits?,Yes,cardiac->heart,Is the cardiac silhouette within normal size limits? heart,Yes
+test:23,closed,Is there narrowing of the cardiac contour?,Yes,cardiac->heart,Is there narrowing of the cardiac contour? heart,Yes
+test:24,closed,is the cardiac silhouette small/stretched,Yes,cardiac->heart,is the cardiac silhouette small/stretched heart,Yes
+test:25,closed,is there evidence of pulmonary edema?,no,pulmonary->lung,is there evidence of pulmonary edema? lung,no
+test:26,closed,Is there enlargement of the pulmonary vasculature?,no,pulmonary->lung,Is there enlargement of the pulmonary vasculature? lung,no
+test:27,closed,Is the cardiac contour normal?,Yes,cardiac->heart,Is the cardiac contour normal? heart,Yes
+test:28,closed,Is the cardiac silhouette less than half the lateral diameter of the chest wall?,Yes,cardiac->heart,Is the cardiac silhouette less than half the lateral diameter of the chest wall? heart,Yes
+test:30,closed,Is the outline of visceral pleura visible in the upper left lung field?,Yes,lung->pulmonary,Is the outline of visceral pleura visible in the upper left lung field? pulmonary,Yes
+test:31,closed,is there slight dilation of the right renal pelvis?,yes,renal->kidney,is there slight dilation of the right renal pelvis? kidney,yes
+test:32,closed,Is there enlargement of the right renal pelvis?,yes,renal->kidney,Is there enlargement of the right renal pelvis? kidney,yes
+test:35,closed,Is the left lung field more radioopaque than the right side?,yes,lung->pulmonary,Is the left lung field more radioopaque than the right side? pulmonary,yes
+test:36,closed,Is the left lung field more white?,yes,lung->pulmonary,Is the left lung field more white? pulmonary,yes
+test:37,closed,Is the liver normal?,No,liver->hepatic,Is the liver normal? hepatic,No
+test:38,closed,Is this a typical liver?,No,liver->hepatic,Is this a typical liver? hepatic,No
+test:39,open,Describe the lung abnormalities?,Pulmonary nodules,lung->pulmonary,Describe the lung abnormalities? pulmonary,Pulmonary nodules
+test:40,open,What abnormalities are seen within the lungs?,Pulmonary nodules,lungs->pulmonary,What abnormalities are seen within the lungs? pulmonary,Pulmonary nodules
+test:52,open,What abnormalities are in the lung apices?,Nodular opacities,lung->pulmonary,What abnormalities are in the lung apices? pulmonary,Nodular opacities
+test:53,open,What is seen in the lung apices?,Nodular opacities,lung->pulmonary,What is seen in the lung apices? pulmonary,Nodular opacities
+test:54,closed,Are the lungs normal?,No,lungs->pulmonary,Are the lungs normal? pulmonary,No
+test:58,open,What lobe is the lesion located in?,right temporal lobe,lesion->mass,What lobe is the lesion located in? mass,right temporal lobe
+test:64,open,Which lung is abnormal?,Right lung,lung->pulmonary,Which lung is abnormal? pulmonary,Right lung
+test:65,closed,Is the mass calcified?,Yes,mass->lesion/tumor,Is the mass calcified? lesion tumor,Yes
+test:66,closed,Does this look like a healthy liver?,Yes,liver->hepatic,Does this look like a healthy liver? hepatic,Yes
+test:67,closed,Is the liver normal?,Yes,liver->hepatic,Is the liver normal? hepatic,Yes
+test:74,closed,Are lung markings present in the entire thoracic cavity?,Yes,lung->pulmonary,Are lung markings present in the entire thoracic cavity? pulmonary,Yes
+test:80,open,Which lung is clearer?,Left,lung->pulmonary,Which lung is clearer? pulmonary,Left
+test:83,closed,Is the heart wider than more than half the width of the thorax?,No,heart->cardiac,Is the heart wider than more than half the width of the thorax? cardiac,No
+test:84,open,How wide is the heart compared to the thorax?,It is less than half the width of the thorax,heart->cardiac,How wide is the heart compared to the thorax? cardiac,It is less than half the width of the thorax
+test:85,closed,Is there evidence of subdiaphragmatic free air on the left?,No,air->pneumo,Is there evidence of subdiaphragmatic free air on the left? pneumo,No
+test:86,closed,Is the free air under the left hemidiaphragm pathologic?,No,air->pneumo,Is the free air under the left hemidiaphragm pathologic? pneumo,No
+test:87,closed,Is the gallbladder present?,Yes,gallbladder->biliary,Is the gallbladder present? biliary,Yes
+test:88,open,What is the dense mass visualized in the liver?,Blood vessel,mass->lesion/tumor; liver->hepatic,What is the dense mass visualized in the liver? lesion tumor hepatic,Blood vessel
+test:89,open,Where is free air trapped subcutaneously in this image?,Above the clavicles bilaterally,air->pneumo,Where is free air trapped subcutaneously in this image? pneumo,Above the clavicles bilaterally
+test:90,closed,Is there free air in the supraclavicular fossae?,Yes,air->pneumo,Is there free air in the supraclavicular fossae? pneumo,Yes
+test:93,closed,Are the borders of the heart clearly visualized?,yes,heart->cardiac,Are the borders of the heart clearly visualized? cardiac,yes
+test:94,open,Where is the subcutaneous air collection?,On the right shoulder.,air->pneumo,Where is the subcutaneous air collection? pneumo,On the right shoulder.
+test:95,closed,Is there subcutaneous air present in the right neck?,Yes,air->pneumo,Is there subcutaneous air present in the right neck? pneumo,Yes
+test:99,open,Where is the lesion located?,Anterior mediastinum,lesion->mass,Where is the lesion located? mass,Anterior mediastinum
+test:100,open,Which side of the heart border is obscured?,Right,heart->cardiac,Which side of the heart border is obscured? cardiac,Right
+test:101,open,Where are the kidney?,Not seen here,kidney->renal,Where are the kidney? renal,Not seen here
+test:102,closed,Are the kidneys present in this image?,No,kidneys->renal,Are the kidneys present in this image? renal,No
+test:105,closed,Is the heart size in this image smaller or larger than if the image was taken AP?,Smaller,heart->cardiac; AP->anteroposterior/anterior posterior,Is the heart size in this image smaller or larger than if the image was taken AP? cardiac anteroposterior anterior posterior,Smaller
+test:106,closed,Is the liver visible in the image?,No,liver->hepatic,Is the liver visible in the image? hepatic,No
+test:109,open,What is this lucency amid densities in the right lung?,The right bronchus,lung->pulmonary,What is this lucency amid densities in the right lung? pulmonary,The right bronchus
+test:111,closed,Is there consolidation in the lungs?,No,consolidation->opacity; lungs->pulmonary,Is there consolidation in the lungs? opacity pulmonary,No
+test:113,open,What are these opacities anterior to the right kidney?,The small intestines,kidney->renal,What are these opacities anterior to the right kidney? renal,The small intestines
+test:114,closed,Are the brain gyri atrophied?,No,brain->cerebral/intracranial,Are the brain gyri atrophied? cerebral intracranial,No
+test:115,closed,Is the anatomy of the brain gyri affected?,No,brain->cerebral/intracranial,Is the anatomy of the brain gyri affected? cerebral intracranial,No
+test:117,closed,Is this an AP image?,no,AP->anteroposterior/anterior posterior,Is this an AP image? anteroposterior anterior posterior,no
+test:119,closed,Is this a CT image?,no,CT->computed tomography,Is this a CT image? computed tomography,no
+test:121,closed,Is there leakage of blood?,No,blood->hemorrhage,Is there leakage of blood? hemorrhage,No
+test:130,closed,Are the kidneys normal?,yes,kidneys->renal,Are the kidneys normal? renal,yes
+test:131,closed,Do the kidneys appear to be normal?,yes,kidneys->renal,Do the kidneys appear to be normal? renal,yes
+test:136,closed,Does this mass likely represent a neoplastic process?,No,mass->lesion/tumor,Does this mass likely represent a neoplastic process? lesion tumor,No
+test:139,closed,Is there a verterbral fracture?,no,fracture->break,Is there a verterbral fracture? break,no
+test:148,closed,is the heart enlarged?,yes,heart->cardiac; enlarged->enlargement/megaly,is the heart enlarged? cardiac enlargement megaly,yes
+test:149,closed,Is there cardiomegaly?,yes,cardiomegaly->enlarged heart,Is there cardiomegaly? enlarged heart,yes
+test:150,closed,Is there fluid in the lung?,yes,fluid->effusion; lung->pulmonary,Is there fluid in the lung? effusion pulmonary,yes
+test:151,closed,Is this a pleural effusion,yes,effusion->fluid,Is this a pleural effusion fluid,yes
+test:152,closed,Is mass effect present?,no,mass->lesion/tumor,Is mass effect present? lesion tumor,no
+test:153,closed,Is there mass effect?,no,mass->lesion/tumor,Is there mass effect? lesion tumor,no
+test:155,closed,is there a mass,yes,mass->lesion/tumor,is there a mass lesion tumor,yes
+test:156,closed,Is a mass present in this xray?,yes,mass->lesion/tumor; xray->x-ray/radiograph,Is a mass present in this xray? lesion tumor x-ray radiograph,yes
+test:160,closed,is there brain edema,yes,brain->cerebral/intracranial,is there brain edema cerebral intracranial,yes
+test:161,closed,Is the brain swollen?,yes,brain->cerebral/intracranial,Is the brain swollen? cerebral intracranial,yes
+test:162,open,what is the location of the cavitary lesion,Right upper lobe,lesion->mass,what is the location of the cavitary lesion mass,Right upper lobe
+test:163,open,Where is the cavitary lesion located?,Right upper lobe,lesion->mass,Where is the cavitary lesion located? mass,Right upper lobe
+test:167,open,what is the location of the mass?,head of the pancreas,mass->lesion/tumor,what is the location of the mass? lesion tumor,head of the pancreas
+test:168,open,Where is the mass located?,head of the pancreas,mass->lesion/tumor,Where is the mass located? lesion tumor,head of the pancreas
+test:169,open,The mass is found in which part of the pancreas?,The pancreatic head,mass->lesion/tumor,The mass is found in which part of the pancreas? lesion tumor,The pancreatic head
+test:170,open,What type of MRI sequence is displayed in this image?,T2 weighted MRI,MRI->magnetic resonance imaging/mr,What type of MRI sequence is displayed in this image? magnetic resonance imaging mr,T2 weighted MRI
+test:171,open,From what structure is the large hypodense mass emanating from?,The base of the cecum,hypodense->low attenuation; mass->lesion/tumor,From what structure is the large hypodense mass emanating from? low attenuation lesion tumor,The base of the cecum
+test:172,open,What lobe of the brain is the lesion located in?,Right frontal lobe,brain->cerebral/intracranial; lesion->mass,What lobe of the brain is the lesion located in? cerebral intracranial mass,Right frontal lobe
+test:173,closed,Is this an MRI?,no,MRI->magnetic resonance imaging/mr,Is this an MRI? magnetic resonance imaging mr,no
+test:176,closed,Is this an MRI or a CT scan?,MRI,MRI->magnetic resonance imaging/mr; CT->computed tomography,Is this an MRI or a CT scan? magnetic resonance imaging mr computed tomography,MRI
+test:177,closed,Can the optic nerve be visualized in this MRI image?,Yes,MRI->magnetic resonance imaging/mr,Can the optic nerve be visualized in this MRI image? magnetic resonance imaging mr,Yes
+test:178,open,In which two ventricles can calcifications be seen on this CT scan?,The 3rd ventricle and the lateral ventricles,CT->computed tomography,In which two ventricles can calcifications be seen on this CT scan? computed tomography,The 3rd ventricle and the lateral ventricles
+test:183,closed,Are these normal kidney findings?,no,kidney->renal,Are these normal kidney findings? renal,no
+test:186,open,Where does the L renal vein connect to,IVC,renal->kidney,Where does the L renal vein connect to kidney,IVC
+test:187,open,Where does the L renal vein drain into?,IVC,renal->kidney,Where does the L renal vein drain into? kidney,IVC
+test:188,closed,Does the lesion appear to be wedge-shaped?,Yes,lesion->mass,Does the lesion appear to be wedge-shaped? mass,Yes
+test:189,closed,Is the lesion wedge-shaped?,Yes,lesion->mass,Is the lesion wedge-shaped? mass,Yes
+test:190,closed,Is the lesion on the left or right side of the brain?,Left,lesion->mass; brain->cerebral/intracranial,Is the lesion on the left or right side of the brain? mass cerebral intracranial,Left
+test:191,open,What side of the brain is a lesion on?,Left,brain->cerebral/intracranial; lesion->mass,What side of the brain is a lesion on? cerebral intracranial mass,Left
+test:193,open,Where is there evidence of a pleural effusion?,Right side,effusion->fluid,Where is there evidence of a pleural effusion? fluid,Right side
+test:194,open,Where is the pleural effusion located?,Right side,effusion->fluid,Where is the pleural effusion located? fluid,Right side
+test:197,closed,Is this a CT?,yes,CT->computed tomography,Is this a CT? computed tomography,yes
+test:203,open,How would you measure the length of the kidneys?,coronal plane?,kidneys->renal,How would you measure the length of the kidneys? renal,coronal plane?
+test:204,closed,Is this a CT of the abdomen?,no,CT->computed tomography,Is this a CT of the abdomen? computed tomography,no
+test:208,open,What is the location of the lesion?,right lower lateral lung field,lesion->mass,What is the location of the lesion? mass,right lower lateral lung field
+test:209,open,Where is the lesion located?,right lower lateral lung field,lesion->mass,Where is the lesion located? mass,right lower lateral lung field
+test:210,open,How large is the mass in the right upper quadrant?,3.4 cm,mass->lesion/tumor,How large is the mass in the right upper quadrant? lesion tumor,3.4 cm
+test:211,open,Size of the mass in the right upper quadrant?,3.4 cm,mass->lesion/tumor,Size of the mass in the right upper quadrant? lesion tumor,3.4 cm
+test:214,closed,Is the heart enlarged?,no,heart->cardiac; enlarged->enlargement/megaly,Is the heart enlarged? cardiac enlargement megaly,no
+test:215,closed,Is the heart abnormally large?,no,heart->cardiac,Is the heart abnormally large? cardiac,no
+test:218,open,The hemorrhage is adjacent to what structures?,Left thalamus and basal ganglia,hemorrhage->bleed/blood,The hemorrhage is adjacent to what structures? bleed blood,Left thalamus and basal ganglia
+test:219,open,What structures are located near the hemorrhage shown?,Left thalamus and basal ganglia,hemorrhage->bleed/blood,What structures are located near the hemorrhage shown? bleed blood,Left thalamus and basal ganglia
+test:220,open,What major artery of the brain may be affected by the lesion seen in the above image?,Basilar artery,brain->cerebral/intracranial; lesion->mass,What major artery of the brain may be affected by the lesion seen in the above image? cerebral intracranial mass,Basilar artery
+test:221,open,Which major artery of the brain is affected by this lesion?,Basilar artery,brain->cerebral/intracranial; lesion->mass,Which major artery of the brain is affected by this lesion? cerebral intracranial mass,Basilar artery
+test:222,closed,Evidence of hemorrhage in the kidneys?,No,hemorrhage->bleed/blood; kidneys->renal,Evidence of hemorrhage in the kidneys? bleed blood renal,No
+test:223,closed,Is there any hemorrhage seen within the kidneys?,No,hemorrhage->bleed/blood; kidneys->renal,Is there any hemorrhage seen within the kidneys? bleed blood renal,No
+test:224,closed,Is this a T1 weighted MRI?,no,T1->t1 weighted; MRI->magnetic resonance imaging/mr,Is this a T1 weighted MRI? t1 weighted magnetic resonance imaging mr,no
+test:225,open,Where are the brain lesions located?,Right hemisphere,brain->cerebral/intracranial,Where are the brain lesions located? cerebral intracranial,Right hemisphere
+test:226,open,Which hemisphere of the brain are the lesions located in?,Right hemisphere,brain->cerebral/intracranial,Which hemisphere of the brain are the lesions located in? cerebral intracranial,Right hemisphere
+test:227,open,In which brain area is the lesion located?,Right cerebellopontine angle,brain->cerebral/intracranial; lesion->mass,In which brain area is the lesion located? cerebral intracranial mass,Right cerebellopontine angle
+test:228,open,Where is the lesion located?,Right cerebellopontine angle,lesion->mass,Where is the lesion located? mass,Right cerebellopontine angle
+test:229,open,The tissue within the hyperattenuating ovoid mass adjacent to the ascending colon is similar in density to what tissue normally found?,Adipose tissue,mass->lesion/tumor,The tissue within the hyperattenuating ovoid mass adjacent to the ascending colon is similar in density to what tissue normally found? lesion tumor,Adipose tissue
+test:230,open,The tissue in the hyperattenuating ovoid mass on the patient's right is similar density wise to what tissue that is normally found?,Adipose tissue,mass->lesion/tumor,The tissue in the hyperattenuating ovoid mass on the patient's right is similar density wise to what tissue that is normally found? lesion tumor,Adipose tissue
+test:231,open,The lesion seen in the image above is isointense to what object that is normally found in the brain?,CSF,lesion->mass; brain->cerebral/intracranial,The lesion seen in the image above is isointense to what object that is normally found in the brain? mass cerebral intracranial,CSF
+test:232,open,The lesion is isointense to what object normally found in the brain?,CSF,lesion->mass; brain->cerebral/intracranial,The lesion is isointense to what object normally found in the brain? mass cerebral intracranial,CSF
+test:233,closed,Is the heart enlarged?,No,heart->cardiac; enlarged->enlargement/megaly,Is the heart enlarged? cardiac enlargement megaly,No
+test:234,closed,Is the heart abnormally large?,No,heart->cardiac,Is the heart abnormally large? cardiac,No
+test:235,open,The condition in which a patient has enlarged ventricles as seen in this image?,Hydrocephalus,enlarged->enlargement/megaly,The condition in which a patient has enlarged ventricles as seen in this image? enlargement megaly,Hydrocephalus
+test:236,open,What is the condition in which the ventricles are enlarged as seen in this image?,Hydrocephalus,enlarged->enlargement/megaly,What is the condition in which the ventricles are enlarged as seen in this image? enlargement megaly,Hydrocephalus
+test:240,open,In which lobe do you see an abnormal mass in the above images?,Right upper lobe,mass->lesion/tumor,In which lobe do you see an abnormal mass in the above images? lesion tumor,Right upper lobe
+test:241,open,Where is the abnormal mass located with respect to the lungs?,Right upper lobe,mass->lesion/tumor; lungs->pulmonary,Where is the abnormal mass located with respect to the lungs? lesion tumor pulmonary,Right upper lobe
+test:245,closed,Is free air present in this image?,No,air->pneumo,Is free air present in this image? pneumo,No
+test:246,closed,Is there free air in the abdomen?,No,air->pneumo,Is there free air in the abdomen? pneumo,No
+test:247,closed,Are the ventricles enlarged?,Yes,enlarged->enlargement/megaly,Are the ventricles enlarged? enlargement megaly,Yes
+test:250,open,What is the hypodensity in the liver?,Gallbladder,liver->hepatic,What is the hypodensity in the liver? hepatic,Gallbladder
+test:251,closed,Is there a hypodense mass in the liver,Yes,hypodense->low attenuation; mass->lesion/tumor; liver->hepatic,Is there a hypodense mass in the liver low attenuation lesion tumor hepatic,Yes
+test:257,closed,Is there free air in the thorax?,No,air->pneumo,Is there free air in the thorax? pneumo,No
+test:259,closed,Can a mass in the pancreatic head cause a liver injury?,yes,mass->lesion/tumor; liver->hepatic,Can a mass in the pancreatic head cause a liver injury? lesion tumor hepatic,yes
+test:260,closed,Does the liver show an enhancing mass or lesion?,No,liver->hepatic; mass->lesion/tumor; lesion->mass,Does the liver show an enhancing mass or lesion? hepatic lesion tumor mass,No
+test:261,closed,Is there an enhancing lesion in the liver?,No,lesion->mass; liver->hepatic,Is there an enhancing lesion in the liver? mass hepatic,No
+test:266,closed,Are there any skeletal joints in the CT?,No,CT->computed tomography,Are there any skeletal joints in the CT? computed tomography,No
+test:268,closed,Can a patient with a metal implant get a CXR?,yes,CXR->chest x-ray/chest radiograph,Can a patient with a metal implant get a CXR? chest x-ray chest radiograph,yes
+test:269,closed,Is the lesion on the left or right?,Right,lesion->mass,Is the lesion on the left or right? mass,Right
+test:270,open,What side is the lesion on?,Right,lesion->mass,What side is the lesion on? mass,Right
+test:272,open,What are the hyperdense opacities located around the periphery?,Ribs,hyperdense->high attenuation,What are the hyperdense opacities located around the periphery? high attenuation,Ribs
+test:275,closed,Is there sign of a skull fracture?,No,fracture->break,Is there sign of a skull fracture? break,No
+test:277,open,What is better identified on a PA CXR vs a lateral CXR?,Right vs left sided pathology,PA->posteroanterior/posterior anterior; CXR->chest x-ray/chest radiograph,What is better identified on a PA CXR vs a lateral CXR? posteroanterior posterior anterior chest x-ray chest radiograph,Right vs left sided pathology
+test:284,closed,Is this an MRI?,no,MRI->magnetic resonance imaging/mr,Is this an MRI? magnetic resonance imaging mr,no
+test:285,closed,Are there clearly defined cardiac borders in this image?,yes,cardiac->heart,Are there clearly defined cardiac borders in this image? heart,yes
+test:290,closed,Is there a localized mass?,No,mass->lesion/tumor,Is there a localized mass? lesion tumor,No
+test:291,closed,Is there a focal mass present?,No,mass->lesion/tumor,Is there a focal mass present? lesion tumor,No
+test:292,closed,Is there air trapped in the body?,No,air->pneumo,Is there air trapped in the body? pneumo,No
+test:293,closed,Is there free air present?,No,air->pneumo,Is there free air present? pneumo,No
+test:294,closed,Are there pulmonary findings?,No,pulmonary->lung,Are there pulmonary findings? lung,No
+test:295,closed,Is there any abnormality in the lungs?,No,lungs->pulmonary,Is there any abnormality in the lungs? pulmonary,No
+test:301,closed,Is the heart enlarged?,Yes,heart->cardiac; enlarged->enlargement/megaly,Is the heart enlarged? cardiac enlargement megaly,Yes
+test:302,closed,Is cardiomegaly present?,Yes,cardiomegaly->enlarged heart,Is cardiomegaly present? enlarged heart,Yes
+test:303,open,What are the bright specks in the gallbladder,Gallstones,gallbladder->biliary,What are the bright specks in the gallbladder biliary,Gallstones
+test:305,closed,Is air present in the bowels?,yes,air->pneumo,Is air present in the bowels? pneumo,yes
+test:306,closed,Is there bowel gas?,yes,bowel->intestine/intestinal,Is there bowel gas? intestine intestinal,yes
+test:307,open,What two tributaries of blood vessels are impacted?,left ACA and MCA,blood->hemorrhage,What two tributaries of blood vessels are impacted? hemorrhage,left ACA and MCA
+test:308,open,Which blood vessels are affected?,left ACA and MCA,blood->hemorrhage,Which blood vessels are affected? hemorrhage,left ACA and MCA
+test:312,closed,Is there free air underneath the diaphragm?,no,air->pneumo,Is there free air underneath the diaphragm? pneumo,no
+test:316,open,What is the mass most likely?,kidney cyst,mass->lesion/tumor,What is the mass most likely? lesion tumor,kidney cyst
+test:317,closed,Are the borders of the mass well-defined ?,No,mass->lesion/tumor,Are the borders of the mass well-defined ? lesion tumor,No
+test:318,closed,Are the borders of the mass well-defined and is the interior of the mass homogenous?,No,mass->lesion/tumor,Are the borders of the mass well-defined and is the interior of the mass homogenous? lesion tumor,No
+test:319,closed,is the interior of the mass homogenous?,No,mass->lesion/tumor,is the interior of the mass homogenous? lesion tumor,No
+test:320,closed,Is the mass well circumscribed?,No,mass->lesion/tumor,Is the mass well circumscribed? lesion tumor,No
+test:321,closed,Is the mass homogenous?,No,mass->lesion/tumor,Is the mass homogenous? lesion tumor,No
+test:322,closed,Is the mass well circumscribed and homogenous?,No,mass->lesion/tumor,Is the mass well circumscribed and homogenous? lesion tumor,No
+test:326,closed,Are liver findings normal?,yes,liver->hepatic,Are liver findings normal? hepatic,yes
+test:327,closed,Does the liver look normal?,yes,liver->hepatic,Does the liver look normal? hepatic,yes
+test:328,closed,Is there air outside the bowel walls?,No,air->pneumo; bowel->intestine/intestinal,Is there air outside the bowel walls? pneumo intestine intestinal,No
+test:331,closed,Is the air under the diaphragm pathologic?,No,air->pneumo,Is the air under the diaphragm pathologic? pneumo,No
+test:332,closed,Is there free air under the diaphragm?,No,air->pneumo,Is there free air under the diaphragm? pneumo,No
+test:334,open,Which ventricle is the mass located in?,4th ventricle,mass->lesion/tumor,Which ventricle is the mass located in? lesion tumor,4th ventricle
+test:335,closed,Is this a normal liver?,no,liver->hepatic,Is this a normal liver? hepatic,no
+test:336,closed,Is there contrast used?,yes,contrast->enhancement,Is there contrast used? enhancement,yes
+test:337,closed,Is there contrast in the patient's arteries and veins?,Yes,contrast->enhancement,Is there contrast in the patient's arteries and veins? enhancement,Yes
+test:338,closed,Is the lesion hyperdense?,No,lesion->mass; hyperdense->high attenuation,Is the lesion hyperdense? mass high attenuation,No
+test:339,closed,Is the air under the diaphragm pathologic?,No,air->pneumo,Is the air under the diaphragm pathologic? pneumo,No
+test:340,closed,Is there free air under the diaphragm?,No,air->pneumo,Is there free air under the diaphragm? pneumo,No
+test:343,closed,Is the aorta dilated?,No,dilated->dilation/dilatation,Is the aorta dilated? dilation dilatation,No
+test:344,open,Which lung lobe has the least opacities?,Upper left,lung->pulmonary,Which lung lobe has the least opacities? pulmonary,Upper left
+test:346,closed,Is there contrast in the patient's small bowel?,Yes,contrast->enhancement; bowel->intestine/intestinal,Is there contrast in the patient's small bowel? enhancement intestine intestinal,Yes
+test:347,open,The hyperattenuating ovoid mass is lateral to what structure?,ascending colon,mass->lesion/tumor,The hyperattenuating ovoid mass is lateral to what structure? lesion tumor,ascending colon
+test:352,open,Which kidney has fluid around it?,Right,kidney->renal; fluid->effusion,Which kidney has fluid around it? renal effusion,Right
+test:357,closed,Is there hydronephrosis in the patient's kidneys?,No,kidneys->renal,Is there hydronephrosis in the patient's kidneys? renal,No
+test:358,closed,Are the kidney present?,yes,kidney->renal,Are the kidney present? renal,yes
+test:362,closed,Is this a contrast-enhanced CT?,Yes,CT->computed tomography,Is this a contrast-enhanced CT? computed tomography,Yes
+test:363,closed,Are nodules present in both lungs?,yes,lungs->pulmonary,Are nodules present in both lungs? pulmonary,yes
+test:364,open,Where is the location of the mass?,anterior mediastinum,mass->lesion/tumor,Where is the location of the mass? lesion tumor,anterior mediastinum
+test:367,closed,Is there free air in the abdomen?,No,air->pneumo,Is there free air in the abdomen? pneumo,No
+test:368,open,How large is the mass?,5mm,mass->lesion/tumor,How large is the mass? lesion tumor,5mm
+test:373,closed,Is the appendix enlarged?,yes,enlarged->enlargement/megaly,Is the appendix enlarged? enlargement megaly,yes
+test:376,closed,Is there air present under the diaphragm?,No,air->pneumo,Is there air present under the diaphragm? pneumo,No
+test:383,open,The hypointense nature of the hemorrhage signifies what in terms of the timeline?,early hemorrhage,hemorrhage->bleed/blood,The hypointense nature of the hemorrhage signifies what in terms of the timeline? bleed blood,early hemorrhage
+test:385,closed,Is the left kidney abnormal?,Yes,kidney->renal,Is the left kidney abnormal? renal,Yes
+test:387,open,Which side of the lungs are hyperinflated?,Bilateral lungs,lungs->pulmonary,Which side of the lungs are hyperinflated? pulmonary,Bilateral lungs
+test:388,closed,Are the bronchial airways enlarged?,Yes,enlarged->enlargement/megaly,Are the bronchial airways enlarged? enlargement megaly,Yes
+test:389,open,What type of MRI modality is used?,DWI Diffusion weighted,MRI->magnetic resonance imaging/mr,What type of MRI modality is used? magnetic resonance imaging mr,DWI Diffusion weighted
+test:392,closed,Are the hepatic lesions ring enhancing?,No,hepatic->liver,Are the hepatic lesions ring enhancing? liver,No
+test:396,closed,Is the abdominal aorta enlarged?,No,enlarged->enlargement/megaly,Is the abdominal aorta enlarged? enlargement megaly,No
+test:399,open,Where is the opacity located?,"Right of the midline, superior to the right hilum",opacity->opacification/consolidation,Where is the opacity located? opacification consolidation,"Right of the midline, superior to the right hilum"
+test:400,closed,Is there evidence of rib fracture?,No,fracture->break,Is there evidence of rib fracture? break,No
+test:401,open,How big is the mass in cm?,2.5cm x 1.7cm x 1.6cm,mass->lesion/tumor,How big is the mass in cm? lesion tumor,2.5cm x 1.7cm x 1.6cm
+test:402,closed,"Are pleural opacities located on the left, right, or both sides of the lung?",Both,lung->pulmonary,"Are pleural opacities located on the left, right, or both sides of the lung? pulmonary",Both
+test:410,closed,Is this an axial view of the brain?,yes,brain->cerebral/intracranial,Is this an axial view of the brain? cerebral intracranial,yes
+test:411,closed,Does the liver contain at least one hypodensity?,Yes,liver->hepatic,Does the liver contain at least one hypodensity? hepatic,Yes
+test:412,closed,Is there a hypodensity located in the liver?,Yes,liver->hepatic,Is there a hypodensity located in the liver? hepatic,Yes
+test:413,closed,Was this image taken by x-ray?,no,x-ray->radiograph,Was this image taken by x-ray? radiograph,no
+test:416,closed,Is this an axial or saggital view of the brain?,Axial,brain->cerebral/intracranial,Is this an axial or saggital view of the brain? cerebral intracranial,Axial
+test:417,open,What cross section of the brain is this image?,Axial,brain->cerebral/intracranial,What cross section of the brain is this image? cerebral intracranial,Axial
+test:418,closed,Did this patient receive IV contrast?,Yes,IV->intravenous; contrast->enhancement,Did this patient receive IV contrast? intravenous enhancement,Yes
+test:419,closed,Was this patient given IV contrast?,Yes,IV->intravenous; contrast->enhancement,Was this patient given IV contrast? intravenous enhancement,Yes
+test:420,closed,"Is this a T1 weighted, T2 weighted, or FLAIR image?",FLAIR,T1->t1 weighted; T2->t2 weighted; FLAIR->fluid attenuated inversion recovery,"Is this a T1 weighted, T2 weighted, or FLAIR image? t1 weighted t2 weighted fluid attenuated inversion recovery",FLAIR
+test:422,open,What are the hyperdense lesions noted at the edges of the aorta?,Calcified atherosclerosis,hyperdense->high attenuation,What are the hyperdense lesions noted at the edges of the aorta? high attenuation,Calcified atherosclerosis
+test:424,closed,Are the lungs hyperinflated?,yes,lungs->pulmonary,Are the lungs hyperinflated? pulmonary,yes
+test:425,closed,Is there hypoinflation or hyperinflation of the lung,Hyperinflation,lung->pulmonary,Is there hypoinflation or hyperinflation of the lung pulmonary,Hyperinflation
+test:428,closed,Are the small bubbles of air seen normal or abnormal?,abnormal,air->pneumo,Are the small bubbles of air seen normal or abnormal? pneumo,abnormal
+test:429,closed,The small bubbles of air seen in the lumen are normal or abnormal?,abnormal,air->pneumo,The small bubbles of air seen in the lumen are normal or abnormal? pneumo,abnormal
+test:430,open,What is the sequence of this MRI?,T2-weighted,MRI->magnetic resonance imaging/mr,What is the sequence of this MRI? magnetic resonance imaging mr,T2-weighted
+test:437,closed,Is this a CT or an MRI?,MRI,CT->computed tomography; MRI->magnetic resonance imaging/mr,Is this a CT or an MRI? computed tomography magnetic resonance imaging mr,MRI
+test:438,closed,Was a CT or MRI used to take the above image?,MRI,CT->computed tomography; MRI->magnetic resonance imaging/mr,Was a CT or MRI used to take the above image? computed tomography magnetic resonance imaging mr,MRI
+test:448,closed,Is the GI tract is highlighted by contrast?,yes,GI->gastrointestinal; contrast->enhancement,Is the GI tract is highlighted by contrast? gastrointestinal enhancement,yes
+test:449,closed,Do you see cardiomegaly?,No,cardiomegaly->enlarged heart,Do you see cardiomegaly? enlarged heart,No
+test:450,closed,Is there cardiomegaly present?,No,cardiomegaly->enlarged heart,Is there cardiomegaly present? enlarged heart,No

@@ -1,0 +1,10 @@
+{"dataset": "vqarad", "idx": 66, "answer": "cardiomegaly with pulmonary edema", "baseline_prediction": "double arch"}
+{"dataset": "vqarad", "idx": 386, "answer": "proximal aspect of the appendix", "baseline_prediction": "bowel"}
+{"dataset": "vqarad", "idx": 221, "answer": "diverticulitis", "baseline_prediction": "diverticuli"}
+{"dataset": "vqarad", "idx": 313, "answer": "basal ganglia, cerebellum, cerebral cortex", "baseline_prediction": "right cerebellum"}
+{"dataset": "vqarad", "idx": 16, "answer": "plain film x-ray", "baseline_prediction": "chest xray"}
+{"dataset": "slake", "idx": 992, "answer": "CT", "modality": "CT", "location": "Pelvic Cavity"}
+{"dataset": "slake", "idx": 1005, "answer": "Upper Left", "modality": "CT", "location": "Pelvic Cavity"}
+{"dataset": "slake", "idx": 233, "answer": "Not seen", "modality": "MRI", "location": "Lung"}
+{"dataset": "slake", "idx": 842, "answer": "Lower Left Lobe", "modality": "MRI", "location": "Brain_Tissue"}
+{"dataset": "slake", "idx": 925, "answer": "Center", "modality": "CT", "location": "Abdomen"}

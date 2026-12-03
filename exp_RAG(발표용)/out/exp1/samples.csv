@@ -1,0 +1,452 @@
+﻿id,answer_type,question,answer,prediction,score,wrong,entropy,rank,top 1%,top 2%,top 5%,top 10%,top 15%,top 20%,top 30%,top 50%,H >= 0.1013,H >= 0.2856,H >= 0.4976,H >= 0.676,H >= 0.8092,H >= 1.206
+test:0,closed,is there evidence of an aortic aneurysm?,yes,no,0.0,1,0.00011902469850610942,432,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:1,closed,is there airspace consolidation on the left side?,yes,no,0.0,1,0.0017954220529645681,355,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:2,closed,is there any intraparenchymal abnormalities in the lung fields?,no,no,1.0,0,0.0009077255381271243,389,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:3,open,which side of the heart border is obscured?,right,right,1.0,0,0.36563777923583984,119,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:4,open,where are the kidney?,not seen here,adjacent to vertebrae,0.0,1,0.10568493134342134,221,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:5,closed,are the kidneys present in this image?,no,yes,0.0,1,0.0001571998291183263,428,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:6,closed,is the colon more prominent on the patient's right or left side?,left,left side,1.0,0,0.25090333353728056,156,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:7,open,where is the colon most prominent from this view?,left,right colon,0.0,1,0.2836298272013664,137,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:8,closed,is the heart size in this image smaller or larger than if the image was taken ap?,smaller,larger,0.0,1,0.07867062091827393,232,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:9,closed,is the liver visible in the image?,no,yes,0.0,1,0.005141940433532,326,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:10,closed,is this an axial image?,yes,yes,1.0,0,0.01513339951634407,281,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:11,open,what structures are visible in this image?,skull 	cartilage and medulla,pons,0.0,1,0.20880471542477608,178,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:12,open,what is this lucency amid densities in the right lung?,the right bronchus,vascular markings,0.0,1,0.29545602167054313,133,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:13,closed,is there evidence of any abnormalities of the lung parenchyma?,no,no,1.0,0,0.000527310068719089,403,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:14,closed,are the temporal bones fractured?,no,no,1.0,0,0.000224845833145082,421,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:15,closed,is there consolidation in the lungs?,no,no,1.0,0,0.0013857347657904029,372,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:16,open,what type of image is this?,plain film x-ray,chest xray,0.0,1,0.28118432571000085,138,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:17,open,what are these opacities anterior to the right kidney?,the small intestines,intestine,0.0,1,0.5091593240625419,84,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:18,closed,are the brain gyri atrophied?,no,no,1.0,0,0.046537939459085464,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:19,closed,is the anatomy of the brain gyri affected?,no,yes,0.0,1,0.044065285474061966,251,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:20,open,what is the medium density close to the anterior abdominal wall?,the diaphragm,the gallbladder,0.5,1,0.6045904788537882,64,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:21,closed,is this an ap image?,no,no,1.0,0,0.013257196173071861,287,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:22,open,what is the plane of this image?,axial,axial,1.0,0,0.00012911832800455159,431,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:23,closed,is this a ct image?,no,no,1.0,0,0.0029671424999833107,339,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:24,closed,is there evidence of small bowel obstruction on this image?,yes,yes,1.0,0,0.0001868822582764551,425,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:25,open,what type of image is this?,ct with contrast,ct,0.3333333333333333,1,0.07110144942998886,236,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:26,closed,is there leakage of blood?,no,no,1.0,0,0.005789519753307104,319,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:27,closed,is there herniation?,no,no,1.0,0,0.004441765137016773,329,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:28,open,what bright white structures form an x?,lateral ventricles,choroid plexus,0.0,1,0.28702851629350334,135,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:29,open,"what are the bright white structures, almost forming an x""?""",lateral ventricles,lateral ventricles,1.0,0,0.3011775042287482,131,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:30,closed,can you see the esophagus in this image?,no,no,1.0,0,0.6956135034561157,40,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:31,closed,is the esophagus visible?,no,yes,0.0,1,0.1013038381934166,226,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+test:32,closed,is this supratentorial or infratentorial?,supratentorial,supratentorial,1.0,0,0.01172716508153826,291,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:33,closed,is this modality safe for pregnant women?,no,yes,0.0,1,0.7788600921630859,24,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:34,closed,can fluids be highlighted with this modality?,yes,yes,1.0,0,0.03855990990996361,254,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:35,closed,is there small bowel thickening present?,yes,yes,1.0,0,0.009411446750164032,304,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:36,closed,are the kidneys normal?,yes,yes,1.0,0,0.024092117324471474,267,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:37,closed,do the kidneys appear to be normal?,yes,yes,1.0,0,0.02958686277270317,261,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:38,closed,are the lateral ventricles visible?,yes,yes,1.0,0,0.005495958495885134,322,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:39,closed,can the lateral ventricles be seen?,yes,yes,1.0,0,0.0017037215875461698,359,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:40,open,what hypoattenuated tissue is between the abdominal wall and skin?,fat,fat,1.0,0,0.5659475326538086,78,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:41,open,what is the dark structure underneath the skin?,fat,the subcutaneous ring,0.0,1,0.9209767582360655,16,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:42,closed,does this mass likely represent a neoplastic process?,no,yes,0.0,1,0.0015807714080438018,362,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:43,closed,is this a neoplastic process?,no,maybe,0.0,1,0.5876144170761108,71,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:44,closed,is the vertebrae fractured?,no,no,1.0,0,0.00010351149830967188,435,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:45,closed,is there a verterbral fracture?,no,no,1.0,0,0.0006873323582112789,398,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:46,closed,was the patient positioned appropriately 	without tilting?,yes,yes,1.0,0,0.018447967246174812,275,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:47,closed,can you evaluate a mediastinum in the shown image?,no,no,1.0,0,0.4758562743663788,96,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:48,closed,is the mediastinum visualized?,no,no,1.0,0,0.0748412162065506,234,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:49,open,where is the tip of the line?,mid left subclavian vein,right superior cavoatrial junction,0.0,1,0.2856321066558394,136,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+test:50,open,where is the tip of the port-a-cath catheter located?,mid left subclavian vein,right superior cavoatrial junction,0.0,1,0.06349789976229658,240,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:51,closed,do you see hylar lymphadenopathy in this image?,yes,no,0.0,1,0.36616015434265137,118,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:52,closed,is there hylar lymphadenopathy?,yes,no,0.0,1,0.45152518153190613,100,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:53,closed,is there a widened mediastinum?,yes,yes,1.0,0,0.6974911689758301,38,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:54,closed,is the mediastinum wider than normal?,yes,no,0.0,1,0.676948070526123,45,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:55,closed,is the heart enlarged?,yes,yes,1.0,0,0.0016991680022329092,360,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:56,closed,is there cardiomegaly?,yes,yes,1.0,0,0.0058045354671776295,318,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:57,closed,is the small bowel appropriately identified with gi contrast?,yes,yes,1.0,0,3.587184619391337e-05,444,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:58,closed,is there fluid in the lung?,yes,no,0.0,1,0.12120398133993149,215,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:59,closed,is this a pleural effusion,yes,no,0.0,1,0.0006893015233799815,396,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:60,closed,is mass effect present?,no,no,1.0,0,0.10150206089019775,225,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:61,closed,is there mass effect?,no,no,1.0,0,0.0030002270359545946,337,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:62,open,how was this image taken,t2-mri,mri,0.5,1,0.19969517923891544,181,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:63,closed,is there a mass,yes,yes,1.0,0,0.10038130730390549,227,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:64,closed,is a mass present in this xray?,yes,yes,1.0,0,0.3160933256149292,129,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:65,open,describe the pathology,cardiomegaly with pulmonary edema,hydropneumothorax,0.0,1,0.24859180488662483,159,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:66,open,what is the pathology?,cardiomegaly with pulmonary edema,double arch,0.0,1,0.8194064791314304,20,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:67,open,what organ system is the pathology?,pulmonary/lymphatic,respiratory,0.0,1,0.3223759732268216,127,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:68,closed,is there a small bowel obstruction?,yes,yes,1.0,0,0.0017119625117629766,358,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:69,closed,is there brain edema,yes,yes,1.0,0,0.036858245730400085,256,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:70,closed,is the brain swollen?,yes,no,0.0,1,0.5934616923332214,67,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:71,open,what is the location of the cavitary lesion,right upper lobe,right lower lobe,0.6666666666666666,1,0.13612858335170586,208,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:72,open,where is the cavitary lesion located?,right upper lobe,right lower lobe,0.6666666666666666,1,0.14960017259579672,200,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:73,closed,are there increased vascular markings,yes,yes,1.0,0,0.6522829532623291,50,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:74,closed,are the vascular markings increased?,yes,yes,1.0,0,0.25409358739852905,151,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:75,open,what plane is this film,coronal,pa,0.0,1,0.20255355536937714,179,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:76,open,what is the location of the mass?,head of the pancreas,right lobe of the liver,0.5,1,0.25229262862668683,154,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:77,open,where is the mass located?,head of the pancreas,right lobe,0.0,1,0.590711297118105,68,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:78,open,the mass is found in which part of the pancreas?,the pancreatic head,body,0.0,1,0.32928746938705444,125,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:79,closed,are there hyper attenuating material along the aortic walls?,yes,yes,1.0,0,0.0009955675341188908,385,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:80,open,what type of mri sequence is displayed in this image?,t2 weighted mri,t2 weighted,0.6666666666666666,1,0.008507597251082188,309,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:81,open,from what structure is the large hypodense mass emanating from?,the base of the cecum,the rectum,0.2,1,0.4209824204444885,103,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:82,open,what lobe of the brain is the lesion located in?,right frontal lobe,right frontal lobe,1.0,0,0.14343256716892938,204,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:83,closed,is this an mri?,no,no,1.0,0,3.597341856220737e-05,443,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:84,closed,does this patient have a pneumothorax?,no,yes,0.0,1,0.6278708577156067,60,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:85,open,in what plane was this image taken?,axial plane,axial,0.5,1,0.0015779110435687471,364,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:86,closed,is this an mri or a ct scan?,mri,mri,1.0,0,0.0014967597380746156,368,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:87,closed,can the optic nerve be visualized in this mri image?,yes,yes,1.0,0,0.17503350973129272,193,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:88,open,in which two ventricles can calcifications be seen on this ct scan?,the 3rd ventricle and the lateral ventricles,lateral ventricles,0.2857142857142857,1,0.00951926761335926,303,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:89,open,what part of the body is being imaged here?,abdomen,the abdomen,1.0,0,0.04916808741836576,248,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:90,closed,are there calcifications present on the abdominal aorta?,yes,no,0.0,1,0.34774720668792725,122,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:91,closed,does this patient have pneumomediastinum?,no,no,1.0,0,0.00299037154763937,338,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:92,open,what abnormality is seen on the left side of the frontal lobe?,regression of left frontal mass,ring enhancing lesion,0.0,1,0.13156043890679334,212,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:93,closed,is this a coronal view?,no,no,1.0,0,2.1726991690229625e-05,446,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:94,closed,are these normal kidney findings?,no,yes,0.0,1,0.7109892964363098,34,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:95,open,diaphragm is elevated on which side?,right,right,1.0,0,0.3654865324497223,120,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:96,open,which side of the diaphragm is elevated?,right,right,1.0,0,0.2274218648672104,168,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:97,open,where does the l renal vein connect to,ivc,the IVC,1.0,0,1.0599986016750336,7,0,1,1,1,1,1,1,1,1,1,1,1,1,0
+test:98,open,where does the l renal vein drain into?,ivc,the IVC,1.0,0,1.046301245689392,8,0,1,1,1,1,1,1,1,1,1,1,1,1,0
+test:99,closed,does the lesion appear to be wedge-shaped?,yes,yes,1.0,0,0.23327632248401642,163,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:100,closed,is the lesion wedge-shaped?,yes,yes,1.0,0,0.4976179003715515,91,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:101,closed,does this patient have evidence of pneumoperitoneum?,no,no,1.0,0,0.0012490435037761927,377,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:102,closed,is the lesion on the left or right side of the brain?,left,left side,1.0,0,0.3287937566637993,126,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:103,open,what side of the brain is a lesion on?,left,left,1.0,0,0.5824313163757324,73,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:104,open,what plane is this?,axial,axial,1.0,0,0.005176635189855006,325,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:105,open,where is there evidence of a pleural effusion?,right side,right lung base,0.5,1,0.2567752478644252,149,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:106,open,where is the pleural effusion located?,right side,right side,1.0,0,0.2514159008860588,155,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:107,closed,is there an acute infarction?,yes,no,0.0,1,0.2810150682926178,139,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:108,closed,is this consistent with an acute infarction?,yes,yes,1.0,0,0.7164587378501892,31,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:109,closed,is this a ct?,yes,yes,1.0,0,0.009977301582694054,301,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:110,open,where are the acute infarcts?,r frontal lobe,bilateral,0.0,1,0.0003483600109272326,412,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:111,open,where do you see acute infarcts?,r frontal lobe,bilateral,0.0,1,0.001368297531977684,373,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:112,closed,is this an axial plane?,yes,yes,1.0,0,0.002768881618976593,340,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:113,closed,is there evidence of air in the peritoneal cavity?,no,no,1.0,0,0.0027200314216315746,342,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:114,closed,is the trachea located normally?,yes,yes,1.0,0,0.47768840193748474,95,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:115,closed,is the trachea midline?,yes,yes,1.0,0,0.6324018836021423,56,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:116,closed,is this the axial plane?,yes,yes,1.0,0,0.0917171835899353,229,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:117,open,how would you measure the length of the kidneys?,coronal plane?,from the upper to lower poles,0.0,1,1.0187356489789505,10,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:118,closed,is this a ct of the abdomen?,no,no,1.0,0,0.0008831117302179337,391,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:119,open,what type of imaging modality is used to acquire the above image?,mri - t2 weighted,mri - t2 weighted,1.0,0,0.19297649961871294,184,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:120,open,the image is taken in what plane?,axial,axial,1.0,0,0.004676129891322489,328,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:121,open,what plane is the above image acquired in?,axial,axial,1.0,0,0.0005862082543899305,401,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:122,open,what is the location of the lesion?,right lower lateral lung field,right lower lobe,0.4,1,0.013040871206499105,288,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:123,open,where is the lesion located?,right lower lateral lung field,right lower lobe,0.4,1,0.02570056100239526,266,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:124,closed,is the cardiac silhouette less than half the diameter of the diaphragm?,yes,yes,1.0,0,0.3672984838485718,117,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:125,open,how large is the mass in the right upper quadrant?,3.4 cm,5 cm,0.3333333333333333,1,0.6759843048639596,46,0,0,0,0,1,1,1,1,1,1,1,1,0,0
+test:126,open,size of the mass in the right upper quadrant?,3.4 cm,6cm,0.0,1,0.6845215726643801,42,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:127,closed,is the patient a female or male?,female,female,1.0,0,0.5756410956382751,75,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:128,open,what is the biological sex of the patient?,female,female,1.0,0,0.579398512840271,74,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:129,closed,is the heart enlarged?,no,no,1.0,0,0.007432970218360424,312,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:130,closed,is the heart abnormally large?,no,no,1.0,0,0.0024439971894025803,348,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:131,closed,is this image showing the chest?,yes,yes,1.0,0,0.0012201507342979312,379,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:132,open,what organ system is being imaged?,brain,the brain,1.0,0,0.060306389117613435,242,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:133,open,the hemorrhage is adjacent to what structures?,left thalamus and basal ganglia,lateral ventricles,0.0,1,0.13391805028367115,210,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:134,open,what structures are located near the hemorrhage shown?,left thalamus and basal ganglia,lateral ventricles,0.0,1,0.1758480707384024,191,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:135,closed,is the cardiac silhouette within normal size limits?,yes,yes,1.0,0,0.6489115953445435,51,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:136,open,what major artery of the brain may be affected by the lesion seen in the above image?,basilar artery,right mca,0.0,1,0.16330552615302926,195,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:137,open,which major artery of the brain is affected by this lesion?,basilar artery,right mca,0.0,1,0.1898440398120632,187,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:138,closed,evidence of hemorrhage in the kidneys?,no,not sure,0.0,1,0.3952405306044966,111,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:139,closed,is there any hemorrhage seen within the kidneys?,no,no,1.0,0,0.003556612879037857,334,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:140,closed,is this a t1 weighted mri?,no,no,1.0,0,0.0016500670462846756,361,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:141,open,where are the brain lesions located?,right hemisphere,left temporal lobe and left lateral ventricle,0.0,1,0.4114618744852537,107,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:142,open,which hemisphere of the brain are the lesions located in?,right hemisphere,bilateral,0.0,1,0.0018851160457415972,353,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:143,open,in which brain area is the lesion located?,right cerebellopontine angle,right cerebellum,0.3333333333333333,1,0.20082978541413468,180,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:144,open,where is the lesion located?,right cerebellopontine angle,left cerebellum,0.0,1,0.10291769450791435,222,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:145,open,the tissue within the hyperattenuating ovoid mass adjacent to the ascending colon is similar in density to what tissue normally found?,adipose tissue,fat,0.0,1,0.4890441298484802,93,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:146,closed,is there narrowing of the cardiac contour?,yes,no,0.0,1,0.010439279489219189,296,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:147,open,the tissue in the hyperattenuating ovoid mass on the patient's right is similar density wise to what tissue that is normally found?,adipose tissue,bone,0.0,1,0.6252423822879791,62,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:148,open,the lesion seen in the image above is isointense to what object that is normally found in the brain?,csf,brain tissue,0.0,1,0.7437712472067991,29,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:149,open,the lesion is isointense to what object normally found in the brain?,csf,cerebellum,0.0,1,0.41944670385964855,105,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:150,closed,is the heart enlarged?,no,no,1.0,0,0.036703191697597504,257,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:151,closed,is the heart abnormally large?,no,no,1.0,0,0.005179256200790405,324,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:152,open,the condition in which a patient has enlarged ventricles as seen in this image?,hydrocephalus,hydrocephalus,1.0,0,0.018567477611668437,273,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:153,open,what is the condition in which the ventricles are enlarged as seen in this image?,hydrocephalus,hydrocephalus,1.0,0,0.009832070462834963,302,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:154,open,what organ system is visualized in the above image?,brain,brain,1.0,0,0.5998440384864807,66,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:155,open,how was this image taken?,ct,with contrast,0.0,1,0.022544386330991983,270,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:156,open,what imaging modality is used?,ct,ct,1.0,0,0.017090782814193517,276,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:157,closed,is the cardiac silhouette small/stretched,yes,no,0.0,1,0.2312486469745636,165,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:158,open,in which lobe do you see an abnormal mass in the above images?,right upper lobe,left upper lobe,0.6666666666666666,1,0.17578625251087487,192,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:159,open,where is the abnormal mass located with respect to the lungs?,right upper lobe,retrocardiac,0.0,1,0.25232871645130217,153,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:160,open,what imaging modality was used to take this image?,xray,x-ray,0.0,1,0.3973604114726186,110,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:161,open,where is the abnormality?,right posteroinferior cerebellum,right cerebellum,0.6666666666666666,1,0.06770965856267139,238,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:162,open,what abnormality is present?,bleeding in the right posteroinferior cerebellum,right vertebral artery occlusion,0.16666666666666666,1,0.1976551523083698,182,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:163,closed,is free air present in this image?,no,no,1.0,0,0.12341272830963135,213,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:164,closed,is there free air in the abdomen?,no,no,1.0,0,0.013913975097239017,284,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:165,closed,are the ventricles enlarged?,yes,yes,1.0,0,0.020398152992129326,272,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:166,closed,is the size of the ventricle abnormal?,yes,yes,1.0,0,0.1956356018781662,183,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:167,open,how is the patient positioned for this scan?,supine (see air-fluid level),axial,0.0,1,0.6005555967340115,65,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:168,closed,is there evidence of pulmonary edema?,no,no,1.0,0,0.20999424159526825,175,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:169,open,what is the hypodensity in the liver?,gallbladder,fat accumulation,0.0,1,0.023825473462541897,269,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:170,closed,is there a hypodense mass in the liver,yes,no,0.0,1,0.05557066202163696,244,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:171,closed,is this patient male or female?,female,female,1.0,0,0.5610972046852112,79,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:172,open,what is the patient's gender?,female,man,0.0,1,0.6821568608283997,43,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:173,closed,is the trachea normal?,no,yes,0.0,1,0.03563862293958664,259,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:174,closed,is the trachea midline?,yes,yes,1.0,0,0.20932736992835999,177,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:175,closed,is there a pneumothorax present?,no,no,1.0,0,0.040473755449056625,253,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:176,closed,is there free air in the thorax?,no,no,1.0,0,0.00017713976558297873,427,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:177,open,what is located immediately inferior to the right hemidiaphragm?,the liver,right colon,0.0,1,1.8353304862976074,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+test:178,closed,can a mass in the pancreatic head cause a liver injury?,yes,yes,1.0,0,0.9825586080551147,12,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:179,closed,is there enlargement of the pulmonary vasculature?,no,no,1.0,0,0.2536607086658478,152,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:180,closed,does the liver show an enhancing mass or lesion?,no,yes,0.0,1,0.010197138413786888,300,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:181,closed,is there an enhancing lesion in the liver?,no,no,1.0,0,0.011039979755878448,294,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:182,open,what are the black areas at the top of the image?,maxillary sinuses,the lateral ventricles,0.0,1,0.4778803702077615,94,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:183,open,what does the least dense region represent,maxillary sinuses,cerebellum,0.0,1,0.4200789151072968,104,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:184,open,what is the orientation of the patient?,lying supine with their feet towards the screen,axial,0.0,1,0.005043916009981331,327,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:185,closed,is this a coronal section?,no,no,1.0,0,1.382772643410135e-05,447,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:186,closed,are there any skeletal joints in the ct?,no,yes,0.0,1,0.5063269138336182,85,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:187,open,what skeletal joint is seen in this image?,sacroiliac joint,hip,0.0,1,0.7078691124916077,35,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:188,closed,can a patient with a metal implant get a cxr?,yes,no,0.0,1,0.23312155902385712,164,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:189,closed,is the lesion on the left or right?,right,right,1.0,0,0.6280919909477234,59,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:190,closed,is the cardiac contour normal?,yes,yes,1.0,0,0.009261923842132092,305,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:191,open,what side is the lesion on?,right,right,1.0,0,0.001764274318702519,357,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:192,open,what are the hyperdensities on the periphery of the image?,ribs,ribs,1.0,0,0.0008137011818689643,392,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:193,open,what are the hyperdense opacities located around the periphery?,ribs,ribs,1.0,0,0.002561778675953974,347,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:194,closed,are there skull fractures present?,no,no,1.0,0,0.0014550205087289214,370,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:195,closed,is the skull fractured?,no,no,1.0,0,0.003589318599551916,333,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:196,closed,is there sign of a skull fracture?,no,no,1.0,0,0.000134094909299165,429,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:197,closed,is the skull fractured?,no,no,1.0,0,0.0003556909505277872,411,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:198,open,what is better identified on a pa cxr vs a lateral cxr?,right vs left sided pathology,heart size,0.0,1,1.8778452277183533,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+test:199,closed,does this image show a pneumothorax?,no,no,1.0,0,0.050528623163700104,247,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:200,closed,is there a pneumothorax present?,no,no,1.0,0,0.00567830353975296,321,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:201,closed,is the cardiac silhouette less than half the lateral diameter of the chest wall?,yes,yes,1.0,0,0.03630521893501282,258,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:202,closed,are the hemidiaphragms flattened?,no,no,1.0,0,0.00025077557074837387,418,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:203,closed,is the diaphragm flat on either side?,no,yes,0.0,1,0.2476695477962494,160,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:204,closed,is there any abnormality in this image?,yes,yes,1.0,0,0.0013605218846350908,374,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:205,closed,are there lesions in this image?,yes,yes,1.0,0,0.000343780149705708,413,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:206,closed,is this an mri?,no,no,1.0,0,0.0002678505261428654,416,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:207,closed,are there clearly defined cardiac borders in this image?,yes,no,0.0,1,0.060872580856084824,241,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:208,open,which plane is this image in?,axial,axial,1.0,0,0.003002128258231096,336,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:209,open,name one organ that is captured by this image.,intestines,intestine,0.0,1,0.7217748194707383,30,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:210,open,what is wrong with the ventricles?,lateral and third ventricular hydrocephalus,enlarged,0.0,1,0.2673030122144458,148,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:211,open,what ventricular abnormalities are seen?,lateral and third ventricular hydrocephalus,enlarged lateral ventricles,0.2,1,0.10157584255455276,224,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:212,closed,is there a left apical pneumothorax?,yes,yes,1.0,0,0.6487534046173096,52,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:213,closed,is there a localized mass?,no,no,1.0,0,0.00020567842875607312,424,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:214,closed,is there a focal mass present?,no,no,1.0,0,0.0003894884721376002,410,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:215,closed,is there air trapped in the body?,no,yes,0.0,1,0.5326142907142639,80,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:216,closed,is there free air present?,no,no,1.0,0,0.000657363620121032,399,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:217,closed,are there pulmonary findings?,no,no,1.0,0,0.02670038305222988,263,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:218,closed,is there any abnormality in the lungs?,no,no,1.0,0,0.008780831471085548,308,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:219,closed,are there abnormal findings?,yes,yes,1.0,0,3.5270244552521035e-05,445,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:220,closed,is anything not normal in the image?,yes,yes,1.0,0,0.002583852969110012,346,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:221,open,what is the condition?,diverticulitis,diverticuli,0.0,1,0.5119175637373701,83,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:222,open,what is the pathology?,diverticulitis,diverticuli,0.0,1,0.21648234311123815,172,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:223,open,how is the patient oriented?,posterior-anterior,pa,0.0,1,0.2712472677230835,144,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:224,closed,is the outline of visceral pleura visible in the upper left lung field?,yes,no,0.0,1,0.018525101244449615,274,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:225,open,in what plane was this image taken?,axial,axial,1.0,0,0.0015779239506628073,363,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:226,closed,is the heart enlarged?,yes,yes,1.0,0,0.5672507286071777,77,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:227,closed,is cardiomegaly present?,yes,no,0.0,1,0.6959621906280518,39,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:228,open,what are the bright specks in the gallbladder,gallstones,gallstones,1.0,0,0.40312155037554476,109,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:229,closed,are gallstones identifiable?,yes,yes,1.0,0,0.00017946735897567123,426,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:230,closed,is air present in the bowels?,yes,yes,1.0,0,0.0006888668867759407,397,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:231,closed,is there bowel gas?,yes,yes,1.0,0,0.002024534158408642,351,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:232,open,what two tributaries of blood vessels are impacted?,left aca and mca,left mca and left mca,0.75,1,0.5226937181100116,82,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:233,open,which blood vessels are affected?,left aca and mca,left mca,0.5,1,0.6140995646128431,63,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:234,open,what organ is affected by pathology in this image?,brain,brain,1.0,0,0.011708894744515419,292,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:235,closed,is there slight dilation of the right renal pelvis?,yes,yes,1.0,0,0.17608706653118134,190,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:236,open,what structures are involved?,"caudate, putamen, left parietal",cerebellum,0.0,1,0.31404035265222774,130,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:237,closed,is there evidence of a pneumoperitoneum?,no,no,1.0,0,0.00010667990136425942,433,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:238,closed,is there free air underneath the diaphragm?,no,no,1.0,0,0.00025195255875587463,417,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:239,open,what organ system is shown?,brain,the brain,1.0,0,0.39165122294798493,116,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:240,open,what structure is depicted?,brain,brain,1.0,0,0.2391630858182907,161,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:241,open,what pathology does the image represent,kidney cyst,ureteral obstruction,0.0,1,0.11062813768270037,219,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:242,open,what is the mass most likely?,kidney cyst,cystic lesion,0.0,1,0.47090818285942077,97,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:243,closed,are the borders of the mass well-defined?,no,yes,0.0,1,0.004364107269793749,331,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:244,closed,are the borders of the mass well-defined and is the interior of the mass homogenous?,no,yes,0.0,1,0.1330202966928482,211,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:245,closed,is the interior of the mass homogenous?,no,no,1.0,0,0.07418549805879593,235,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:246,closed,is there enlargement of the right renal pelvis?,yes,yes,1.0,0,0.13396798074245453,209,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:247,closed,is the mass well circumscribed?,no,yes,0.0,1,0.021885016933083534,271,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:248,closed,is the mass homogenous?,no,no,1.0,0,0.20998509228229523,176,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:249,closed,is the mass well circumscribed and homogenous?,no,yes,0.0,1,0.16119837760925293,197,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:250,open,how was the image taken?,axial,mri-flair,0.0,1,0.06009259233542252,243,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:251,open,what plane was used in this image?,axial,axial,1.0,0,0.01021683279213903,299,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:252,open,"what are the two humps"" at the base on the image signifying?""",diaphragm,double arch,0.0,1,0.4684750896412879,98,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:253,closed,are liver findings normal?,yes,yes,1.0,0,0.2784155011177063,141,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:254,closed,does the liver look normal?,yes,yes,1.0,0,0.1459546834230423,203,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:255,closed,is there air outside the bowel walls?,no,no,1.0,0,0.05059482902288437,246,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:256,closed,is pneumoperitoneum evident?,no,no,1.0,0,0.0014825437683612108,369,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:257,closed,has the midline of the mediastinum shifted?,no,no,1.0,0,0.000999764888547361,384,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:258,open,what organ system is visualized?,chest,cardiopulmonary,0.0,1,0.05491904087830335,245,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:259,closed,is the air under the diaphragm pathologic?,no,no,1.0,0,5.419235094450414e-05,440,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:260,closed,is there free air under the diaphragm?,no,no,1.0,0,1.3407343431026675e-05,448,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:261,closed,is there biliary duct dilation?,yes,no,0.0,1,0.6711232662200928,47,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:262,open,which ventricle is the mass located in?,4th ventricle,4th ventricle,1.0,0,0.013959074635446692,283,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:263,closed,is this a normal liver?,no,no,1.0,0,0.004172692075371742,332,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:264,closed,is there contrast used?,yes,yes,1.0,0,0.009137548506259918,306,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:265,closed,is there contrast in the patient's arteries and veins?,yes,yes,1.0,0,0.000993326073512435,386,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:266,closed,is the lesion hyperdense?,no,yes,0.0,1,0.07487772405147552,233,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:267,closed,is the air under the diaphragm pathologic?,no,no,1.0,0,0.00022742064902558923,420,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:268,closed,is there a mediastinal shift?,no,no,1.0,0,0.0007003641221672297,395,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:269,closed,is there free air under the diaphragm?,no,no,1.0,0,5.248573870630935e-05,441,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:270,open,what modality is used to take this image?,xr,x-ray,0.0,1,0.41046775489424664,108,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:271,closed,is the aorta size abnormal?,no,no,1.0,0,0.0009272192837670445,387,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:272,closed,is the aorta dilated?,no,no,1.0,0,0.0004954960313625634,405,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:273,open,which lung lobe has the least opacities?,upper left,right upper lobe,0.5,1,0.13833373957186268,207,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:274,open,term for the enhancement of the luminal surface seen in the image?,mucosal hyperemia,luminal enhancement,0.0,1,0.497832891679991,90,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:275,closed,is there contrast in the patient's small bowel?,yes,yes,1.0,0,0.7163878083229065,32,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:276,open,the hyperattenuating ovoid mass is lateral to what structure?,ascending colon,the left kidney,0.0,1,0.21292694843600657,173,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:277,closed,what do the two small hyperintensities indicate?,yes,nipple location,0.0,1,0.008969919835180917,307,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:278,closed,is the abdominal aorta within normal size limits?,yes,yes,1.0,0,0.6276892423629761,61,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:279,closed,is the left lung field more radioopaque than the right side?,yes,yes,1.0,0,0.0013441378250718117,375,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:280,closed,can the patient's encephalon be seen in this image?,no,no,1.0,0,0.0012630692217499018,376,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:281,closed,are the clavicles fractured?,no,no,1.0,0,0.00039980310248211026,409,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:282,open,which kidney has fluid around it?,right,right,1.0,0,0.1909361183643341,186,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:283,closed,is pneumo intestinalis present?,yes,no,0.0,1,0.006736512295901775,315,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:284,closed,is this image abnormal?,yes,yes,1.0,0,0.002419085707515478,349,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:285,closed,were both sides affected?,yes,no,0.0,1,0.589577317237854,70,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:286,open,what is on the anterior wall of the right chest?,mediport,a pacemaker,0.0,1,0.8091986650979379,23,0,0,1,1,1,1,1,1,1,1,1,1,0,0
+test:287,closed,is there hydronephrosis in the patient's kidneys?,no,no,1.0,0,0.015954216942191124,279,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:288,closed,are the kidney present?,yes,yes,1.0,0,0.0005037032533437014,404,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:289,closed,is there an air-fluid level?,no,no,1.0,0,0.0007603267440572381,393,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:290,closed,is the left lung field more white?,yes,yes,1.0,0,8.644205809105188e-05,438,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:291,closed,is there a chest tube placed?,no,no,1.0,0,0.0063561806455254555,316,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:292,closed,is there evidence of pneumoperitoneum?,yes,no,0.0,1,0.0004534793260972947,406,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:293,closed,is this a contrast-enhanced ct?,yes,yes,1.0,0,0.0018247445113956928,354,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:294,closed,are nodules present in both lungs?,yes,no,0.0,1,0.0006561867194250226,400,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:295,open,where is the location of the mass?,anterior mediastinum,right lung,0.0,1,1.2062214016914368,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+test:296,closed,are the structures in the pancreas cystic or solid?,cystic,cystic,1.0,0,0.02610295112547097,265,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:297,closed,is there an air-fluid level?,no,no,1.0,0,0.0026499812956899405,343,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:298,closed,is there free air in the abdomen?,no,no,1.0,0,0.0002486051816958934,419,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:299,open,how large is the mass?,5mm,"5.6cm focal, predominantly hypodense",0.0,1,0.14313513273373246,205,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:300,closed,are there ekg leads on this patient?,yes,yes,1.0,0,0.00021052129159215838,423,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:301,closed,is the liver normal?,no,yes,0.0,1,0.1651841104030609,194,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:302,closed,is this a normal image?,no,no,1.0,0,4.657691897591576e-05,442,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:303,closed,are the nodules well circumscribed?,yes,yes,1.0,0,0.1614580750465393,196,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:304,closed,is this a normal image?,no,no,1.0,0,0.00021171003754716367,422,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:305,closed,is the appendix enlarged?,yes,yes,1.0,0,0.6935346126556396,41,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:306,open,what image plane is this?,axial,axial,1.0,0,0.006345309531297971,317,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:307,open,what modality was used?,plain film,x-ray,0.0,1,0.7033079564571381,36,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:308,closed,is there air present under the diaphragm?,no,no,1.0,0,7.92869832366705e-06,449,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:309,closed,is this image normal or abnormal?,abnormal,abnormal,1.0,0,0.0015553809553239262,366,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:310,open,what modality was used for this image?,mri,flair mri,1.0,0,0.22696519880264532,169,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:311,open,where are the signals most intense?,frontal and occipital,cortical ribbon of right occipital lobe with extension into right posterior temporal lobe,0.3333333333333333,1,0.12270421734222892,214,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:312,closed,is this a typical liver?,no,no,1.0,0,0.03373422846198082,260,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:313,open,where are the infarcts?,"basal ganglia, cerebellum, cerebral cortex",right cerebellum,0.2,1,0.32189422540250234,128,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:314,closed,is there a shift of midline structures?,no,no,1.0,0,0.007143750321120024,314,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:315,closed,is there fat stranding?,no,no,1.0,0,0.3946378231048584,112,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:316,open,the hypointense nature of the hemorrhage signifies what in terms of the timeline?,early hemorrhage,recent,0.0,1,0.7478578090667725,27,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:317,open,is the spleen present?,on the patient's left,yes,0.0,1,0.0005531872739084065,402,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:318,closed,is the left kidney abnormal?,yes,no,0.0,1,0.016048936173319817,278,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:319,closed,is there any adenopathy?,no,no,1.0,0,0.0015634385636076331,365,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:320,open,which side of the lungs are hyperinflated?,bilateral lungs,right,0.0,1,1.040237307548523,9,0,1,1,1,1,1,1,1,1,1,1,1,1,0
+test:321,closed,are the bronchial airways enlarged?,yes,no,0.0,1,0.011358567513525486,293,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:322,open,what type of mri modality is used?,dwi diffusion weighted,dwi,0.3333333333333333,1,0.5296059399843216,81,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:323,open,describe the lung abnormalities?,pulmonary nodules,nodules,0.5,1,0.9328895471990108,15,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:324,closed,is this a normal image?,no,no,1.0,0,0.00013313496310729533,430,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:325,closed,is there cortical atrophy?,no,yes,0.0,1,0.5901175737380981,69,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:326,closed,are the hepatic lesions ring enhancing?,no,yes,0.0,1,0.6327788829803467,55,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:327,open,what image modality is used?,ct,ct,1.0,0,0.0442884155199863,250,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:328,closed,are the costophrenic angles preserved?,yes,yes,1.0,0,0.6304507851600647,57,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:329,closed,is the right diaphragm visualized?,no,no,1.0,0,0.6999599933624268,37,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:330,closed,is the abdominal aorta enlarged?,no,no,1.0,0,9.629959822632372e-05,436,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:331,closed,is there hilar lymphadenopathy?,no,no,1.0,0,0.09165457636117935,230,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:332,closed,is the gastric bubble shown on the left or right side of the patient?,right side,left,0.0,1,0.6693612337112427,48,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:333,open,where is the opacity located?,"right of the midline, superior to the right hilum",right lung,0.1111111111111111,1,0.6381229162216187,54,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:334,closed,is there vascular pathology in this image?,yes,yes,1.0,0,0.0011460351524874568,382,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:335,open,what abnormalities are seen within the lungs?,pulmonary nodules,nodules,0.5,1,0.36283861310221255,121,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:336,closed,is there evidence of rib fracture?,no,no,1.0,0,0.0010983936954289675,383,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:337,open,how big is the mass in cm?,2.5cm x 1.7cm x 1.6cm,less than 5,0.0,1,0.18914435956389752,188,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:338,closed,"are pleural opacities located on the left, right, or both sides of the lung?",both,both sides,1.0,0,0.23382510330702644,162,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:339,closed,are the pleural opacities bilateral or unilateral?,bilateral,bilateral,1.0,0,0.008290487725086374,310,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:340,closed,is the appendix non-enlarged?,yes,yes,1.0,0,0.585379421710968,72,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:341,closed,is the appendix normal in size?,yes,no,0.0,1,0.12089702486991882,216,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:342,closed,is this patient in a supine position?,yes,yes,1.0,0,0.002598957857117057,345,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:343,closed,is the patient lying supine?,yes,yes,1.0,0,0.01041032187640667,297,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:344,open,what is the location of the three circular opacities?,stomach,in the right lower lobe,0.0,1,0.3316197994144356,124,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:345,open,where are the three circular opacities located?,stomach,in the right lower lobe,0.0,1,0.41229656347544125,106,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:346,open,what is under the right hemidiaphragm?,free air,right rectus abdominus muscle,0.0,1,0.4433345720408397,102,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:347,closed,is this an axial view of the brain?,yes,yes,1.0,0,0.0057678138837218285,320,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:348,closed,does the liver contain at least one hypodensity?,yes,yes,1.0,0,0.14606507122516632,202,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:349,closed,is there a hypodensity located in the liver?,yes,yes,1.0,0,0.6288332939147949,58,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:350,closed,was this image taken by x-ray?,no,no,1.0,0,0.0015347724547609687,367,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:351,open,how is the artifact in this image categorized?,motion,motion,1.0,0,0.9923801422119141,11,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:352,open,what type of artifact is shown in this image?,motion,susceptibility artifact,0.0,1,0.5028940717456862,89,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:353,closed,is this an axial or saggital view of the brain?,axial,axial,1.0,0,0.000910085555688056,388,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:354,open,what cross section of the brain is this image?,axial,axial,1.0,0,0.0012078786894562654,380,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:355,closed,did this patient receive iv contrast?,yes,yes,1.0,0,0.00010516656038817018,434,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:356,closed,was this patient given iv contrast?,yes,yes,1.0,0,8.695987344253808e-05,437,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:357,open,what is the abnormality by the right hemidiaphragm?,free air,right-sided pleural effusion,0.0,1,0.956357297115801,13,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:358,closed,"is this a t1 weighted, t2 weighted, or flair image?",flair,flair,1.0,0,0.00031178988865576684,415,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:359,open,what is the imaging modality?,mr-flair,mri,0.0,1,0.15917899773921818,199,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:360,open,what are the hyperdense lesions noted at the edges of the aorta?,calcified atherosclerosis,calcifications,0.0,1,0.29478323459625244,134,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:361,open,what are the hyperintensities surrounding the aorta?,calcified atherosclerosis,plicae circulares,0.0,1,0.3945858955848962,113,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:362,closed,are the lungs hyperinflated?,yes,yes,1.0,0,0.5051628351211548,88,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:363,closed,is there hypoinflation or hyperinflation of the lung,hyperinflation,no,0.0,1,0.2738737165927887,143,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:364,closed,does the left hemidiaphragm appear flat?,yes,yes,1.0,0,0.3921099901199341,115,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:365,closed,is there flattening of the left hemidiaphragm?,yes,no,0.0,1,0.14865617454051971,201,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:366,closed,are the small bubbles of air seen normal or abnormal?,abnormal,normal,0.0,1,0.24927137792110443,158,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:367,closed,the small bubbles of air seen in the lumen are normal or abnormal?,abnormal,normal,0.0,1,0.14215484261512756,206,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:368,closed,is this in the posterior anterior plane?,yes,no,0.0,1,0.0054235151037573814,323,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:369,open,what is the sequence of this mri?,t2-weighted,t2 weighted,1.0,0,0.037313371434720466,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:370,open,what pathology is seen in this image?,soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy,blind-ending loop of bowel arising from the cecum,0.15384615384615385,1,0.1602509243790077,198,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:371,open,what is wrong with the patient's scan?,soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy,appendicitis,0.0,1,0.7473861964341874,28,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:372,closed,are the sulci abnormal?,no,yes,0.0,1,0.5062668323516846,86,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:373,closed,do the sulci look abnormal in this image?,no,yes,0.0,1,0.04049774631857872,252,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:374,open,the image probably had what incidental finding?,cavum vergae,small amount of white matter plaque,0.0,1,0.8117192863885846,22,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:375,open,what was probably found incidentally on this image?,cavum vergae,pineal cyst,0.0,1,0.7126975308987312,33,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:376,closed,is this a ct or an mri?,mri,mri,1.0,0,0.0017834028403740376,356,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:377,closed,was a ct or mri used to take the above image?,mri,mri,1.0,0,0.013590719609055668,285,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:378,open,this image is taken in what plane?,axial,axial,1.0,0,0.026191081075353395,264,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:379,open,how would you describe the spleen abnormality,hypodense lesion,nothing,0.0,1,0.8574566841125488,18,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:380,closed,are the ventricles an abnormal size?,no,no,1.0,0,0.25468888878822327,150,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:381,closed,is the size of the ventricles abnormal?,no,no,1.0,0,0.2307826727628708,166,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:382,closed,is there any tracheal deviation present?,no,no,1.0,0,0.011949479579925537,290,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:383,closed,is the trachea deviated in this image?,no,yes,0.0,1,0.19150367379188538,185,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:384,open,this image is consistent with what condition?,appendicitis,appendicitis,1.0,0,0.27898902188098873,140,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:385,open,what condition does the patient have?,appendicitis,diverticuli,0.0,1,0.4494818829698488,101,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:386,open,where is there obstruction present?,proximal aspect of the appendix,bowel,0.0,1,0.8143711215816438,21,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:387,open,"where is obstruction present, if any?",proximal aspect of the appendix,not sure,0.0,1,0.638982655480504,53,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:388,closed,is the gi tract is highlighted by contrast?,yes,yes,1.0,0,0.0012489694636315107,378,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:389,closed,do you see cardiomegaly?,no,no,1.0,0,0.002623132895678282,344,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:390,open,what is abnormal about the spleen?,hypodense lesion,nothing,0.0,1,0.7703585624694824,25,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:391,closed,is there cardiomegaly present?,no,no,1.0,0,0.001894731423817575,352,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:392,closed,is the image of the gastrointestinal system?,yes,yes,1.0,0,0.46399083733558655,99,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:393,open,which plane is this image taken?,pa,pa,1.0,0,0.010224860161542892,298,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:394,closed,are there multiple or just 1 metastatic focus?,one,just 1,0.0,1,0.2303964432998479,167,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:395,open,how many lesions are in the spleen?,one,none,0.0,1,0.06848670542240143,237,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:396,closed,is there cardiomyopathy?,yes,no,0.0,1,0.8731560707092285,17,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:397,open,what is abnormal about the pancreas?,enlarged,fatty infiltration,0.0,1,0.1141412901364068,218,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:398,open,why is the pancreas abnormal?,enlarged,fatty infiltration,0.0,1,0.010569236716643596,295,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:399,open,what abnormalities are in the lung apices?,nodular opacities,nodules,0.0,1,0.21243904944276437,174,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:400,open,what is seen in the lung apices?,nodular opacities,nodules,0.0,1,0.5708226510905661,76,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:401,closed,are the lungs normal?,no,no,1.0,0,0.01342152152210474,286,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:402,closed,is the image study normal?,no,no,1.0,0,0.02723768725991249,262,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:403,open,how would you describe the abnormalities,ring-enhancing lesions,diffuse,0.0,1,0.1787212800118141,189,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:404,closed,are the lesions ring-enhancing?,yes,yes,1.0,0,0.0004314667312428355,407,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:405,open,what lobe is the lesion located in?,right temporal lobe,right temporal lobe,1.0,0,0.0960910168147393,228,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:406,open,where is the abnormality located?,right temporal lobe,right,0.3333333333333333,1,0.024051427841186523,268,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:407,closed,are >12 ribs present in the image?,yes,yes,1.0,0,0.001428504241630435,371,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:408,open,how would you describe the aortopulmonary window?,middle mogul,enlarged with prominence of the aorta,0.0,1,0.33856619588580844,123,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:409,open,what characteristic finding do you see in the aortopulmonary window?,middle mogul,double arch,0.0,1,1.2197593189775944,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+test:410,open,which sign do you see in the aortopulmonary window in this image?,middle mogul,sonogram,0.0,1,2.3444018363952637,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+test:411,open,where is the diffuse pleural thickening?,right lung,right lung,1.0,0,0.496265172958374,92,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:412,open,which lung is abnormal?,right lung,right,0.5,1,0.7601374387741089,26,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:413,closed,is the mass calcified?,yes,no,0.0,1,0.0021413546055555344,350,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:414,closed,does this look like a healthy liver?,yes,no,0.0,1,0.1207115650177002,217,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:415,closed,is the liver normal?,yes,yes,1.0,0,0.2958589196205139,132,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:416,closed,is this a normal x ray?,no,no,1.0,0,0.00032172261853702366,414,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:417,closed,is the right hemidiaphragm normal?,no,yes,0.0,1,0.012724222615361214,289,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:418,closed,does this represent adequate inspiratory effort?,yes,yes,1.0,0,0.008166453801095486,311,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:419,open,what kind of image is this?,x-ray,chest x-ray,1.0,0,0.2192633350030519,170,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:420,closed,is this in a coronal plane?,no,no,1.0,0,3.5496391319611575e-06,451,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:421,closed,is the surrounding phlegmon normal?,no,yes,0.0,1,0.1096348837018013,220,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:422,closed,is the fat surrounding the pancreas normal?,no,yes,0.0,1,0.6629014015197754,49,0,0,0,0,1,1,1,1,1,1,1,0,0,0
+test:423,closed,are lung markings present in the entire thoracic cavity?,yes,yes,1.0,0,0.39237383008003235,114,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+test:424,closed,is there a pneumothorax present?,no,no,1.0,0,0.0073562427423894405,313,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:425,closed,is there more than one organ system present in the image?,no,yes,0.0,1,0.2674989402294159,147,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:426,open,how many instances of intussusception are in the image?,one,one,1.0,0,0.26920509338378906,145,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:427,closed,is there more than one intussusception present?,no,no,1.0,0,0.27837657928466797,142,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:428,open,which side is more clearly visualized?,left,right,0.0,1,0.00040848812204785645,408,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:429,closed,is there a rib fracture?,no,no,1.0,0,0.0031821439042687416,335,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:430,open,which lung is clearer?,left,right,0.0,1,0.002737728413194418,341,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:431,closed,is the diaphragm clearly visualized on both sides of the thorax?,yes,yes,1.0,0,0.014515585266053677,282,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:432,closed,is the diaphragm obscured?,no,no,1.0,0,0.0164134930819273,277,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:433,closed,is the heart wider than more than half the width of the thorax?,no,no,1.0,0,0.004367217421531677,330,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:434,open,how wide is the heart compared to the thorax?,it is less than half the width of the thorax,less than half the thorax,0.5,1,0.09164280134549092,231,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:435,closed,is there evidence of subdiaphragmatic free air on the left?,no,no,1.0,0,0.001182457199320197,381,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:436,closed,is the free air under the left hemidiaphragm pathologic?,no,no,1.0,0,0.0007055706810206175,394,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:437,closed,is the gallbladder present?,yes,yes,1.0,0,0.06702133268117905,239,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:438,open,what is the dense mass visualized in the liver?,blood vessel,a tumor,0.0,1,1.071732020471245,6,0,1,1,1,1,1,1,1,1,1,1,1,1,0
+test:439,open,where is free air trapped subcutaneously in this image?,above the clavicles bilaterally,under the right rib cage,0.25,1,0.8231916550333457,19,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:440,closed,is there evidence of any fractures of the ribs?,no,no,1.0,0,7.157977961469442e-06,450,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:441,closed,is there free air in the supraclavicular fossae?,yes,no,0.0,1,6.326887523755431e-05,439,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:442,open,where is the ascending colon?,posterior to the appendix,right side of the image,0.25,1,0.2689396247267723,146,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:443,open,what structure lies directly posterior to the appendix in this image?,psoas muscle,the cecum,0.0,1,0.21664710105687845,171,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:444,closed,are the borders of the heart clearly visualized?,yes,no,0.0,1,0.1016334742307663,223,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+test:445,open,where is the subcutaneous air collection?,on the right shoulder.,just above the right clavicle,0.5,1,0.6792139001575249,44,0,0,0,1,1,1,1,1,1,1,1,1,0,0
+test:446,closed,is there subcutaneous air present in the right neck?,yes,no,0.0,1,0.0008963556028902531,390,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:447,closed,is this image taken above the diaphragm?,no,yes,0.0,1,0.5051900148391724,87,0,0,0,0,0,1,1,1,1,1,1,0,0,0
+test:448,open,what is in the left apex?,a bullous lesion,a pacemaker,0.3333333333333333,1,0.948429515468888,14,0,0,1,1,1,1,1,1,1,1,1,1,1,0
+test:449,closed,is a pneumothorax present in the left apex?,no,no,1.0,0,0.015903940424323082,280,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test:450,open,where is the lesion located?,anterior mediastinum,right lung,0.0,1,0.24995657056570053,157,0,0,0,0,0,0,0,1,1,0,0,0,0,0

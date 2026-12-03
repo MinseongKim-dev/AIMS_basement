@@ -1,0 +1,207 @@
+{
+ "summary": {
+  "n": 10,
+  "retriever": "bm25",
+  "kb_size": 273,
+  "exclude_same_image": true,
+  "top1_hit_original": 1,
+  "top1_hit_expanded": 2,
+  "top5_hit_original": 2,
+  "top5_hit_expanded": 2,
+  "improved": 1,
+  "worsened": 0,
+  "top1_changed": 7
+ },
+ "cases": [
+  {
+   "id": "test:277",
+   "question": "What is better identified on a PA CXR vs a lateral CXR?",
+   "expanded_query": "What is better identified on a PA CXR vs a lateral CXR? posteroanterior posterior anterior chest x-ray chest radiograph",
+   "answer": "Right vs left sided pathology",
+   "evidence": [
+    "Right vs left sided pathology"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": false,
+   "status": "동일(둘 다 없음)",
+   "first_hit_rank_original": null,
+   "first_hit_rank_expanded": null,
+   "top1_original": "What else do you need in order to localize lesions on a CXR? Lateral film as well as PA. Does a blocked alveoli cause a V/Q mismatch? yes.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "What else do you need in order to localize lesions on a CXR? Lateral film as well as PA. Does a blocked alveoli cause a V/Q mismatch? yes.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": true
+  },
+  {
+   "id": "test:170",
+   "question": "What type of MRI sequence is displayed in this image?",
+   "expanded_query": "What type of MRI sequence is displayed in this image? magnetic resonance imaging mr",
+   "answer": "T2 weighted MRI",
+   "evidence": [
+    "T2 weighted MRI"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": false,
+   "status": "동일(둘 다 없음)",
+   "first_hit_rank_original": null,
+   "first_hit_rank_expanded": null,
+   "top1_original": "What is the likely pathology? PRES. What is the most likely cause of these abnormalities? PRES. What organ system is displayed? CNS. Is this an axial image? yes. What modality is shown? FLAIR MRI. In what lobes are the lesions located? bilateral parietal lobes. Where is/are the lesions located? bilateral parietal lobes.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "What is involved in this image? Caudate, putamen, left parietal. What imaging plane is depicted here? axial. What is the plane? axial. What imaging modality was used? MR - Flair. What type of image modality is this? MR - Flair. Is this image abnormal? Yes. What organs is affected in this image? brain.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": false
+  },
+  {
+   "id": "test:178",
+   "question": "In which two ventricles can calcifications be seen on this CT scan?",
+   "expanded_query": "In which two ventricles can calcifications be seen on this CT scan? computed tomography",
+   "answer": "The 3rd ventricle and the lateral ventricles",
+   "evidence": [
+    "The 3rd ventricle and the lateral ventricles"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": false,
+   "status": "동일(둘 다 없음)",
+   "first_hit_rank_original": null,
+   "first_hit_rank_expanded": null,
+   "top1_original": "Can the kidneys be visualized in this CT scan? Yes. Is this CT scan enhanced by IV contrast? Yes.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "Can the kidneys be visualized in this CT scan? Yes. Is this CT scan enhanced by IV contrast? Yes.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": true
+  },
+  {
+   "id": "test:88",
+   "question": "What is the dense mass visualized in the liver?",
+   "expanded_query": "What is the dense mass visualized in the liver? lesion tumor hepatic",
+   "answer": "Blood vessel",
+   "evidence": [
+    "Blood vessel"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": false,
+   "status": "동일(둘 다 없음)",
+   "first_hit_rank_original": null,
+   "first_hit_rank_expanded": null,
+   "top1_original": "Is the liver normal? Yes. Is/Are the liver normal? Yes. Is the lesion in this image more or less dense than the surrounding tissue? Less dense. What is denser, the lesion or the surrounding tissue? The surrounding tissue. Where is the spleen located? On the left. Where is/are the spleen located? On the left. Is the spleen present? Yes. Where in relation to the mass is the left kidney located in this image? posteriorly. Where is the mass located in relation to the left kidney? posteriorly.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "What part of the liver is the mass located in? Left hepatic lobe. Where is/are the mass located? Left hepatic lobe. Where is the mass in the liver? Left hepatic lobe. Where is/are the mass located? Left hepatic lobe. In what plane is this image taken? axial. Is this a CT scan? yes. Are the biliary ducts dilated? Yes. Are the kidneys normal? yes. Is this image normal? yes. Are these normal looking kidneys? yes. Is this image normal? yes.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": false
+  },
+  {
+   "id": "test:171",
+   "question": "From what structure is the large hypodense mass emanating from?",
+   "expanded_query": "From what structure is the large hypodense mass emanating from? low attenuation lesion tumor",
+   "answer": "The base of the cecum",
+   "evidence": [
+    "The base of the cecum"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": false,
+   "status": "동일(둘 다 없음)",
+   "first_hit_rank_original": null,
+   "first_hit_rank_expanded": null,
+   "top1_original": "What is/are the hypodense mass near/in the liver? Gallbladder. What is/are the hypodense mass near/in the liver? Yes. What are the hyperdensities on the periphery of the left side? Ribs. What is/are the hyperdensities near/in the left side? Ribs. What are the foci of hyperdensities on the left? Ribs. What is/are the hyperdensities near/in the left side? Ribs. How many kidneys are visualizable in this image? 2. How many kidneys are present/visualized in the image? 2.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "The lesion is located where in this image? right lobe of the liver. Where are the lesions located? right lobe of the liver. Where is the lesion located in this image? right lobe of the liver. Where are the lesions located? right lobe of the liver. The contrast is enhancing what inside the lesion? calcifications. What is the enhancement in the lesion? calcifications. What is enhanced by contrast in the lesion? calcifications. What is the enhancement in the lesion? calcifications. Describe the density of this lesion? 5.6cm focal, predominantly hypodense. What is the density of the lesion? 5.6cm focal, predominantly hypodense. Describe the size of this lesion? 5.6cm focal, predominantly hypodense. What is the size of the lesion? 5.6cm focal, predominantly hypodense. Describe the size and density of this lesion? 5.6cm focal, predominantly hypodense. What is the size and density of the lesion? 5.6cm focal, predominantly hypodense.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": false
+  },
+  {
+   "id": "test:172",
+   "question": "What lobe of the brain is the lesion located in?",
+   "expanded_query": "What lobe of the brain is the lesion located in? cerebral intracranial mass",
+   "answer": "Right frontal lobe",
+   "evidence": [
+    "Right frontal lobe"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": false,
+   "status": "동일(둘 다 없음)",
+   "first_hit_rank_original": 3,
+   "first_hit_rank_expanded": null,
+   "top1_original": "Where in the brain is the lesion? right parietal lobe. Where is/are the mass located? right parietal lobe. Where is the lesion? right parietal lobe. Where is/are the mass located? right parietal lobe. What is the image suggestive of? abscess. What is the lesion most likely to be? abscess. Is there evidence of enhancement? Yes. Is/Are the lesion enhanced? -yes/no? Yes. Is the lesion enhancing? Yes. Is/Are the lesion enhanced? -yes/no? Yes. What side of the brain is the lesion on? Right. Where is/are the lesion located? Right.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "What signs of cerebral edema are present? Sulcal effacement. What are the signs of cerebral edema? Sulcal effacement. Which signs of edema are visualized here? Sulcal effacement. What are the signs of cerebral edema? Sulcal effacement. Where is the lesion located? Right temporal lobe. Where is/are the lesion located? Right temporal lobe. Where is the cortical lesion? Right temporal lobe. Where is/are the lesion located? Right temporal lobe. Is there any lesion in the ventricles? Yes.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": false
+  },
+  {
+   "id": "test:241",
+   "question": "Where is the abnormal mass located with respect to the lungs?",
+   "expanded_query": "Where is the abnormal mass located with respect to the lungs? lesion tumor pulmonary",
+   "answer": "Right upper lobe",
+   "evidence": [
+    "Right upper lobe"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": false,
+   "status": "동일(둘 다 없음)",
+   "first_hit_rank_original": null,
+   "first_hit_rank_expanded": null,
+   "top1_original": "What is the location of the lesion? Abdomen and pelvis. Where is/are the lesion located? Abdomen and pelvis. Where is the lesion? Abdomen and pelvis. Where is/are the lesion located? Abdomen and pelvis. Is the mass heterogenous? Yes. Is/Are the mass heterogeneous? Yes. Is the mass varied? Yes. Is/Are the mass heterogeneous? Yes. Is this image abnormal? Yes. Is this image abnormal? Yes.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "Are the pulmonary arteries enlarged? Yes. Is/Are the pulmonary arteries enlarged? Yes. Do the pulmonary arteries appear enlarged? Yes. Is/Are the pulmonary arteries enlarged? Yes. Are the lungs hyperinflated? Yes. Is/Are the lungs hyperinflated? Yes. Do the lungs appear hyperinflated? Yes. Is/Are the lungs hyperinflated? Yes. What type of image is this? Chest X-ray. What image modality is this? Chest X-ray. Where is/are the hyperinflated lungs located? Bilateral lungs.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": false
+  },
+  {
+   "id": "test:352",
+   "question": "Which kidney has fluid around it?",
+   "expanded_query": "Which kidney has fluid around it? renal effusion",
+   "answer": "Right",
+   "evidence": [
+    "Right"
+   ],
+   "top1_hit_original": true,
+   "top1_hit_expanded": true,
+   "status": "동일(둘 다 포함)",
+   "first_hit_rank_original": 1,
+   "first_hit_rank_expanded": 1,
+   "top1_original": "Which kidney is abnormal? Right. Where is/are the abnormality located? Right. Which kidney has abnormalities? Right. Where is/are the abnormality located? Right. Describe the lesions in the right kidney? Cystic lesions. How would you describe the lesion? Cystic lesions. What is seen in the right kidney? Cystic lesions. Is there contrast given? yes. Are there 2 kidneys? Yes. Are there two kidneys? Yes. Are there normal number of kidneys? Yes. Are there two kidneys? Yes. Is this image normal? Yes. Is this image normal? Yes. Which plane is the image taken? Axial.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "Is a pneumothorax present? Yes. Is/Are there a pneumothorax? Yes. What indicates a pleural effusion? costophrenic angle blunting. What is a pleural effusion? Fluid in the pleural space. Which way is the trachea deviating in this image? Left. Where is/are the trachea located? Left. Is the trachea deviated to the right or left? Left. Where is/are the trachea located? Left.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": false
+  },
+  {
+   "id": "test:39",
+   "question": "Describe the lung abnormalities?",
+   "expanded_query": "Describe the lung abnormalities? pulmonary",
+   "answer": "Pulmonary nodules",
+   "evidence": [
+    "Pulmonary nodules"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": true,
+   "status": "개선",
+   "first_hit_rank_original": null,
+   "first_hit_rank_expanded": 1,
+   "top1_original": "Are the lower lung fields normal? yes. Is/Are there abnormalities in the patient's lower lung? yes. where is the cavitary lesion? Right upper lobe. Where is/are the cavitary lesion located? Right upper lobe. where is the abnormality? Right upper lobe. Where is/are the cavitary lesion located? Right upper lobe. Which organ system is imaged? Chest. What is/are the abnormalities near/in the lung apices? Nodular opacities. What is/are the abnormalities near/in the lung apices? Nodular opacities. Is this an abnormal film? Yes. Is this image abnormal? Yes. Is there a cavitary lesion? Yes.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "In what plane is the above taken? PA. Are the pulmonary nodules diffuse in the chest or lateralized to one side? Diffuse. Where are the pulmonary nodules located? Diffuse. Is the location of the pulmonary nodules diffuse or lateralized to one side? Diffuse. Where are the pulmonary nodules located? Diffuse. How would you describe the pathology seen in the above image? Rounded, well-defined pulmonary nodules varying in size and pattern. How would you describe the pathology in this image? Rounded, well-defined pulmonary nodules varying in size and pattern. What is the pathology seen in this image? pulmonary nodules.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": false
+  },
+  {
+   "id": "test:84",
+   "question": "How wide is the heart compared to the thorax?",
+   "expanded_query": "How wide is the heart compared to the thorax? cardiac",
+   "answer": "It is less than half the width of the thorax",
+   "evidence": [
+    "It is less than half the width of the thorax"
+   ],
+   "top1_hit_original": false,
+   "top1_hit_expanded": false,
+   "status": "동일(둘 다 없음)",
+   "first_hit_rank_original": null,
+   "first_hit_rank_expanded": null,
+   "top1_original": "How wide is the cardiac shadow? Less than half the thorax. How wide is/are the cardiac shadow? -open? Less than half the thorax. Where is the aneurysm located? In the thorasic aorta. Where is/are the aneurysm located? In the thorasic aorta. What is the most important abnormality found in this image? Width of aorta.",
+   "top1_source_original": "trainqa",
+   "top1_expanded": "How wide is the cardiac shadow? Less than half the thorax. How wide is/are the cardiac shadow? -open? Less than half the thorax. Where is the aneurysm located? In the thorasic aorta. Where is/are the aneurysm located? In the thorasic aorta. What is the most important abnormality found in this image? Width of aorta.",
+   "top1_source_expanded": "trainqa",
+   "top1_same_doc": true
+  }
+ ]
+}

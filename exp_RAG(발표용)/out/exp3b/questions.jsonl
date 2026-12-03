@@ -1,0 +1,10 @@
+{"dataset": "vqarad", "idx": 66, "question": "what is the pathology?", "image": "vqarad_66.png", "image_sha": "78fb188f5f23cf51f0d39aad9e934c2f7e500f5a26c88e64cf77c498d3ab2d39", "baseline_id": "test:66", "baseline_entropy": 0.8194064791314304}
+{"dataset": "vqarad", "idx": 386, "question": "where is there obstruction present?", "image": "vqarad_386.png", "image_sha": "844bde8b8b8125915a1fc393304fa8f5c6a62ffda36edcb58c812c8a7ae768ae", "baseline_id": "test:386", "baseline_entropy": 0.8143711215816438}
+{"dataset": "vqarad", "idx": 221, "question": "what is the condition?", "image": "vqarad_221.png", "image_sha": "c143dc22717e2591da6d3676954e9820b10cfae9466832d95825fcd98c9394e5", "baseline_id": "test:221", "baseline_entropy": 0.5119175637373701}
+{"dataset": "vqarad", "idx": 313, "question": "where are the infarcts?", "image": "vqarad_313.png", "image_sha": "be75e2e6ab061343abbfee54b79bc90ae8a802d6c058475040a6a4395cb11fa1", "baseline_id": "test:313", "baseline_entropy": 0.32189422540250234}
+{"dataset": "vqarad", "idx": 16, "question": "what type of image is this?", "image": "vqarad_16.png", "image_sha": "d7ee585ae70707c8d62dc7bf9478f4360621231b509d73bf6d1f0677f338a587", "baseline_id": "test:16", "baseline_entropy": 0.28118432571000085}
+{"dataset": "slake", "idx": 992, "question": "How was this image taken?", "image": "slake_992.png", "img_name": "xmlab628/source.jpg"}
+{"dataset": "slake", "idx": 1005, "question": "Where is colon in this image?", "image": "slake_1005.png", "img_name": "xmlab634/source.jpg"}
+{"dataset": "slake", "idx": 233, "question": "Where is the liver?", "image": "slake_233.png", "img_name": "xmlab25/source.jpg"}
+{"dataset": "slake", "idx": 842, "question": "Where are the abnormalities in this image?", "image": "slake_842.png", "img_name": "xmlab532/source.jpg"}
+{"dataset": "slake", "idx": 925, "question": "Where is the esophagus in this image?", "image": "slake_925.png", "img_name": "xmlab578/source.jpg"}

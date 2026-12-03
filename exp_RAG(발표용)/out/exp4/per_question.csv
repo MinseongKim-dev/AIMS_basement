@@ -1,0 +1,11 @@
+﻿id,question,expanded_query,evidence,rank_A,rank_B,rank_C,top1_A,top1_B,top1_C,status_top1
+test:277,What is better identified on a PA CXR vs a lateral CXR?,What is better identified on a PA CXR vs a lateral CXR? posteroanterior posterior anterior chest x-ray chest radiograph,Right vs left sided pathology,,,,False,False,False,셋 다 못 찾음
+test:170,What type of MRI sequence is displayed in this image?,What type of MRI sequence is displayed in this image? magnetic resonance imaging mr,T2 weighted MRI,,,,False,False,False,셋 다 못 찾음
+test:178,In which two ventricles can calcifications be seen on this CT scan?,In which two ventricles can calcifications be seen on this CT scan? computed tomography,The 3rd ventricle and the lateral ventricles,,,,False,False,False,셋 다 못 찾음
+test:88,What is the dense mass visualized in the liver?,What is the dense mass visualized in the liver? lesion tumor hepatic,Blood vessel,,,,False,False,False,셋 다 못 찾음
+test:171,From what structure is the large hypodense mass emanating from?,From what structure is the large hypodense mass emanating from? low attenuation lesion tumor,The base of the cecum,,,,False,False,False,셋 다 못 찾음
+test:172,What lobe of the brain is the lesion located in?,What lobe of the brain is the lesion located in? cerebral intracranial mass,Right frontal lobe,3,7,4,False,False,False,셋 다 못 찾음
+test:241,Where is the abnormal mass located with respect to the lungs?,Where is the abnormal mass located with respect to the lungs? lesion tumor pulmonary,Right upper lobe,25,10,10,False,False,False,셋 다 못 찾음
+test:352,Which kidney has fluid around it?,Which kidney has fluid around it? renal effusion,Right,1,1,1,True,True,True,셋 다
+test:39,Describe the lung abnormalities?,Describe the lung abnormalities? pulmonary,Pulmonary nodules,44,1,15,False,True,False,B 이득 · C 놓침
+test:84,How wide is the heart compared to the thorax?,How wide is the heart compared to the thorax? cardiac,It is less than half the width of the thorax,,,,False,False,False,셋 다 못 찾음
