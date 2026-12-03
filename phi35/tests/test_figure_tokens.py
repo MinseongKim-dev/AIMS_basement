@@ -6,7 +6,7 @@ from PIL import Image
 
 from _util import raises, run
 
-from phi35cfg.figure_tokens import (find_candidates, mark_words, plot_figure, reference_segments, spans,  # noqa: E402
+from phi35cfg.figure_tokens import (build_parser, find_candidates, mark_words, plot_figure, reference_segments, spans,  # noqa: E402
                                     words)
 
 
@@ -89,6 +89,11 @@ def test_plot_writes_a_png():
         out = Path(d) / 'fig.png'
         plot_figure(examples, out)
         assert out.stat().st_size > 1000
+
+
+def test_plot_takes_several_trace_files_in_order():
+    a = build_parser().parse_args(['plot', '--trace', 'a.json', 'b.json', '--output', 'f.png'])
+    assert a.trace == ['a.json', 'b.json']
 
 
 def test_plot_needs_examples():

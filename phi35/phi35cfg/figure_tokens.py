@@ -4,7 +4,8 @@
       --rag rag100.jsonl --cfg-gt expert_cfg5_gt.jsonl           # lists the questions worth showing
   python -m phi35cfg.figure_tokens trace --dataset vqarad --image-root IMAGES --base-dir BASE --adapter ADAPTER \\
       --retrieval rag.json --idx 12 40 77 --output trace_vqarad.json          # GPU: three decodings per question
-  python -m phi35cfg.figure_tokens plot --trace trace_vqarad.json --image-root IMAGES --output figure.png
+  python -m phi35cfg.figure_tokens plot --trace trace_vqarad.json trace_slake.json --image-root IMAGES \
+      --data-root SLAKE --output figure.png          # several runs (datasets) in one figure
 
 Layout and colours follow the paper figure (YlGnBu, dark = high probability, 0.2 - 0.9).
 Cell colour = probability of the generated token under the distribution that chose it (guided for Expert-CFG).
@@ -257,7 +258,7 @@ def build_parser():
             s.add_argument('--idx', type=int, nargs='+', required=True)
             s.add_argument('--output', required=True)
         if name == 'plot':
-            s.add_argument('--trace', required=True)
+            s.add_argument('--trace', nargs='+', required=True, help='one or more trace files, drawn in this order')
             s.add_argument('--output', required=True)
     return p
 
@@ -297,7 +298,7 @@ def _trace(a):
 
 def _plot(a):
     from PIL import Image
-    examples = json.loads(Path(a.trace).read_text(encoding='utf-8'))
+    examples = [e for path in a.trace for e in json.loads(Path(path).read_text(encoding='utf-8'))]
     for e in examples:
         _, images = load_split(e['dataset'], 'test', a.image_root, a.data_root, check_images=False)
         e['image'] = Image.open(Path(images) / e['image'])
