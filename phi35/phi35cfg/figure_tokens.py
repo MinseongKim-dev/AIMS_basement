@@ -391,9 +391,10 @@ def _trace(a):
         if a.teacher_force:
             for k, share in top_choice.items():
                 if share < 1:
+                    diff = ', '.join(f'{t["token"]!r}->{t["top"]!r}' for t in results[k]['trace'] if not t.get('greedy', True))
                     print(f'WARNING idx {i} {k}: only {share:.0%} of the evaluated tokens are the top choice of this runtime '
                           f'(numerical drift between the evaluation and this run); the probabilities are still those of '
-                          f'the evaluated output', flush=True)
+                          f'the evaluated output. given->top: {diff}', flush=True)
         ended = {k: v['trace'][-1]['token'] == generation.END_TOKEN for k, v in results.items()}
         for k in [k for k, done in ended.items() if not done]:
             print(f'WARNING idx {i} {k}: the output did not end (hit the length limit): often a degenerate decoding, '

@@ -179,12 +179,18 @@ def generate(model, processor, image, question, reference=None, highlights=None,
     return result
 
 
+def _squeeze(piece):
+    return piece.replace('▁', '').replace(' ', '')
+
+
 @torch.no_grad()
 def teacher_forced_trace(model, processor, image, question, prediction, reference=None, highlights=None,
-                         cfg: CFGConfig = None):
-    """Token probabilities of a given answer (and the stop token) in one forward pass over prompt + answer, under
-    the same setting as generate(): plain, or guided (eq. 8) when cfg and a highlight token are given.
-    [{'token', 'p', 'start', 'greedy'}]; greedy: the token is what greedy decoding would choose at that step."""
+                         cfg: CFGConfig = None, top_k=50):
+    """Token probabilities of a given answer (and the stop token), under the same setting as generate(): plain, or
+    guided (eq. 8) when cfg and a highlight token are given. The answer is cut into tokens the way the model writes
+    it: at each step the likeliest of the top_k tokens whose text (spaces ignored) starts the rest of the answer is
+    taken; the tokenizer's own first token is the fallback. [{'token', 'p', 'start', 'greedy', 'top'}];
+    greedy: the token is what greedy decoding would choose at that step; top: the token it would choose."""
     tok = processor.tokenizer
     device = model.get_input_embeddings().weight.device
     highlights = [h for h in highlights or [] if h and h.strip()] if cfg is not None else []
@@ -197,31 +203,54 @@ def teacher_forced_trace(model, processor, image, question, prediction, referenc
     guided = m is not None and int(m.sum()) > 0
     B = 2 if guided else 1
     end_id = tok.convert_tokens_to_ids(END_TOKEN)
-    answer = tok(prediction, add_special_tokens=False, return_tensors='pt')['input_ids'].to(device).long()
-    answer = torch.cat([answer, torch.tensor([[end_id]], dtype=torch.long, device=device)], 1)
-    L, n = batch['input_ids'].shape[1], answer.shape[1]
-    ids = torch.cat([batch['input_ids'], answer], 1).repeat(B, 1)
+    special = set(tok.all_special_ids) | _stop_ids(tok)
+    seq = batch['input_ids'].repeat(B, 1)
     pixels = batch['pixel_values'].repeat(B, *[1] * (batch['pixel_values'].dim() - 1))
     sizes = batch['image_sizes'].repeat(B, 1)
     hooks = get_hooks(model) if guided else None
+    rest, trace = prediction.strip(), []
+
+    def step():
+        out = model(input_ids=seq.clone(), attention_mask=torch.ones_like(seq), pixel_values=pixels,
+                    image_sizes=sizes, use_cache=False)
+        logp = out.logits[:, -1].float().log_softmax(-1)
+        return guided_logp(logp, cfg.gamma) if guided else logp[0]
+
     try:
         if guided:
             hooks.set(torch.stack([torch.ones_like(m), 1 - (1 - cfg.alpha) * m]),
                       torch.stack([math.log(cfg.beta) * m, -cfg.delta * m]))
-        logits = model(input_ids=ids.clone(), attention_mask=torch.ones_like(ids), pixel_values=pixels,
-                       image_sizes=sizes, use_cache=False).logits
+        while rest.strip():
+            chosen = step()
+            top = int(chosen.argmax())
+            want = rest.replace(' ', '')
+            pick = None
+            ids = chosen.topk(min(top_k, chosen.numel())).indices.tolist()
+            for i, piece in zip(ids, tok.convert_ids_to_tokens(ids)):
+                text = _squeeze(piece)
+                if i not in special and text and want.startswith(text):
+                    pick = i
+                    break
+            if pick is None:                                    # nothing likely fits: the tokenizer's own split
+                pick = int(tok(rest.strip(), add_special_tokens=False, return_tensors='pt')['input_ids'][0, 0])
+            piece = tok.convert_ids_to_tokens([pick])[0]
+            used = max(len(_squeeze(piece)), 1)
+            while used and rest:                                # drop that many non-space characters from the rest
+                used -= 0 if rest[0] == ' ' else 1
+                rest = rest[1:]
+            trace.append({'token': piece.replace('▁', ''), 'p': float(chosen[pick].exp()),
+                          'start': not trace or piece.startswith('▁'), 'greedy': pick == top,
+                          'top': tok.convert_ids_to_tokens([top])[0].replace('▁', '')})
+            seq = torch.cat([seq, torch.full((B, 1), pick, dtype=seq.dtype, device=device)], 1)
+        chosen = step()
+        top = int(chosen.argmax())
+        trace.append({'token': END_TOKEN, 'p': float(chosen[end_id].exp()), 'start': True,
+                      'greedy': top in _stop_ids(tok),
+                      'top': END_TOKEN if top in _stop_ids(tok) else tok.convert_ids_to_tokens([top])[0].replace('▁', '')})
     finally:
         if guided:
             hooks.clear()
-    logp = logits[:, L - 1:L - 1 + n].float().log_softmax(-1)                    # (B, n, V)
-    chosen = (cfg.gamma * logp[0] - (cfg.gamma - 1) * logp[1]).log_softmax(-1) if guided else logp[0]
-    given = answer[0]
-    p = chosen.gather(-1, given[:, None])[:, 0].exp().tolist()
-    greedy = (chosen.argmax(-1) == given).tolist()
-    pieces = tok.convert_ids_to_tokens(given.tolist())
-    pieces[-1] = END_TOKEN
-    return [{'token': t.replace('▁', ''), 'p': q, 'start': i == 0 or t.startswith('▁') or i == n - 1,
-             'greedy': g} for i, (t, q, g) in enumerate(zip(pieces, p, greedy))]
+    return trace
 
 
 def _text(processor, ids):

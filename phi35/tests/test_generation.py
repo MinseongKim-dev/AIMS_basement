@@ -112,18 +112,32 @@ def test_teacher_forced_trace_scores_the_given_text_and_the_stop_token():
     r = teacher_forced_trace(F.Model(), F.Processor(), IMG, 'q', 'a b')
     assert [t['token'] for t in r] == ['a', 'b', '<|end|>'] and [t['start'] for t in r] == [True, False, True]
     assert all(t['greedy'] for t in r) and all(0.99 < t['p'] <= 1.0 for t in r)
+    assert [t['top'] for t in r] == ['a', 'b', '<|end|>']
 
 
 def test_teacher_forced_trace_flags_tokens_the_model_would_not_choose():
     r = teacher_forced_trace(F.Model(), F.Processor(), IMG, 'q', 'b a')       # the fake model wants 'a b'
-    assert [t['greedy'] for t in r] == [False, False, True] and r[0]['p'] < 0.01
+    assert [t['token'] for t in r] == ['b', 'a', '<|end|>'] and [t['greedy'] for t in r] == [False, False, True]
+    assert r[0]['p'] < 0.01 and [t['top'] for t in r[:2]] == ['a', 'b']
+
+
+def test_teacher_forced_trace_splits_the_text_the_way_the_model_writes_it():
+    # 'ab' has no canonical tokenisation in the fake tokenizer (it would raise); the model writes 'a' then 'b'
+    r = teacher_forced_trace(F.Model(), F.Processor(), IMG, 'q', 'ab')
+    assert [t['token'] for t in r] == ['a', 'b', '<|end|>'] and all(t['greedy'] for t in r)
+
+
+def test_teacher_forced_trace_falls_back_to_the_tokenizer_when_no_likely_token_fits():
+    model = F.Model(script=(5, 5, F.END))                                     # token 5 is not in the fake vocabulary names
+    r = teacher_forced_trace(model, F.Processor(), IMG, 'q', 'a')
+    assert [t['token'] for t in r] == ['a', '<|end|>'] and r[0]['greedy'] is False
 
 
 def test_teacher_forced_trace_with_guidance_uses_two_branches_and_clears_the_hooks():
     model, proc = F.Model(), F.Processor()
     r = teacher_forced_trace(model, proc, IMG, 'q', 'a b', 'ref', ['finding'], CFGConfig())
-    assert len(r) == 3 and all(0.0 < t['p'] <= 1.0 for t in r) and all(c['B'] == 2 for c in model.calls)
-    assert len(model.calls) == 1                                              # one forward over prompt and answer
+    assert len(r) == 3 and all(0.0 < t['p'] <= 1.0 for t in r)
+    assert len(model.calls) == 3 and all(c['B'] == 2 for c in model.calls)    # one forward per scored token
     assert get_hooks(model).attn_bias is None and get_hooks(model).embed_scale is None
     assert abs(float(model.masks[0][0, 0, 0, 2]) - math.log(3)) < 1e-6        # the same bias as in decoding
 
