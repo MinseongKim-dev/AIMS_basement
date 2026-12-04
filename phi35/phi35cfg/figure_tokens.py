@@ -183,6 +183,8 @@ def footnote(examples):
     note = 'Expert-CFG column: relaxed row (the test answer is the annotation). Qualitative example.'
     if any(e.get('teacher_forced') for e in examples):
         note += ' Token probabilities are teacher-forced on the evaluated outputs.'
+    if any(e.get('base_only') for e in examples):
+        note += ' Outputs of the base model without the fine-tuned adapter.'
     if any(e.get('sentence') for e in examples):
         note += ' Sentence-prompt decoding ("Answer in one complete sentence."): illustrative, not the evaluated outputs.'
     return note
@@ -316,7 +318,9 @@ def build_parser():
             s.add_argument('--limit', type=int, default=30)
         if name == 'trace':
             s.add_argument('--base-dir', required=True)
-            s.add_argument('--adapter', required=True)
+            s.add_argument('--adapter')
+            s.add_argument('--base-only', action='store_true',
+                           help='the base model without the adapter (illustrative; not the evaluated outputs)')
             s.add_argument('--retrieval', required=True)
             s.add_argument('--idx', type=int, nargs='+', required=True)
             s.add_argument('--output', required=True)
@@ -358,7 +362,11 @@ def _trace(a):
         check_records(rows, released[column], Path(path).name)
     if a.teacher_force and (a.sentence or set(released) != {k for k, _ in COLUMNS}):
         raise SystemExit('--teacher-force needs --compare for baseline, rag and expert_cfg_gt, and excludes --sentence')
-    model, processor, meta = model_lib.load(a.base_dir, a.adapter)
+    if a.base_only == bool(a.adapter):
+        raise SystemExit('give --adapter, or --base-only for the base model without an adapter')
+    if a.base_only and (a.teacher_force or released):
+        raise SystemExit('--base-only cannot reproduce or force the evaluated outputs: they come from the adapter')
+    model, processor, meta = model_lib.load(a.base_dir, None if a.base_only else a.adapter)
     print('Runtime:', json.dumps({k: meta.get(k) for k in ('gpu', 'precision', 'attn', 'num_crops', 'versions')}), flush=True)
     cfg, out = generation.CFGConfig(), []
     for i in a.idx:
@@ -401,7 +409,7 @@ def _trace(a):
                   f'check the prediction before drawing it', flush=True)
         out.append({'idx': i, 'dataset': a.dataset, 'image': r['image'], 'question': r['question'],
                     'answer': r['answer'], 'reference_plain': ref, 'reference': gt_ref, 'highlights': highlights,
-                    'sentence': a.sentence, 'predictions': {k: v['prediction'] for k, v in results.items()},
+                    'sentence': a.sentence, 'base_only': a.base_only, 'predictions': {k: v['prediction'] for k, v in results.items()},
                     'scores': scores, 'ended': ended, 'matches_evaluated': matches, 'teacher_forced': a.teacher_force, 'top_choice': top_choice, 'columns': {k: v['trace'] for k, v in results.items()}})
         print(f'idx {i}: {r["question"][:60]} | scores {scores}', flush=True)
         print('  predictions: ' + ' | '.join(f'{k}: {v["prediction"][:70]!r}' for k, v in results.items()), flush=True)

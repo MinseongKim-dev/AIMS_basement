@@ -70,12 +70,13 @@ def load(base_dir, adapter, num_crops=16, attn='eager', train=False):
     from transformers import AutoModelForCausalLM, AutoProcessor, GenerationConfig
 
     base_path = prepare_base_dir(base_dir)
-    adapter_path = resolve_adapter(adapter)
+    adapter_path = resolve_adapter(adapter) if adapter is not None else None
     processor = AutoProcessor.from_pretrained(str(base_path), trust_remote_code=True, num_crops=num_crops)
     model = AutoModelForCausalLM.from_pretrained(
         str(base_path), torch_dtype=torch.bfloat16, trust_remote_code=True,
         _attn_implementation=attn, device_map={'': 'cuda:0'})
-    model = PeftModel.from_pretrained(model, adapter_path, is_trainable=train)
+    if adapter_path is not None:                    # adapter=None: the base model as released
+        model = PeftModel.from_pretrained(model, adapter_path, is_trainable=train)
     if train:
         for name, p in model.named_parameters():
             if 'vision_embed_tokens' in name:       # paper: vision encoder frozen
@@ -83,7 +84,7 @@ def load(base_dir, adapter, num_crops=16, attn='eager', train=False):
     else:
         model.eval()
     model.generation_config = GenerationConfig.from_pretrained(str(base_path))
-    meta = {'base_model': BASE_MODEL, 'adapter': str(adapter), 'precision': 'bf16', 'attn': attn,
+    meta = {'base_model': BASE_MODEL, 'adapter': None if adapter is None else str(adapter), 'precision': 'bf16', 'attn': attn,
             'num_crops': num_crops, 'gpu': torch.cuda.get_device_name(),
             'python': sys.version.split()[0],
             'versions': {p: importlib.metadata.version(p) for p in ('torch', 'transformers', 'peft', 'accelerate')}}

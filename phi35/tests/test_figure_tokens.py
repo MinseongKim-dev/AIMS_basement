@@ -126,7 +126,7 @@ def test_footnote_names_the_relaxed_row_and_the_sentence_prompt():
     assert 'relaxed' in marked and 'sentence' in marked and 'not the evaluated' in marked
 
 
-def _trace_run(sentence, script=(2, 3, F.END), released=None, teacher=False):
+def _trace_run(sentence, script=(2, 3, F.END), released=None, teacher=False, base_only=False, loaded=None):
     """released: {column: prediction written to a file the way the evaluation does}."""
     proc, model = F.Processor(), F.Model(script=script)
     with tempfile.TemporaryDirectory() as d:
@@ -135,7 +135,7 @@ def _trace_run(sentence, script=(2, 3, F.END), released=None, teacher=False):
         saved = (ft.load_split, ft.load_retrieval, ft.model_lib.load)
         ft.load_split = lambda *args, **kw: (rows, d)
         ft.load_retrieval = lambda *args: [{'reference': 'ref text', 'file_highlights': ['finding']}]
-        ft.model_lib.load = lambda *args: (model, proc, {})
+        ft.model_lib.load = lambda *args: (loaded.append(args) if loaded is not None else None, (model, proc, {}))[1]
         try:
             out = Path(d) / 'trace.json'
             compare = []
@@ -143,7 +143,7 @@ def _trace_run(sentence, script=(2, 3, F.END), released=None, teacher=False):
                 path = Path(d) / f'{column}.jsonl'
                 path.write_text(json.dumps({**rows[0], 'prediction': prediction}) + chr(10), encoding='utf-8')
                 compare.append(f'{column}={path}')
-            argv = ['trace', '--dataset', 'vqarad', '--image-root', d, '--base-dir', 'b', '--adapter', 'a',
+            argv = ['trace', '--dataset', 'vqarad', '--image-root', d, '--base-dir', 'b'] + (['--base-only'] if base_only else ['--adapter', 'a']) + [
                     '--retrieval', 'r', '--idx', '0', '--output', str(out)] + (['--sentence'] if sentence else []) + (['--teacher-force'] if teacher else []) \
                 + (['--compare'] + compare if compare else [])
             buf = io.StringIO()
@@ -152,6 +152,31 @@ def _trace_run(sentence, script=(2, 3, F.END), released=None, teacher=False):
             return json.loads(out.read_text(encoding='utf-8')), proc, buf.getvalue()
         finally:
             ft.load_split, ft.load_retrieval, ft.model_lib.load = saved
+
+
+def test_footnote_names_the_base_model_without_adapter():
+    assert 'base model' in footnote([{'sentence': True, 'base_only': True}])
+    assert 'base model' not in footnote([{'sentence': True}])
+
+
+def test_trace_base_only_loads_no_adapter_and_marks_the_example():
+    loaded = []
+    (e,), _, _ = _trace_run(sentence=True, base_only=True, loaded=loaded)
+    assert loaded == [('b', None)] and e['base_only'] is True
+    loaded.clear()
+    (e,), _, _ = _trace_run(sentence=False, loaded=loaded)
+    assert loaded == [('b', 'a')] and e['base_only'] is False
+
+
+def test_trace_base_only_cannot_reproduce_or_force_the_evaluated_outputs():
+    for kw in ({'teacher': True, 'released': {'baseline': 'a b', 'rag': 'a b', 'expert_cfg_gt': 'a b'}},
+               {'released': {'baseline': 'a b'}}):
+        try:
+            _trace_run(sentence=False, base_only=True, **kw)
+        except SystemExit as err:
+            assert 'adapter' in str(err)
+        else:
+            raise AssertionError('expected SystemExit')
 
 
 def test_trace_saves_three_columns_with_scores_and_the_asked_question():
